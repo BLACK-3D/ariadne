@@ -1,0 +1,27 @@
+{
+  "cohort_frozen_at": "2026-12-05T00:00:00Z",
+  "confirmed_zero_trade_days": [
+    "2026-12-07"
+  ],
+  "evidence_kind": "synthetic_fixture",
+  "expected_days": [
+    "2026-12-06",
+    "2026-12-07"
+  ],
+  "resamples": 2000,
+  "rows": [
+    {
+      "baseline_pnl": "0.10",
+      "baseline_probability": "0.55",
+      "baseline_trades": 1,
+      "candidate_pnl": "0.20",
+      "candidate_probability": "0.6",
+      "candidate_trades": 3,
+      "day": "2026-12-06",
+      "outcome": 1,
+      "window_id": "SYNTHETIC-ONE-WINDOW"
+    }
+  ],
+  "schema": 1,
+  "seed": 20261208
+}

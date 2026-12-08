@@ -1,0 +1,431 @@
+{
+  "ariadne_base_commit": "f21c0902b4f918dbf8374fb38bcc808246850aa8",
+  "brokerage_orders": 0,
+  "deployment_performed": false,
+  "evidence_kind": "source_validation_and_synthetic_correctness",
+  "independent_fee_reference": {
+    "arithmetic": "fractions.Fraction and integers",
+    "cases": 400,
+    "seed": 128137
+  },
+  "live_profitability_established": false,
+  "new_runtime_dependencies": 0,
+  "offline_example_runs": [
+    {
+      "action": "compare",
+      "evaluation": {
+        "baseline_total_pnl": "0.1",
+        "brier": {
+          "direction": "negative candidate-minus-baseline delta means lower candidate squared error",
+          "equal_day_weighted_means": {
+            "baseline": "0.2025",
+            "candidate": "0.16",
+            "delta": "-0.0425"
+          },
+          "interval_weighting": "equal weight per UTC day with paired predictions; no missing-day zero scores",
+          "paired_daily_delta_ci95": null,
+          "planned_days_without_predictions": 1,
+          "predicted_windows": 1,
+          "prediction_days": 1,
+          "probabilities_fitted_or_authenticated": false,
+          "resamples_used": 0,
+          "status": "descriptive_only",
+          "window_weighted_means": {
+            "baseline": "0.2025",
+            "candidate": "0.16",
+            "delta": "-0.0425"
+          },
+          "windows_without_predictions": 0
+        },
+        "candidate_total_pnl": "0.2",
+        "cohort_complete_attestation_required": true,
+        "cohort_completeness_verified": false,
+        "cohort_freeze_independently_verified": false,
+        "cohort_frozen_at": "2026-12-05T00:00:00Z",
+        "confirmed_zero_trade_days": [
+          "2026-12-07"
+        ],
+        "daily": [
+          {
+            "baseline_pnl": "0.1",
+            "baseline_trades": 1,
+            "candidate_pnl": "0.2",
+            "candidate_trades": 3,
+            "day": "2026-12-06",
+            "delta": "0.1",
+            "has_observed_windows": true,
+            "prediction_windows": 1,
+            "unique_windows": 1
+          },
+          {
+            "baseline_pnl": "0",
+            "baseline_trades": 0,
+            "candidate_pnl": "0",
+            "candidate_trades": 0,
+            "day": "2026-12-07",
+            "delta": "0",
+            "has_observed_windows": false,
+            "prediction_windows": 0,
+            "unique_windows": 0
+          }
+        ],
+        "decimal_precision": 80,
+        "inference_unit": "paired UTC day",
+        "input_kind": "caller_supplied_window_summaries",
+        "interval_level": "0.95",
+        "interval_method": "paired day bootstrap percentile; linear interpolation at (B-1)*p",
+        "limitations": [
+          "Caller must attest a preplanned complete cohort; explicit zero-day declarations are not authenticated and must not hide export gaps or outages.",
+          "P&L, fills, costs, outcomes, and supplied probabilities are not authenticated.",
+          "Each window is unique; trade count is not the number of independent observations.",
+          "Day resampling assumes exchangeable day clusters and does not account for dependence across days.",
+          "Fewer than 20 days is exploratory; one day has no bootstrap interval.",
+          "Intervals do not correct threshold fitting, multiple comparisons, selection bias, or missing data.",
+          "No profitability conclusion, trading authorization, or promotion follows from this summary."
+        ],
+        "mean_daily_delta": "0.05",
+        "observed_days": 1,
+        "observed_trade_count": {
+          "baseline": 1,
+          "candidate": 3
+        },
+        "paired_daily_delta_ci95": {
+          "lower": "0",
+          "upper": "0.1"
+        },
+        "planned_days": 2,
+        "planned_zero_row_days": 1,
+        "promotion_authorized": false,
+        "resamples_requested": 2000,
+        "resamples_used": 2000,
+        "research_only": true,
+        "schema_version": 1,
+        "seed": 20261208,
+        "source_authenticated": false,
+        "status": "exploratory",
+        "total_delta": "0.1",
+        "unique_windows": 1
+      },
+      "input_sha256": "bc62c746f916eeae9ce050a681cb16f3463a6d96391360aedef7876bd832963b",
+      "name": "comparison",
+      "output_sha256": {
+        "report.html": {
+          "bytes": 5464,
+          "sha256": "ec8e52be1e6fcc8cbb6d3efefc006cbcdeab68c2291ce15e72a64c723aba5308"
+        },
+        "review.json": {
+          "bytes": 3617,
+          "sha256": "d2ade3a11e1212733cf61dbc2145df4e77d4313b618ecbaebaa5d3c3e471b62e"
+        }
+      }
+    },
+    {
+      "action": "entry",
+      "evaluation": {
+        "decision_at": "2026-12-08T08:10:01Z",
+        "economics": {
+          "conservative_fee_upper_bound": "0.2",
+          "cost_break_even_probability": "0.442",
+          "depth_weighted_price": "0.412",
+          "execution_buffer": "0.1",
+          "fee_estimate_one_fill_per_level": "0.1696",
+          "fees_basis": "Hypothetical taker fills; explicit effective schedule and account precision; worst fragmentation bound for admission.",
+          "point_expected_profit": "2.6104",
+          "quoted_cost": "4.12",
+          "quoted_cost_return_at_stress_probability": "0.470588235294117647058823529411764705882352941176470588235294",
+          "reserved_total_debit": "4.42",
+          "stress_edge_per_contract": "0.208",
+          "stress_expected_profit": "2.08"
+        },
+        "event_ticker": "SYNTHETIC-WINDOW",
+        "evidence_kind": "synthetic_fixture",
+        "execution_confirmed": false,
+        "forecast_empirically_validated": false,
+        "hypothetical_price_levels": [
+          {
+            "hypothetical_fee": {
+              "balance_change": "-1.6672",
+              "model_fee": "0.0672",
+              "net_fee": "0.0672",
+              "rebate": "0",
+              "rounding_accumulator": "0",
+              "rounding_fee": "0",
+              "trade_fee": "0.0672"
+            },
+            "price": "0.4",
+            "quantity": "4"
+          },
+          {
+            "hypothetical_fee": {
+              "balance_change": "-2.6224",
+              "model_fee": "0.102312",
+              "net_fee": "0.1024",
+              "rebate": "0",
+              "rounding_accumulator": "0.000088",
+              "rounding_fee": "0.000088",
+              "trade_fee": "0.102312"
+            },
+            "price": "0.42",
+            "quantity": "6"
+          }
+        ],
+        "model_id": "synthetic-probability",
+        "portfolio_controls_checked": false,
+        "probability": "0.7",
+        "probability_interval_kind": "caller_supplied_scenarios_not_statistical_confidence",
+        "promotion_authorized": false,
+        "reason_codes": [],
+        "requested_quantity": "10",
+        "research_only": true,
+        "rule_sha256": "1adeceff910d4f2fbf0069dcc1d830aec6f13809ad3d52973ea3d6e9d2770dc5",
+        "schema": 1,
+        "scope": "Single conditional entry; no persistent depth, funds, or event-exposure ledger.",
+        "side": "yes",
+        "source_authenticated": false,
+        "status": "research_candidate",
+        "stress_probability": "0.65",
+        "ticker": "SYNTHETIC-BTC-15M",
+        "unpriced_quantity": "0"
+      },
+      "input_sha256": "aa51d92dd74845eae2fda109c77a156be01bd063401f76c146c93b6972f89688",
+      "name": "entry",
+      "output_sha256": {
+        "report.html": {
+          "bytes": 4496,
+          "sha256": "09b23f84f4a41df9f81c985d56cb32eaab981b110097d18a5a4bd3a2293cd4d1"
+        },
+        "review.json": {
+          "bytes": 2681,
+          "sha256": "108e774148a83d0f416b3b773be27b4610a7e233175c83b75603e957d3ae0659"
+        }
+      }
+    },
+    {
+      "action": "entry",
+      "evaluation": {
+        "decision_at": "2026-12-08T08:10:01Z",
+        "economics": {
+          "conservative_fee_upper_bound": "0.1",
+          "cost_break_even_probability": "0.93",
+          "depth_weighted_price": "0.91",
+          "execution_buffer": "0.1",
+          "fee_estimate_one_fill_per_level": "0.0574",
+          "fees_basis": "Hypothetical taker fills; explicit effective schedule and account precision; worst fragmentation bound for admission.",
+          "point_expected_profit": "-0.2574",
+          "quoted_cost": "9.1",
+          "quoted_cost_return_at_stress_probability": "-0.032258064516129032258064516129032258064516129032258064516129",
+          "reserved_total_debit": "9.3",
+          "stress_edge_per_contract": "-0.03",
+          "stress_expected_profit": "-0.3"
+        },
+        "event_ticker": "SYNTHETIC-WINDOW",
+        "evidence_kind": "synthetic_fixture",
+        "execution_confirmed": false,
+        "forecast_empirically_validated": false,
+        "hypothetical_price_levels": [
+          {
+            "hypothetical_fee": {
+              "balance_change": "-9.1574",
+              "model_fee": "0.05733",
+              "net_fee": "0.0574",
+              "rebate": "0",
+              "rounding_accumulator": "0.00007",
+              "rounding_fee": "0.00007",
+              "trade_fee": "0.05733"
+            },
+            "price": "0.91",
+            "quantity": "10"
+          }
+        ],
+        "model_id": "synthetic-probability",
+        "portfolio_controls_checked": false,
+        "probability": "0.9",
+        "probability_interval_kind": "caller_supplied_scenarios_not_statistical_confidence",
+        "promotion_authorized": false,
+        "reason_codes": [
+          "insufficient_after_cost_stress_edge"
+        ],
+        "requested_quantity": "10",
+        "research_only": true,
+        "rule_sha256": "1adeceff910d4f2fbf0069dcc1d830aec6f13809ad3d52973ea3d6e9d2770dc5",
+        "schema": 1,
+        "scope": "Single conditional entry; no persistent depth, funds, or event-exposure ledger.",
+        "side": "yes",
+        "source_authenticated": false,
+        "status": "rejected",
+        "stress_probability": "0.9",
+        "ticker": "SYNTHETIC-BTC-15M",
+        "unpriced_quantity": "0"
+      },
+      "input_sha256": "f3ab5677e577348a3e8633ed704bec56fc0e965089625a885e235779ae27dfdc",
+      "name": "high_win_negative_value",
+      "output_sha256": {
+        "report.html": {
+          "bytes": 4025,
+          "sha256": "2f100f03d5d0d8dce499cfcd77f3757455ade492f503f8ac5e5e62de00235a1b"
+        },
+        "review.json": {
+          "bytes": 2378,
+          "sha256": "5b37ee391656f72f3b3599171166bf2f32c30c68bb9633b91b861bd7b1cec3f4"
+        }
+      }
+    },
+    {
+      "action": "options-value",
+      "evaluation": {
+        "economics": {
+          "entry_and_exit_fees": "1.3",
+          "entry_premium": "100",
+          "execution_buffer": "0",
+          "expected_future_exit_proceeds": "101",
+          "expected_profit": "-0.3",
+          "stress_expected_profit": "-0.3",
+          "uncertainty_haircut": "0"
+        },
+        "execution_confirmed": false,
+        "portfolio_controls_checked": false,
+        "promotion_authorized": false,
+        "reason_codes": [
+          "insufficient_after_cost_stress_value"
+        ],
+        "research_only": true,
+        "scenario_probabilities_validated": false,
+        "schema": 1,
+        "scope": "Conditional hypothetical liquidation value after supplied book review; no account change.",
+        "source_authenticated": false,
+        "status": "rejected"
+      },
+      "input_sha256": "d670752357447777aab09d057ae5fa08e69b97bd8a9fd4e2f9f54ff5091d4c14",
+      "name": "options_value",
+      "output_sha256": {
+        "report.html": {
+          "bytes": 2249,
+          "sha256": "b9e93cb302047e0e49d630de3f2e59e6ad9caa8efb4e58ea7d2b64235b9a4f58"
+        },
+        "review.json": {
+          "bytes": 1079,
+          "sha256": "0e3c11e91c1d36dae5179b2b4d986273b04c3df30faeb210dcd00acd17650ada"
+        }
+      }
+    },
+    {
+      "action": "probability",
+      "evaluation": {
+        "assumptions": [
+          "Exactly 60 equally weighted samples at close-59 through close, one per second.",
+          "The supplied known prefix is complete, chronological, and from the same index as current_price.",
+          "Future same-index levels follow arithmetic Brownian motion with zero drift and constant supplied sigma.",
+          "Future price levels share Brownian covariance; they are not independent observations.",
+          "The final average is rounded to the nearest cent before the selected comparison.",
+          "The exact half-cent tie-breaking rule is unverified and deterministic ties are refused.",
+          "No jumps, index divergence, stale samples, volatility estimation error or price floor are modeled.",
+          "The normal-CDF float approximation can round extreme tail probabilities to zero or one.",
+          "A supplied model and observations do not establish empirical calibration, contract rules, or profitability."
+        ],
+        "brownian_covariance_weight_seconds": 385,
+        "comparison": "greater_or_equal",
+        "deterministic_rounded_average": null,
+        "empirically_calibrated": false,
+        "execution_enabled": false,
+        "future_sample_times_seconds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "future_samples_count": 10,
+        "known_samples_count": 50,
+        "mean_final_average": "100.16333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "model": "zero_drift_arithmetic_brownian_60_print_average_v1",
+        "probability_yes": 0.9999998679649175,
+        "reason_codes": [],
+        "research_only": true,
+        "rounding_threshold": "99.995",
+        "schema": 1,
+        "settlement_rules_verified": false,
+        "standard_deviation_final_average": "0.03270236145058097244754333964863629054385472420692927906143261704326023059635179",
+        "status": "model_estimate",
+        "variance_final_average": "0.0010694444444444444444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "input_sha256": "a5ad6d41ef00b9c40be12ac230b959e33daeb874bc81d21cea22bb63d7bf77d1",
+      "name": "probability",
+      "output_sha256": {
+        "report.html": {
+          "bytes": 3550,
+          "sha256": "bffda918115547aa600a57c8422a841d43a4e448f4dbfd7a54d35d3bc5b4a0c4"
+        },
+        "review.json": {
+          "bytes": 2332,
+          "sha256": "f0936227cd649fcef48df59a502049e8974377138e8a91b653d75b83c6fa70d4"
+        }
+      }
+    }
+  ],
+  "paper_ledger_writes": 0,
+  "python": "3.12.16",
+  "recorded_at_utc": "2026-12-08T08:34:39.331160+00:00",
+  "review_findings_resolved": [
+    "Capped rebates can leave rounding carry above one precision unit; bound now covers minimum-sized fragmentation without rebates.",
+    "Market-specific quantity capability is explicit and enforced.",
+    "Complementary asks must satisfy the supplied price grid.",
+    "Unobserved planned days require explicit zero-trade declarations.",
+    "Forecast and book market identity and close-time consistency are checked."
+  ],
+  "schema": 1,
+  "source_sha256": {
+    "ariadne/kalshi_probability.py": "ead0ec8406453c4b600cd0c206179baf11206c3e2a7e836ee23f83d4cb898127",
+    "ariadne/kalshi_research.py": "a480e7aa7a6b3209a57dcd2c31b3d2a2a1bb184ce487a57e708427c724315528",
+    "ariadne/kalshi_validation.py": "e4432185d610cc3787725606782e92afa117897c81be1dc513cd5fad56d418e9",
+    "ariadne/options_value.py": "9f31d711cde6e2f73f4124e94ba59bc1b866f3ee1fdfe366f66717af6fe1d933",
+    "examples/kalshi/comparison.synthetic.json": "bc62c746f916eeae9ce050a681cb16f3463a6d96391360aedef7876bd832963b",
+    "examples/kalshi/entry.synthetic.json": "aa51d92dd74845eae2fda109c77a156be01bd063401f76c146c93b6972f89688",
+    "examples/kalshi/high_win_negative_value.synthetic.json": "f3ab5677e577348a3e8633ed704bec56fc0e965089625a885e235779ae27dfdc",
+    "examples/kalshi/options_value.synthetic.json": "d670752357447777aab09d057ae5fa08e69b97bd8a9fd4e2f9f54ff5091d4c14",
+    "examples/kalshi/probability.synthetic.json": "a5ad6d41ef00b9c40be12ac230b959e33daeb874bc81d21cea22bb63d7bf77d1",
+    "scripts/kalshi_model_probe.py": "411eb2853fd8d9492cf53f8f90dfb16231273e4566f66242d5cb011994f75384",
+    "scripts/kalshi_research.py": "a8c168cb3ddf0b8a4ad4b6fd2f689f5aaae628d2efc8a1759b283604894ac5f3",
+    "tests/test_kalshi_fee_reference.py": "a2386652bd0516ed054372146c2dcfea21e3a278bba11c0e0cf3217c98f05734",
+    "tests/test_kalshi_probability.py": "076cceaa4c6193c2d8a856152fa260d79c72bdcd90779f01dc4f1680fff92917",
+    "tests/test_kalshi_research.py": "d87ee196cbaad94e1c4b45c1c7d225f900d02e81b868f44091a23c67b07089ae",
+    "tests/test_kalshi_research_cli.py": "055ba4a3352e3e09acebf2982fea0c5ad78b1248efa359f864713b5d7a399747",
+    "tests/test_kalshi_validation.py": "51b6e962dbdbc62e74d24f1e2a8754d5db1ae04d19129d921d3fd2acc8546708",
+    "tests/test_options_value.py": "37ca05b14a3d01376ab193fafc9bdd316025ad898a35c43a1cb46aa4ca24fa2b"
+  },
+  "synthetic_probe": {
+    "path": "docs/research/kalshi_model_probe_2026_12_08.json",
+    "processes": 2,
+    "real_market_observations": 0,
+    "second_run_byte_identical": true,
+    "sha256": "207fc47c894030df8608a8aee1bb95eec745cd04de09a8d7bdd6179238e50075",
+    "trading_pnl_computed": false,
+    "windows_per_process": 5760
+  },
+  "tests": {
+    "case_counts": {
+      "tests.test_kalshi_fee_reference": 1,
+      "tests.test_kalshi_probability": 21,
+      "tests.test_kalshi_research": 20,
+      "tests.test_kalshi_research_cli": 7,
+      "tests.test_kalshi_validation": 22,
+      "tests.test_options_book_cli": 14,
+      "tests.test_options_liquidity": 28,
+      "tests.test_options_paired_review": 25,
+      "tests.test_options_public_engine": 16,
+      "tests.test_options_value": 5
+    },
+    "command": "PYTHONPATH=tests:. python -m unittest tests.test_kalshi_probability tests.test_kalshi_research tests.test_kalshi_fee_reference tests.test_kalshi_validation tests.test_options_value tests.test_kalshi_research_cli tests.test_options_liquidity tests.test_options_book_cli tests.test_options_public_engine tests.test_options_paired_review -v",
+    "errors": 0,
+    "failed": 0,
+    "initial_runner_issue": "An earlier invocation omitted tests from PYTHONPATH, so a pre-existing helper import failed. Final invocation above passed.",
+    "log_path": "docs/research/kalshi_validation_run_2026_12_08.txt",
+    "log_sha256": "1a445a0a67655a5e9e6828d1fc1c03d0845e1cba4dc7852d014ee3d17d4a872a",
+    "passed": 159
+  },
+  "upstream_inspected_commit": "2d2476304d79e3a37f82c6be7969a684469420b9"
+}

@@ -1,0 +1,147 @@
+{
+  "baseline": "Zero-drift arithmetic Brownian terminal-price probability; same current index, strike, sigma and horizon.",
+  "candidate": "Conditional probability of the rounded 60-print settlement average, including supplied known prints.",
+  "cases": [
+    {
+      "brier": {
+        "direction": "negative candidate-minus-baseline delta means lower candidate squared error",
+        "equal_day_weighted_means": {
+          "baseline": "0.13279953743823042400971775642361111111111111111111111111111111111111111111111111",
+          "candidate": "0.10594649941369843755325406840277777777777777777777777777777777777777777777777778",
+          "delta": "-0.026853038024531986456463688020833333333333333333333333333333333333333333333333335"
+        },
+        "interval_weighting": "equal weight per UTC day with paired predictions; no missing-day zero scores",
+        "paired_daily_delta_ci95": {
+          "lower": "-0.029739138985227784245322315451388888888888888888888888888888888888888888888888895",
+          "upper": "-0.024054083428041212459448657287326388888888888888888888888888888888888888888888888"
+        },
+        "planned_days_without_predictions": 0,
+        "predicted_windows": 5760,
+        "prediction_days": 60,
+        "probabilities_fitted_or_authenticated": false,
+        "resamples_used": 2000,
+        "status": "research_only",
+        "window_weighted_means": {
+          "baseline": "0.13279953743823042400971775642361111111111111111111111111111111111111111111111111",
+          "candidate": "0.10594649941369843755325406840277777777777777777777777777777777777777777777777778",
+          "delta": "-0.02685303802453198645646368802083333333333333333333333333333333333333333333333333"
+        },
+        "windows_without_predictions": 0
+      },
+      "by_seconds_to_close": {
+        "10": {
+          "candidate_mean_brier": 0.012384258806154357,
+          "candidate_minus_terminal": -0.06805169868244965,
+          "terminal_mean_brier": 0.080435957488604,
+          "windows": 1440
+        },
+        "30": {
+          "candidate_mean_brier": 0.05916371668757384,
+          "candidate_minus_terminal": -0.028422392592720676,
+          "terminal_mean_brier": 0.08758610928029452,
+          "windows": 1440
+        },
+        "300": {
+          "candidate_mean_brier": 0.1939490564579173,
+          "candidate_minus_terminal": -0.0006877055972331625,
+          "terminal_mean_brier": 0.19463676205515046,
+          "windows": 1440
+        },
+        "60": {
+          "candidate_mean_brier": 0.15828896570314835,
+          "candidate_minus_terminal": -0.010250355225724567,
+          "terminal_mean_brier": 0.16853932092887292,
+          "windows": 1440
+        }
+      },
+      "future_jump_probability": 0.0,
+      "future_jump_size_dollars": 0.0,
+      "name": "matched_brownian",
+      "paired_observations_sha256": "0f3256f9548223610dfa5d03f1148b0f9014e2084c31ff9e0bef13e239bd7262",
+      "synthetic_days": 60,
+      "true_sigma_multiplier": 1.0,
+      "windows": 5760
+    },
+    {
+      "brier": {
+        "direction": "negative candidate-minus-baseline delta means lower candidate squared error",
+        "equal_day_weighted_means": {
+          "baseline": "0.15425380994826286758508341961805555555555555555555555555555555555555555555555555",
+          "candidate": "0.13799485590197361811589574635416666666666666666666666666666666666666666666666667",
+          "delta": "-0.016258954046289249469187673263888888888888888888888888888888888888888888888888889"
+        },
+        "interval_weighting": "equal weight per UTC day with paired predictions; no missing-day zero scores",
+        "paired_daily_delta_ci95": {
+          "lower": "-0.019489264528715552503663576046006944444444444444444444444444444444444444444444443",
+          "upper": "-0.012928351136999459483846759101562499999999999999999999999999999999999999999999999"
+        },
+        "planned_days_without_predictions": 0,
+        "predicted_windows": 5760,
+        "prediction_days": 60,
+        "probabilities_fitted_or_authenticated": false,
+        "resamples_used": 2000,
+        "status": "research_only",
+        "window_weighted_means": {
+          "baseline": "0.15425380994826286758508341961805555555555555555555555555555555555555555555555556",
+          "candidate": "0.13799485590197361811589574635416666666666666666666666666666666666666666666666667",
+          "delta": "-0.01625895404628924946918767326388888888888888888888888888888888888888888888888889"
+        },
+        "windows_without_predictions": 0
+      },
+      "by_seconds_to_close": {
+        "10": {
+          "candidate_mean_brier": 0.021260227369042428,
+          "candidate_minus_terminal": -0.06256523343437043,
+          "terminal_mean_brier": 0.08382546080341285,
+          "windows": 1440
+        },
+        "30": {
+          "candidate_mean_brier": 0.08062975795664569,
+          "candidate_minus_terminal": -0.013905884666703769,
+          "terminal_mean_brier": 0.09453564262334946,
+          "windows": 1440
+        },
+        "300": {
+          "candidate_mean_brier": 0.230889394715346,
+          "candidate_minus_terminal": 0.0014146725695987905,
+          "terminal_mean_brier": 0.2294747221457472,
+          "windows": 1440
+        },
+        "60": {
+          "candidate_mean_brier": 0.21920004356686076,
+          "candidate_minus_terminal": 0.010020629346318644,
+          "terminal_mean_brier": 0.20917941422054212,
+          "windows": 1440
+        }
+      },
+      "future_jump_probability": 0.15,
+      "future_jump_size_dollars": 2.0,
+      "name": "higher_volatility_and_jumps",
+      "paired_observations_sha256": "b3db85e02071e52a124a00888e85229f22f2c28ede4b817c2c3c637e87e380bb",
+      "synthetic_days": 60,
+      "true_sigma_multiplier": 1.5,
+      "windows": 5760
+    }
+  ],
+  "evidence_kind": "synthetic_correctness_probe",
+  "limits": [
+    "The matched process is constructed to satisfy the candidate assumptions; this verifies target consistency, not real predictive skill.",
+    "The stress process is a fixed hypothetical perturbation, not an estimate of BTC jump frequency or volatility.",
+    "Dates are fictional simulation-block labels inside the permitted calendar window, not historical market sessions.",
+    "Paired intervals resample synthetic day blocks; they are not confidence intervals for expected live trading profit.",
+    "No actual fills, spread, maker queue, portfolio, slippage, taxes or returns are simulated.",
+    "This is not a comparison against the full Vitaegis bot, which already includes settlement-aware code."
+  ],
+  "model_fitting": false,
+  "python": "3.12.16",
+  "real_market_observations": 0,
+  "schema": 1,
+  "seed": 20261208,
+  "source_sha256": {
+    "ariadne/kalshi_probability.py": "ead0ec8406453c4b600cd0c206179baf11206c3e2a7e836ee23f83d4cb898127",
+    "ariadne/kalshi_validation.py": "e4432185d610cc3787725606782e92afa117897c81be1dc513cd5fad56d418e9",
+    "scripts/kalshi_model_probe.py": "411eb2853fd8d9492cf53f8f90dfb16231273e4566f66242d5cb011994f75384"
+  },
+  "trade_orders": 0,
+  "trading_pnl_computed": false
+}

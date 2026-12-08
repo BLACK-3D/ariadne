@@ -1,0 +1,43 @@
+{
+  "costs": {
+    "entry_fee_per_contract": "0.65",
+    "execution_buffer_dollars": "0",
+    "exit_fee_per_contract": "0.65",
+    "minimum_edge_dollars": "0",
+    "uncertainty_haircut_dollars": "0"
+  },
+  "decision_at": "2026-11-03T15:00:00.100000+00:00",
+  "evidence_kind": "synthetic_fixture",
+  "proposal": {
+    "contract_id": "KO261120C00080000",
+    "decision_at": "2026-11-03T15:00:00.100000+00:00",
+    "depth_key": "fb0621eb020a7b88be626810e6383b4bbb91582b92cbe20c88cad330384bbcf9",
+    "execution_confirmed": false,
+    "portfolio_controls_checked": false,
+    "price_limit": "1.00",
+    "proposed_quantity": 1,
+    "provider_authenticated": false,
+    "quote_at": "2026-11-03T15:00:00+00:00",
+    "quoted_price": "1.00",
+    "reason_codes": [],
+    "remainder_quantity": 0,
+    "request_id": "request-one",
+    "requested_quantity": 1,
+    "side": "buy",
+    "snapshot_id": "fictional-event-001",
+    "source_id": "fictional-test-source",
+    "status": "paper_proposal",
+    "top_of_book_only": true
+  },
+  "scenarios": [
+    {
+      "future_exit_bid_per_share": "1.50",
+      "probability": "0.5"
+    },
+    {
+      "future_exit_bid_per_share": "0.52",
+      "probability": "0.5"
+    }
+  ],
+  "schema": 1
+}
