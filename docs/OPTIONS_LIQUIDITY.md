@@ -137,6 +137,10 @@ Use [the options experiment evidence](OPTIONS_EXPERIMENTS.md), [the current twel
 
 ## Primary reference context
 
+### Optional expected-value research
+
+The [KalshiRust research extension](KALSHI_RESEARCH.md) also adds `ariadne/options_value.py`. It accepts a buy proposal from this existing gate and evaluates supplied future liquidation-bid scenarios after entry/exit fees, an execution buffer and a model-uncertainty haircut. It cannot override a liquidity rejection or establish the accuracy of the supplied scenarios. The offline `options-value` command creates a separate research report; it does not change this gate, the account's policy, or a financial ledger.
+
 The engineering thresholds above are Ariadne's initial policy choices, not requirements attributed to an exchange or broker. Provider definitions and execution documentation explain the source fields and their limits; they do not certify this imported JSON or an eventual fill.
 
 - [OIC: trade entry and execution](https://www.optionseducation.org/referencelibrary/faq/trade-entry-execution).

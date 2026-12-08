@@ -1,0 +1,77 @@
+{
+  "book": {
+    "orderbook_fp": {
+      "no_dollars": [
+        [
+          "0.58",
+          "20.00"
+        ],
+        [
+          "0.60",
+          "4.00"
+        ]
+      ],
+      "yes_dollars": [
+        [
+          "0.39",
+          "20.00"
+        ]
+      ]
+    },
+    "quote_at": "2026-12-08T08:10:00Z",
+    "received_at": "2026-12-08T08:10:00.100Z",
+    "ticker": "SYNTHETIC-BTC-15M"
+  },
+  "evidence_kind": "synthetic_fixture",
+  "fees": {
+    "balance_precision": "0.0001",
+    "coefficient": "0.07",
+    "effective_from": "2026-12-08T00:00:00Z",
+    "effective_until": "2026-12-09T00:00:00Z",
+    "known_at": "2026-12-08T00:00:00Z",
+    "multiplier": "1",
+    "source": "synthetic resolved schedule"
+  },
+  "forecast": {
+    "as_of": "2026-12-08T08:10:00Z",
+    "available_at": "2026-12-08T08:10:00.200Z",
+    "close_time": "2026-12-08T08:15:00Z",
+    "model_id": "synthetic-probability",
+    "p_yes": "0.70",
+    "p_yes_high": "0.75",
+    "p_yes_low": "0.65",
+    "rules_id": "synthetic-rules-v1",
+    "settlement_basis": "cf_benchmarks_60_sample_average",
+    "ticker": "SYNTHETIC-BTC-15M",
+    "training_cutoff": null
+  },
+  "market": {
+    "close_time": "2026-12-08T08:15:00Z",
+    "event_ticker": "SYNTHETIC-WINDOW",
+    "open_time": "2026-12-08T08:00:00Z",
+    "price_ranges": [
+      {
+        "end": "1",
+        "start": "0",
+        "step": "0.001"
+      }
+    ],
+    "quantity_step": "0.01",
+    "rules_id": "synthetic-rules-v1",
+    "settlement_basis": "cf_benchmarks_60_sample_average",
+    "status": "active",
+    "ticker": "SYNTHETIC-BTC-15M"
+  },
+  "request": {
+    "decision_at": "2026-12-08T08:10:01Z",
+    "event_debit_committed": "0",
+    "execution_buffer_per_contract": "0.01",
+    "limit_price": "0.45",
+    "max_event_debit": "20",
+    "max_total_debit": "10",
+    "min_net_edge_per_contract": "0.02",
+    "quantity": "10.00",
+    "side": "yes"
+  },
+  "schema": 1
+}
