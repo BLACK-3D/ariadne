@@ -3,7 +3,7 @@ import random
 import unittest
 from pathlib import Path
 
-from ariadne.independent_research import combinations, compare, reconcile, unique_pairs
+from ariadne.independent_research import combinations, compare, overlap, reconcile, unique_pairs
 
 
 class ReconciliationTests(unittest.TestCase):
@@ -68,7 +68,7 @@ class ReconciliationTests(unittest.TestCase):
         self.check_rejection()
 
     def test_section_not_total(self):
-        s, = reconcile(self.d)["schedules"]
+        s = reconcile(self.d)["schedules"][0]
         self.assertEqual(s["matching_sections"], ["second"])
         self.assertEqual(s["total"], 70)
 
@@ -120,3 +120,32 @@ class ReconciliationTests(unittest.TestCase):
             result = combinations(xs, t)
             self.assertEqual(result["row_pairs"], len(pairs))
             self.assertEqual(result["amount_pairs"], len({tuple(sorted(p)) for p in pairs}))
+
+    def test_multiplicity_and_unique_values(self):
+        result, = reconcile(self.d)["overlaps"]
+        self.assertEqual(result["maximum_equal"], {"rows": 2, "units": 40})
+        self.assertEqual(result["unique_in_both"], {"rows": 1, "units": 10})
+        self.assertEqual(result["left_excess"], {"rows": 1, "units": 30})
+        self.assertEqual(result["right_excess"], {"rows": 2, "units": 30})
+
+    def test_invalid_overlap(self):
+        for name in ("s", "missing"):
+            self.d["overlaps"][0]["right"] = name
+            self.check_rejection()
+
+    def test_overlap_against_row_removal(self):
+        rng = random.Random(733)
+        for _ in range(500):
+            a, b = ([rng.randrange(15) for _ in range(rng.randrange(36))] for _ in range(2))
+            remaining, pairs, unused = list(b), [], []
+            for value in a:
+                if value in remaining:
+                    remaining.remove(value)
+                    pairs.append(value)
+                else:
+                    unused.append(value)
+            result = overlap(a, b)
+            singles = [x for x in pairs if a.count(x) == b.count(x) == 1]
+            for field, amounts in (("maximum_equal", pairs), ("unique_in_both", singles),
+                                   ("left_excess", unused), ("right_excess", remaining)):
+                self.assertEqual(result[field], {"rows": len(amounts), "units": sum(amounts)})

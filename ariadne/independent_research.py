@@ -3,7 +3,7 @@ import argparse
 import hashlib
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
@@ -62,6 +62,21 @@ def combinations(values, target):
             patterns.add(tuple(sorted((value, diff))))
         counts[value] += 1
     return {"single_rows": single, "row_pairs": pairs, "amount_pairs": len(patterns)}
+
+
+def overlap(first, second):
+    """Maximum equal-size row pairings. No inference about the identity of the rows."""
+    left = Counter(number(x) for x in first)
+    right = Counter(number(x) for x in second)
+    matched = left & right
+    unique = [v for v in matched if left[v] == right[v] == 1]
+
+    def totals(counts):
+        return {"rows": sum(counts.values()), "units": sum(k * n for k, n in counts.items())}
+
+    return {"maximum_equal": totals(matched),
+            "unique_in_both": {"rows": len(unique), "units": sum(unique)},
+            "left_excess": totals(left - right), "right_excess": totals(right - left)}
 
 
 def reconcile(doc):
@@ -150,6 +165,13 @@ def reconcile(doc):
             "rows": sum(map(len, parts.values())), "subtotals": totals,
             "total": total, "total_minus_heading": total - stated,
             "matching_sections": sorted(k for k, n in totals.items() if n == stated)})
+
+    result["overlaps"] = []
+    for r in rows("overlaps"):
+        left, right = key(r["left"]), key(r["right"])
+        require(left != right and left in pools and right in pools, "invalid pool comparison")
+        result["overlaps"].append({"id": r["id"], "left": left, "right": right,
+            "source": r["source"], **overlap(pools[left], pools[right])})
 
     result["amount_tests"] = []
     for r in rows("amount_tests"):

@@ -91,6 +91,19 @@
         ]
       },
       "heading": 30
+    },
+    {
+      "id": "t",
+      "source": "s1",
+      "parts": {
+        "combined": [
+          10,
+          30,
+          15,
+          15
+        ]
+      },
+      "heading": 70
     }
   ],
   "accounts": [
@@ -137,6 +150,14 @@
       "source": "s1",
       "pool": "s",
       "target": 40
+    }
+  ],
+  "overlaps": [
+    {
+      "id": "size-check",
+      "source": "s1",
+      "left": "s",
+      "right": "t"
     }
   ]
 }
