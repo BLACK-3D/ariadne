@@ -130,5 +130,13 @@
         "cash": null
       }
     }
+  ],
+  "amount_tests": [
+    {
+      "id": "example-gap",
+      "source": "s1",
+      "pool": "s",
+      "target": 40
+    }
   ]
 }

@@ -48,6 +48,22 @@ def load(path):
     return json.loads(data, object_pairs_hook=unique_pairs)
 
 
+def combinations(values, target):
+    """Count single rows and unordered distinct row pairs in linear expected time."""
+    number(target)
+    counts = defaultdict(int)
+    single = pairs = 0
+    patterns = set()
+    for value in values:
+        diff = target - number(value)
+        single += int(value == target)
+        if diff in counts:
+            pairs += counts[diff]
+            patterns.add(tuple(sorted((value, diff))))
+        counts[value] += 1
+    return {"single_rows": single, "row_pairs": pairs, "amount_pairs": len(patterns)}
+
+
 def reconcile(doc):
     require(doc["version"] == 1 and type(doc["version"]) is int, "unsupported version")
     sources = doc["sources"]
@@ -119,6 +135,7 @@ def reconcile(doc):
         prior[group] = r, metrics
 
     # One schedule per class, date and unit. Exclude headings and embedded subtotals.
+    pools = {}
     for r in rows("schedules"):
         parts = r["parts"]
         require(isinstance(parts, dict) and parts, "schedule needs sections")
@@ -126,12 +143,19 @@ def reconcile(doc):
         for label, values in parts.items():
             require(isinstance(values, list) and values, "empty section")
             totals[key(label)] = sum(number(q) for q in values)
+        pools[r["id"]] = [v for part in parts.values() for v in part]
         stated = number(r["heading"])
         total = sum(totals.values())
         result["schedules"].append({"id": r["id"], "source": r["source"],
             "rows": sum(map(len, parts.values())), "subtotals": totals,
             "total": total, "total_minus_heading": total - stated,
             "matching_sections": sorted(k for k, n in totals.items() if n == stated)})
+
+    result["amount_tests"] = []
+    for r in rows("amount_tests"):
+        pool = key(r["pool"])
+        result["amount_tests"].append({"id": r["id"], "pool": pool, "source": r["source"],
+            "target": r["target"], **combinations(pools[pool], r["target"])})
 
     # Each evidence row describes a distinct lot within a stage. No fuzzy joins.
     lots = defaultdict(lambda: defaultdict(list))

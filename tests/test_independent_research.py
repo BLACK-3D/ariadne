@@ -3,7 +3,7 @@ import random
 import unittest
 from pathlib import Path
 
-from ariadne.independent_research import compare, reconcile, unique_pairs
+from ariadne.independent_research import combinations, compare, reconcile, unique_pairs
 
 
 class ReconciliationTests(unittest.TestCase):
@@ -104,3 +104,19 @@ class ReconciliationTests(unittest.TestCase):
             out = reconcile(self.d)
             self.assertEqual(out["holdings"][0]["issued_minus_expected"], 0)
             self.assertEqual(out["events"][0]["computed_close"], 70)
+
+    def test_pair_multiplicity(self):
+        self.assertEqual(combinations([1, 1, 2, 2, 2, 3, 4], 4),
+                         {"single_rows": 1, "row_pairs": 5, "amount_pairs": 2})
+        self.assertEqual(combinations([2], 4)["row_pairs"], 0)
+        self.assertEqual(reconcile(self.d)["amount_tests"][0]["row_pairs"], 2)
+
+    def test_pair_count_against_enumeration(self):
+        rng = random.Random(829)
+        for _ in range(500):
+            xs = [rng.randrange(10) for _ in range(rng.randrange(40))]
+            t = rng.randrange(19)
+            pairs = [(x, y) for i, x in enumerate(xs) for y in xs[i+1:] if x+y == t]
+            result = combinations(xs, t)
+            self.assertEqual(result["row_pairs"], len(pairs))
+            self.assertEqual(result["amount_pairs"], len({tuple(sorted(p)) for p in pairs}))
