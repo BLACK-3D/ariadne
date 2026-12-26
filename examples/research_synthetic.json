@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "case_id": "demo",
+  "sources": {
+    "s1": {
+      "locator": "Synthetic scenario only"
+    }
+  },
+  "opening": {
+    "units": 10
+  },
+  "events": [
+    {
+      "event": "issue",
+      "effective": "2024-01-02",
+      "series": "units",
+      "source": "s1",
+      "change": 70,
+      "reported_close": 70,
+      "revision": 0,
+      "id": "a",
+      "filed": "2024-02-01"
+    },
+    {
+      "event": "issue",
+      "effective": "2024-01-02",
+      "series": "units",
+      "source": "s1",
+      "change": 60,
+      "reported_close": 70,
+      "revision": 1,
+      "id": "b",
+      "filed": "2024-02-03"
+    },
+    {
+      "event": "issue",
+      "effective": "2024-01-02",
+      "series": "units",
+      "source": "s1",
+      "change": 60,
+      "reported_close": 70,
+      "revision": 1,
+      "id": "c",
+      "filed": "2024-02-02"
+    }
+  ],
+  "actions": {
+    "demo": {
+      "num": 2,
+      "den": 1,
+      "record_date": "2024-01-01"
+    }
+  },
+  "holdings": [
+    {
+      "action": "demo",
+      "holder": "holder1",
+      "unit": "common",
+      "level": "registered",
+      "source": "s1",
+      "units": 5,
+      "lot": "x",
+      "id": "h1",
+      "stage": "record",
+      "as_of": "2024-01-01"
+    },
+    {
+      "action": "demo",
+      "holder": "holder1",
+      "unit": "common",
+      "level": "registered",
+      "source": "s1",
+      "units": 10,
+      "lot": "x",
+      "id": "h2",
+      "stage": "issued",
+      "as_of": "2024-01-02"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "s",
+      "source": "s1",
+      "parts": {
+        "first": [
+          10,
+          30
+        ],
+        "second": [
+          30
+        ]
+      },
+      "heading": 30
+    }
+  ],
+  "accounts": [
+    {
+      "entity": "org",
+      "unit": "USD",
+      "source": "s1",
+      "id": "t1",
+      "as_of": "2023-12-31",
+      "balances": {
+        "assets": 100,
+        "liabilities": 60,
+        "equity": 40,
+        "cash": 4
+      }
+    },
+    {
+      "entity": "org",
+      "unit": "EUR",
+      "source": "s1",
+      "id": "t2",
+      "as_of": "2024-06-30",
+      "balances": {
+        "assets": 3
+      }
+    },
+    {
+      "entity": "org",
+      "unit": "USD",
+      "source": "s1",
+      "id": "t3",
+      "as_of": "2024-12-31",
+      "balances": {
+        "assets": 100,
+        "liabilities": 40,
+        "equity": 60,
+        "cash": null
+      }
+    }
+  ]
+}
