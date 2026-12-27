@@ -1,6 +1,6 @@
 """Ariadne Productions v0.1: offline rendering, provenance, validation and controlled publishing."""
 from __future__ import annotations
-import argparse, hashlib, json, math, re, shutil, subprocess, sys, textwrap, time, wave
+import argparse, hashlib, json, math, os, re, shutil, subprocess, sys, tempfile, textwrap, time, wave
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -106,30 +106,78 @@ def prepare_upload(folder,config):
     if m.get('files')!={k:sha(p/k) for k in ['brief.json','short.mp4','captions.srt']}: raise ValueError('artifact changed')
     if (p/'upload_receipt.json').exists() or (p/'upload_pending.json').exists(): raise ValueError('existing upload or unresolved attempt; reconcile in YouTube Studio')
     return b,m,c
-def upload(folder,config):
-    p=Path(folder); b,m,c=prepare_upload(p,config)
+def atomic_write(path,obj):
+    p=Path(path)
+    with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=p.parent,delete=False) as f:
+        tmp=Path(f.name)
+        json.dump(obj,f,ensure_ascii=False,indent=2)
+        f.flush(); os.fsync(f.fileno())
+    try: os.replace(tmp,p)
+    finally: tmp.unlink(missing_ok=True)
+
+def authorized_client(c):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
-    from googleapiclient.http import MediaFileUpload
     token=Path(c['token_file']).expanduser()
-    credentials=Credentials.from_authorized_user_file(str(token))
-    yt=build('youtube','v3',credentials=credentials,cache_discovery=False)
+    yt=build('youtube','v3',credentials=Credentials.from_authorized_user_file(str(token)),cache_discovery=False)
     obj=yt.channels().list(part='id',mine=True).execute()
-    ids={x['id'] for x in obj.get('items',[])}
-    if ids!={c['channel_id']}: raise ValueError('authorized channel does not uniquely match')
+    if obj.get('nextPageToken') or [x.get('id') for x in obj.get('items',[])]!=[c['channel_id']]:
+        raise ValueError('authorized channel does not uniquely match')
+    return yt
+
+def verify_remote(yt,folder):
+    """Read only. Keep the pending marker unless the exact upload is verified."""
+    p=Path(folder); pending_path=p/'upload_pending.json'; receipt_path=p/'upload_receipt.json'
+    if receipt_path.exists(): raise ValueError('receipt already exists; reconcile in Studio')
+    pending=read(pending_path); vid=pending.get('video_id')
+    if not isinstance(vid,str) or not vid: raise ValueError('unknown video ID; reconcile manually in Studio, do not re-upload')
+    if pending.get('files')!={k:sha(p/k) for k in ['brief.json','short.mp4','captions.srt']}:
+        raise ValueError('local artifacts changed')
+    obj=yt.videos().list(part='snippet,status,processingDetails',id=vid).execute(num_retries=0)
+    items=obj.get('items',[])
+    if len(items)!=1 or items[0].get('id')!=vid: raise ValueError('remote video not uniquely found; pending retained')
+    remote=items[0]; actual_channel=remote.get('snippet',{}).get('channelId')
+    status=remote.get('status',{}); privacy=status.get('privacyStatus')
+    if actual_channel!=pending['channel'] or privacy!=pending['visibility']:
+        raise ValueError('remote channel or visibility mismatch; inspect Studio')
+    processing=remote.get('processingDetails',{}).get('processingStatus')
+    if processing=='processing':
+        return {'status':'PROCESSING','video_id':vid}
+    if processing!='succeeded' or status.get('uploadStatus')!='processed':
+        raise ValueError('remote processing not verified; pending retained')
+    receipt={'status':'REMOTE_VERIFIED','video_id':vid,'channel_id':actual_channel,'visibility':privacy,
+             'processing_status':processing,'upload_status':status['uploadStatus'],'files':pending['files'],
+             'srt_uploaded':False,'verified_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+    atomic_write(receipt_path,receipt)
+    pending_path.unlink()
+    return receipt
+
+def upload(folder,config):
+    p=Path(folder); b,m,c=prepare_upload(p,config)
+    from googleapiclient.http import MediaFileUpload
+    yt=authorized_client(c)
+    pending={'channel':c['channel_id'],'files':m['files'],'visibility':c['visibility']}
     with (p/'upload_pending.json').open('x',encoding='utf-8') as f:
-        json.dump({'channel':c['channel_id'],'sha256':m['files']['short.mp4'],'visibility':c['visibility']},f)
-    # Pending marker is retained on any ambiguous exception. Never blind retry.
+        json.dump(pending,f);f.flush();os.fsync(f.fileno())
+    # Pending marker stays if the insert fails or its response is ambiguous.
     response=yt.videos().insert(part='snippet,status',body={'snippet':{'title':b['title'],'description':b['description']+'\n\n#Shorts','categoryId':'20'},'status':{'privacyStatus':c['visibility'],'selfDeclaredMadeForKids':False,'containsSyntheticMedia':False}},media_body=MediaFileUpload(str(p/'short.mp4'),mimetype='video/mp4',resumable=True)).execute(num_retries=0)
     vid=response.get('id')
-    if not vid: raise RuntimeError('no video ID; reconcile in Studio')
-    write(p/'upload_receipt.json',{'video_id':vid,'channel_id':c['channel_id'],'visibility':c['visibility'],'sha256':m['files']['short.mp4'],'response':response})
-    (p/'upload_pending.json').unlink(); return vid
+    if not isinstance(vid,str) or not vid: raise RuntimeError('no video ID; reconcile in Studio')
+    pending['video_id']=vid; atomic_write(p/'upload_pending.json',pending)
+    return verify_remote(yt,p)
+
+def reconcile(folder,config):
+    p=Path(folder); pending=read(p/'upload_pending.json'); c=read(config)
+    if pending.get('channel')!=c.get('channel_id') or pending.get('visibility')!=c.get('visibility'):
+        raise ValueError('config changed; use original channel and visibility')
+    return verify_remote(authorized_client(c),p)
 def main():
     ap=argparse.ArgumentParser(); sp=ap.add_subparsers(dest='cmd',required=True)
     a=sp.add_parser('render'); a.add_argument('brief'); a.add_argument('--out',default='out')
-    a=sp.add_parser('upload'); a.add_argument('folder'); a.add_argument('--config',required=True)
+    for command in ('upload','reconcile'):
+        a=sp.add_parser(command); a.add_argument('folder'); a.add_argument('--config',required=True)
     args=ap.parse_args()
     if args.cmd=='render': print(render(args.brief,args.out))
-    elif args.cmd=='upload': print(upload(args.folder,args.config))
+    elif args.cmd=='upload': print(json.dumps(upload(args.folder,args.config)))
+    elif args.cmd=='reconcile': print(json.dumps(reconcile(args.folder,args.config)))
 if __name__=='__main__': main()
