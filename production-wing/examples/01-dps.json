@@ -1,0 +1,14 @@
+{
+ "id":"01-dps-is-not-damage",
+ "title":"Why higher DPS can lose a fight | Game Design Lab",
+ "description":"An original game-design worked example. Two fictional weapons show why time-to-kill depends on discrete hit counts and timing, not just damage per second. No real game stats or third-party footage.",
+ "rights":"original-illustration",
+ "provenance":["Original mathematical example: targets have 100 HP; weapons A and B have 60 and 40 damage, respectively. Attacks start at time zero and repeat every 1.5 and 0.9 seconds; no misses or mitigation. DPS=A 40, B 44.44; shots to kill=ceil(HP/damage); time to kill=(shots-1)*interval."],
+ "scenes":[
+  {"headline":"MORE DPS. SLOWER KILL.","symbol":"≠","caption":"Damage per second doesn't tell the whole story.","narration":"One weapon has higher damage per second, yet it loses the fight. Here's why."},
+  {"headline":"The target has 100 HP","bars":[["Weapon A: damage",60],["Weapon B: damage",40]],"caption":"A attacks every 1.5 seconds. B every 0.9.","narration":"In our fictional game, weapon A hits for sixty every one point five seconds. Weapon B hits for forty every point nine."},
+  {"headline":"B wins on paper","bars":[["A: DPS",40],["B: DPS",44.4]],"caption":"The faster weapon has about 11% more DPS.","narration":"That makes B about eleven percent better on the damage per second chart."},
+  {"headline":"A wins the actual duel","bars":[["A: seconds to kill",1.5],["B: seconds to kill",1.8]],"caption":"First hits are immediate. Two hits versus three.","narration":"But if the first hit is instant, A needs two hits and kills in one point five seconds. B needs three, taking one point eight."},
+  {"headline":"Design for breakpoints","symbol":"!","caption":"Optimize time to kill, not a single tooltip stat.","narration":"The lesson for game designers: measure damage breakpoints and time to kill, not just the tooltip."}
+ ]
+}
