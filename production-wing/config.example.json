@@ -1,0 +1,6 @@
+{
+ "enabled": false,
+ "channel_id": "",
+ "visibility": "private",
+ "token_file": "youtube-token.json"
+}
