@@ -20,8 +20,23 @@ test_duplicate (test_production.UploadTests.test_duplicate) ... ok
 test_gate_accept (test_production.UploadTests.test_gate_accept) ... ok
 test_not_ready (test_production.UploadTests.test_not_ready) ... ok
 test_visibility_required (test_production.UploadTests.test_visibility_required) ... ok
+test_api_error (test_remote.RemoteReceipt.test_api_error) ... ok
+test_missing_fields (test_remote.RemoteReceipt.test_missing_fields) ... ok
+test_missing_remote_video (test_remote.RemoteReceipt.test_missing_remote_video) ... ok
+test_modified_caption (test_remote.RemoteReceipt.test_modified_caption) ... ok
+test_processing_failed (test_remote.RemoteReceipt.test_processing_failed) ... ok
+test_processing_pending (test_remote.RemoteReceipt.test_processing_pending) ... ok
+test_success_readback (test_remote.RemoteReceipt.test_success_readback) ... ok
+test_unknown_id (test_remote.RemoteReceipt.test_unknown_id) ... ok
+test_upload_status (test_remote.RemoteReceipt.test_upload_status) ... ok
+test_wrong_channel (test_remote.RemoteReceipt.test_wrong_channel) ... ok
+test_wrong_id (test_remote.RemoteReceipt.test_wrong_id) ... ok
+test_wrong_privacy (test_remote.RemoteReceipt.test_wrong_privacy) ... ok
+test_insert_ambiguous_blocks_retry (test_remote.UploadLifecycle.test_insert_ambiguous_blocks_retry) ... ok
+test_reconcile_different_config (test_remote.UploadLifecycle.test_reconcile_different_config) ... ok
+test_upload_processing_and_reconcile (test_remote.UploadLifecycle.test_upload_processing_and_reconcile) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 0.335s
+Ran 37 tests in 0.734s
 
 OK
