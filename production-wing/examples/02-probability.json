@@ -1,0 +1,14 @@
+{
+ "id":"02-reliable-damage",
+ "title":"Why average damage can deceive game designers #Shorts",
+ "description":"Original synthetic probability example: 100 damage guaranteed versus 200 at 50% and zero otherwise. Both average 100 damage per attempt, but have different probabilities of defeating a target with 100 HP.",
+ "rights":"original-illustration",
+ "provenance":["Fictional outcomes: deterministic 100 vs 50% 200 and 50% 0; expectation 100 in both; P(damage>=100) is 1 vs 0.5."],
+ "scenes":[
+  {"headline":"SAME DAMAGE. DIFFERENT ODDS.","symbol":"?","caption":"Two attacks can average the same damage.","narration":"Two attacks average exactly one hundred damage. But one is twice as reliable."},
+  {"headline":"A: guaranteed damage","bars":[["Damage",100]],"caption":"A deals 100 damage every attempt.","narration":"Attack A always deals one hundred damage."},
+  {"headline":"B: high variance","bars":[["On success",200],["On failure",0]],"caption":"B succeeds half the time. Its average is 100.","narration":"Attack B deals two hundred half the time and zero the other half. Its average is also one hundred."},
+  {"headline":"Can you defeat 100 HP?","bars":[["A: kill chance (%)",100],["B: kill chance (%)",50]],"caption":"Same expected output. Different kill probability.","narration":"Against a target with one hundred health, A succeeds every time. B succeeds just half the time."},
+  {"headline":"Measure reliability","symbol":"!","caption":"Evaluate the probability of the outcome you need.","narration":"The game design lesson: expected damage isn't the whole story. Measure the probability of achieving your goal."}
+ ]
+}
