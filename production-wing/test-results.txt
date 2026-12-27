@@ -1,0 +1,27 @@
+test_age (test_analytics.Analytics.test_age) ... ok
+test_duplicate (test_analytics.Analytics.test_duplicate) ... ok
+test_minimum (test_analytics.Analytics.test_minimum) ... ok
+test_replay (test_analytics.Analytics.test_replay) ... ok
+test_sparse (test_analytics.Analytics.test_sparse) ... ok
+test_zero (test_analytics.Analytics.test_zero) ... ok
+test_export (test_production.ArtifactTests.test_export) ... ok
+test_bad_bar (test_production.BriefTests.test_bad_bar) ... ok
+test_bad_id (test_production.BriefTests.test_bad_id) ... ok
+test_examples (test_production.BriefTests.test_examples) ... ok
+test_maths (test_production.BriefTests.test_maths) ... ok
+test_missing_provenance (test_production.BriefTests.test_missing_provenance) ... ok
+test_missing_rights (test_production.BriefTests.test_missing_rights) ... ok
+test_no_scene (test_production.BriefTests.test_no_scene) ... ok
+test_ambiguous (test_production.UploadTests.test_ambiguous) ... ok
+test_changed_video (test_production.UploadTests.test_changed_video) ... ok
+test_channel_required (test_production.UploadTests.test_channel_required) ... ok
+test_disabled (test_production.UploadTests.test_disabled) ... ok
+test_duplicate (test_production.UploadTests.test_duplicate) ... ok
+test_gate_accept (test_production.UploadTests.test_gate_accept) ... ok
+test_not_ready (test_production.UploadTests.test_not_ready) ... ok
+test_visibility_required (test_production.UploadTests.test_visibility_required) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.335s
+
+OK
