@@ -1,0 +1,143 @@
+{
+  "version": "0.1.0",
+  "as_of": "2026-12-28",
+  "paper_only": true,
+  "results": [
+    {
+      "id": "fictional-good",
+      "status": "REVIEW_CANDIDATE",
+      "input_basis": "synthetic",
+      "purchase_authorized": false,
+      "reasons": [],
+      "gtin14": "00012345678905",
+      "stockout_streak_observed_days": 3,
+      "lot_size": 24,
+      "upfront_commitment": "78.00",
+      "modeled_total_commitment": "80.40",
+      "base": {
+        "price": "18.00",
+        "units_sold": 21,
+        "referral_fee": "2.70",
+        "fulfillment_fee": "3.45",
+        "net_receipt_per_sale": "11.05",
+        "full_sellthrough_margin_per_unit": "7.70",
+        "lot_profit": "151.65",
+        "lot_roi": "188.62"
+      },
+      "stress": {
+        "price": "14.40",
+        "units_sold": 16,
+        "referral_fee": "2.16",
+        "fulfillment_fee": "3.45",
+        "net_receipt_per_sale": "7.99",
+        "full_sellthrough_margin_per_unit": "4.64",
+        "lot_profit": "47.44",
+        "lot_roi": "59.00"
+      },
+      "sources": [
+        "https://example.com/supplier",
+        "https://example.com/marketplace",
+        "https://example.com/freight",
+        "https://example.com/demand",
+        "https://example.com/stock/26",
+        "https://example.com/stock/27",
+        "https://example.com/stock/28"
+      ]
+    },
+    {
+      "id": "fictional-size-mismatch",
+      "status": "REJECT",
+      "reasons": [
+        "exact GTIN/variant/size/pack/condition mismatch"
+      ],
+      "purchase_authorized": false
+    },
+    {
+      "id": "fictional-thin-margin",
+      "status": "REJECT",
+      "input_basis": "synthetic",
+      "purchase_authorized": false,
+      "reasons": [
+        "total modeled commitment exceeds capital limit",
+        "nonpositive base or stress lot profit"
+      ],
+      "gtin14": "00012345678905",
+      "stockout_streak_observed_days": 3,
+      "lot_size": 24,
+      "upfront_commitment": "125.76",
+      "modeled_total_commitment": "128.16",
+      "base": {
+        "price": "7.98",
+        "units_sold": 21,
+        "referral_fee": "0.64",
+        "fulfillment_fee": "4.95",
+        "net_receipt_per_sale": "1.59",
+        "full_sellthrough_margin_per_unit": "-3.75",
+        "lot_profit": "-94.77",
+        "lot_roi": "-73.95"
+      },
+      "stress": {
+        "price": "6.38",
+        "units_sold": 16,
+        "referral_fee": "0.51",
+        "fulfillment_fee": "4.95",
+        "net_receipt_per_sale": "0.12",
+        "full_sellthrough_margin_per_unit": "-5.22",
+        "lot_profit": "-126.24",
+        "lot_roi": "-98.50"
+      },
+      "sources": [
+        "https://example.com/supplier",
+        "https://example.com/marketplace",
+        "https://example.com/freight",
+        "https://example.com/demand",
+        "https://example.com/stock/26",
+        "https://example.com/stock/27",
+        "https://example.com/stock/28"
+      ]
+    },
+    {
+      "id": "fictional-stockout-only",
+      "status": "HOLD",
+      "input_basis": "synthetic",
+      "purchase_authorized": false,
+      "reasons": [
+        "independent recent sales velocity evidence missing"
+      ],
+      "gtin14": "00012345678905",
+      "stockout_streak_observed_days": 3,
+      "lot_size": 24,
+      "upfront_commitment": "78.00",
+      "modeled_total_commitment": "80.40",
+      "base": {
+        "price": "18.00",
+        "units_sold": 21,
+        "referral_fee": "2.70",
+        "fulfillment_fee": "3.45",
+        "net_receipt_per_sale": "11.05",
+        "full_sellthrough_margin_per_unit": "7.70",
+        "lot_profit": "151.65",
+        "lot_roi": "188.62"
+      },
+      "stress": {
+        "price": "14.40",
+        "units_sold": 16,
+        "referral_fee": "2.16",
+        "fulfillment_fee": "3.45",
+        "net_receipt_per_sale": "7.99",
+        "full_sellthrough_margin_per_unit": "4.64",
+        "lot_profit": "47.44",
+        "lot_roi": "59.00"
+      },
+      "sources": [
+        "https://example.com/supplier",
+        "https://example.com/marketplace",
+        "https://example.com/freight",
+        "https://example.com/demand",
+        "https://example.com/stock/26",
+        "https://example.com/stock/27",
+        "https://example.com/stock/28"
+      ]
+    }
+  ]
+}
