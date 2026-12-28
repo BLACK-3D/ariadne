@@ -1,0 +1,14 @@
+Ariadne Productions private queue #03: Effective health
+Renderer: production-wing/production.py at GitHub commit 7e63d8aad33b5720b8b68b0e8771a5ff2a4b6da5 (unchanged).
+Content: original fictional example, no actual game stats, footage, music, or external assets.
+Arithmetic: 3/3 exact rational checks pass (100/(1-r) =100,200,400 for r=0,1/2,3/4).
+Full video decode completed. 720x1280, H.264/AAC, 32.754362s.
+Four representative decoded frames inspected; no clipping or overlapping text, numerical values and charts agree.
+Decoded audio mean -16.3 dBFS, peak -3.0 dBFS.
+Scene 1..4 decoded/source waveform correlations .99692,.99835,.99970,.99704; offsets +.021,+.057,+.092,+.128 seconds. Small concat delay; audio waveform matched narration source and captions begin within 0.13s before speech.
+Audio preview unsupported in this session; no subjective auditory quality claim. Two timestamp warnings during PCM extraction; full ordinary decode passed.
+No external publication, account access, or live upload performed.
+
+MP4 SHA-256: fe99b14c15083c462ac7becca952a066072485796ca9920bbe4be884e8dc61b1
+Brief SHA-256: 778f5bbb59e91e9d2de8b392c92fe17a0a578740940459fb44bd48b73eca3198
+Captions SHA-256: 5fba50bf3391859293cfe3fd8140ebbe8b38bdfea6ef6c7fbc0ab5203ef512f0
