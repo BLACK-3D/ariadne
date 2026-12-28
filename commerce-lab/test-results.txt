@@ -1,0 +1,49 @@
+test_2lb (test_commerce.CommerceTests.test_2lb) ... ok
+test_availability (test_commerce.CommerceTests.test_availability) ... ok
+test_budget (test_commerce.CommerceTests.test_budget) ... ok
+test_cli (test_commerce.CommerceTests.test_cli) ... ok
+test_condition_mismatch (test_commerce.CommerceTests.test_condition_mismatch) ... ok
+test_conflicting_evidence (test_commerce.CommerceTests.test_conflicting_evidence) ... ok
+test_decimal_units (test_commerce.CommerceTests.test_decimal_units) ... ok
+test_demand_caps_sales (test_commerce.CommerceTests.test_demand_caps_sales) ... ok
+test_demand_stale (test_commerce.CommerceTests.test_demand_stale) ... ok
+test_duplicate_day (test_commerce.CommerceTests.test_duplicate_day) ... ok
+test_explicit_missing (test_commerce.CommerceTests.test_explicit_missing) ... ok
+test_fee_thresholds (test_commerce.CommerceTests.test_fee_thresholds) ... ok
+test_future (test_commerce.CommerceTests.test_future) ... ok
+test_good (test_commerce.CommerceTests.test_good) ... ok
+test_gtin_bad_check (test_commerce.CommerceTests.test_gtin_bad_check) ... ok
+test_gtin_normalization (test_commerce.CommerceTests.test_gtin_normalization) ... ok
+test_gtin_numeric_rejected (test_commerce.CommerceTests.test_gtin_numeric_rejected) ... ok
+test_invalid_row (test_commerce.CommerceTests.test_invalid_row) ... ok
+test_invalid_url (test_commerce.CommerceTests.test_invalid_url) ... ok
+test_location_mismatch (test_commerce.CommerceTests.test_location_mismatch) ... ok
+test_missing_doc (test_commerce.CommerceTests.test_missing_doc) ... ok
+test_missing_permission (test_commerce.CommerceTests.test_missing_permission) ... ok
+test_moq (test_commerce.CommerceTests.test_moq) ... ok
+test_negative (test_commerce.CommerceTests.test_negative) ... ok
+test_no_seller_rights_from_synthetic (test_commerce.CommerceTests.test_no_seller_rights_from_synthetic) ... ok
+test_nonfinite (test_commerce.CommerceTests.test_nonfinite) ... ok
+test_out_of_scope_weight (test_commerce.CommerceTests.test_out_of_scope_weight) ... ok
+test_pack_mismatch (test_commerce.CommerceTests.test_pack_mismatch) ... ok
+test_price_fractional_cent (test_commerce.CommerceTests.test_price_fractional_cent) ... ok
+test_restock (test_commerce.CommerceTests.test_restock) ... ok
+test_return_reserve_math (test_commerce.CommerceTests.test_return_reserve_math) ... ok
+test_size_mismatch (test_commerce.CommerceTests.test_size_mismatch) ... ok
+test_stale (test_commerce.CommerceTests.test_stale) ... ok
+test_stale_freight (test_commerce.CommerceTests.test_stale_freight) ... ok
+test_stockout_not_demand (test_commerce.CommerceTests.test_stockout_not_demand) ... ok
+test_stress_reject (test_commerce.CommerceTests.test_stress_reject) ... ok
+test_unavailable_offer (test_commerce.CommerceTests.test_unavailable_offer) ... ok
+test_unconfirmed_freight (test_commerce.CommerceTests.test_unconfirmed_freight) ... ok
+test_unknown_hazmat (test_commerce.CommerceTests.test_unknown_hazmat) ... ok
+test_variant_mismatch (test_commerce.CommerceTests.test_variant_mismatch) ... ok
+test_wrong_demand_product (test_commerce.CommerceTests.test_wrong_demand_product) ... ok
+test_wrong_demand_scope (test_commerce.CommerceTests.test_wrong_demand_scope) ... ok
+test_wrong_stock_product (test_commerce.CommerceTests.test_wrong_stock_product) ... ok
+test_zero_freight_estimated (test_commerce.CommerceTests.test_zero_freight_estimated) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.049s
+
+OK
