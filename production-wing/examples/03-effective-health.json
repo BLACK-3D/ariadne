@@ -1,0 +1,53 @@
+{
+  "id": "03-effective-health",
+  "title": "50% damage reduction doesn't mean 50% more health",
+  "description": "Original game design math: effective health against a single damage type with constant fractional mitigation and no healing. A fictional 100 HP character needs 100, 200, or 400 raw damage to defeat at 0%, 50%, and 75% reduction. Actual games may use different formulas.",
+  "rights": "original-illustration",
+  "provenance": [
+    "Original fictional arithmetic. For health H and constant fractional damage reduction r in [0,1), raw damage to deplete health = H/(1-r), ignoring rounding, healing, shields and other mitigation. For H=100, r=0, 1/2, 3/4, effective health equals 100, 200, 400. No real game data."
+  ],
+  "scenes": [
+    {
+      "headline": "HALF THE DAMAGE. DOUBLE THE HEALTH.",
+      "symbol": "2×",
+      "caption": "Why 50% damage reduction is so powerful.",
+      "narration": "Fifty percent damage reduction doesn't mean fifty percent more health. It means you can survive twice as much raw damage."
+    },
+    {
+      "headline": "Start with 100 health",
+      "bars": [
+        [
+          "No reduction",
+          100
+        ],
+        [
+          "50% reduction",
+          200
+        ]
+      ],
+      "caption": "200 incoming damage × 0.5 = 100 actual damage.",
+      "narration": "Take a fictional character with one hundred health. With half the damage getting through, it takes two hundred incoming damage to defeat them."
+    },
+    {
+      "headline": "Now try 75% reduction",
+      "bars": [
+        [
+          "50% reduction",
+          200
+        ],
+        [
+          "75% reduction",
+          400
+        ]
+      ],
+      "caption": "400 incoming damage × 0.25 = 100 actual damage.",
+      "narration": "At seventy five percent reduction, only one quarter gets through. Now it takes four hundred incoming damage."
+    },
+    {
+      "headline": "Balance effective health",
+      "symbol": "÷",
+      "caption": "Effective health = HP ÷ fraction of damage taken.",
+      "narration": "Game designers, measure effective health. When mitigation rises by equal percentage points, survivability doesn't rise by equal amounts."
+    }
+  ]
+}
