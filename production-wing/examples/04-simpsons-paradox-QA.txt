@@ -1,0 +1,5 @@
+Original synthetic percentage-chart example: Simpson's paradox
+Base renderer: production-wing/production.py at 7e63d8aad33b5720b8b68b0e8771a5ff2a4b6da5. No core runtime change.
+Data: fictional A 9/10 two-point attempts and 40/100 three-point attempts; fictional B 80/100 and 3/10. A wins within each category (90% > 80%, 40% > 30%) yet loses combined (49/110 = 44.545...%, 83/110 = 75.4545...%). Five exact/rounded arithmetic assertions passed. Field-goal percentage, not scoring efficiency.
+Chart example uses a fixed 0–100% scale, labels percentages and explicitly notes fictional data in the banner. Example-only adaptation: set bar scale to 100 when percent_bars is true; add % to the displayed values. Valid input fixture within [0,100]; this is not a general-input renderer or change to the production runtime.
+QA: four representative decoded 720×1280 H.264/AAC frames, duration 29.821333 seconds. Full decode passed. Mean audio -16.8 dBFS, peak -2.5 dBFS. Source waveform correlations .99593,.99484,.99957,.99660 with offsets below .1 seconds; two raw PCM timestamp warnings; no subjective auditory claim. No external assets, music, or actual player data.
