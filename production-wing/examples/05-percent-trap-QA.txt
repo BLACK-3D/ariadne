@@ -1,0 +1,6 @@
+Original educational illustration only; no music, no market data.
+Exact rational arithmetic checks (5/5): 100*3/2=150; 150*1/2=75; mean(+1/2,-1/2)=0; 75/100-1=-1/4; 100/75-1=1/3.
+First render held: chart maximum varied between slides. Final isolated example renderer sets a common 0–150 scale, dollar labels; all four decoded midpoint frames inspected at 360×640. No core runtime change.
+Output: 720×1280, H.264/AAC, 32.721029 s, all frames decode; mean audio -16.7 dBFS, peak -1.8 dBFS. Original per-scene synthetic narration compared to decoded final audio RMS-envelope correlation: .9721, .9867, .9791, .9959; offsets 20, 50, 75, 105 ms (AAC/concat). These are alignment checks, not an independent human listening assessment. All three manifest hashes verified.
+MP4 SHA256: 4b903231dd39a1198ac4ea2072e8ac2c93b1d4732968639af89e8d4ee1d5b862
+Private review-ready output only. No verified remote publication.
