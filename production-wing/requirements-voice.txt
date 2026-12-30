@@ -1,0 +1,5 @@
+# Tested CPU-only environment: Python 3.12, FFmpeg installed externally.
+sherpa-onnx==1.13.8
+sherpa-onnx-core==1.13.8
+numpy==2.3.5
+Pillow==13.0.0

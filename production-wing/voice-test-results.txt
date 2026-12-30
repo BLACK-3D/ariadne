@@ -1,0 +1,7 @@
+Ariadne Productions v0.2.0 neural narration validation
+Model: original Kokoro-82M v1.0 full-precision ONNX (Apache 2.0). Stock voice Heart.
+Audition: five stock candidates on identical text, independent local ASR recovered all; old Flite misrecognized "Imagine". Selection informed by author voice grades; no claim of human listening study.
+Initial Sherpa 2.0.4 preview passed percent-trap 4/4 scene ASR but skipped some words on broader regression. Reject 2.0.4 as production default.
+Final: Sherpa 1.13.8 + bundled English phoneme fallback, matching local model/phoneme digests. Existing DPS fixture: 5/5 ASR segments preserve all substantive words, including here's, makes, designers, breakpoints, all numeric values. Full 720x1280 H264/AAC decode, 32.154667s, -17.07 LUFS, -1.82 dBTP, five frame checks. 54/54 unit/regression tests passed (37 previous + 17 new); corrupted download / traversal / missing model / CLI implicit fallback controls.
+Subjective realism and names or jargon still need human editorial QA. Not a universal phoneme guarantee. Windows runtime not exercised. No external publication, no token or model weights in repo.
+Sources: https://huggingface.co/hexgrad/Kokoro-82M ; https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md ; https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/kokoro.html ; https://github.com/k2-fsa/sherpa-onnx/issues/3731

@@ -74,7 +74,7 @@ def card(s,i,n,path):
 def probe(path):
     return json.loads(run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',path]))
 def dur(path): return float(probe(path)['format']['duration'])
-def render(brief,dest):
+def render(brief,dest,narrator=None):
     b=verify_brief(read(brief)); target=Path(dest).resolve()/b['id']
     if target.exists(): raise FileExistsError(str(target))
     target.mkdir(parents=True); write(target/'brief.json',b)
@@ -84,7 +84,10 @@ def render(brief,dest):
     for i,s in enumerate(b['scenes']):
         tag=f'{i:02}'; card(s,i,len(b['scenes']),target/f'{tag}.png')
         (target/f'{tag}.txt').write_text(s['narration'],encoding='utf-8')
-        run(['ffmpeg','-v','error','-f','lavfi','-i',f'flite=textfile={tag}.txt:voice=slt','-ar','48000',f'{tag}.wav'],cwd=target)
+        if narrator is None:
+            run(['ffmpeg','-v','error','-f','lavfi','-i',f'flite=textfile={tag}.txt:voice=slt','-ar','48000',f'{tag}.wav'],cwd=target)
+        else:
+            narrator.synthesize(s['narration'],target/f'{tag}.wav')
         d=math.ceil((dur(target/f'{tag}.wav')+.6)*30)/30
         # original static graphics with timed scenes; no music or outside footage
         run(['ffmpeg','-v','error','-loop','1','-framerate','30','-i',f'{tag}.png','-i',f'{tag}.wav','-af','apad','-t',str(d),'-c:v','libx264','-preset','fast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-ar','48000','-threads','2',f'{tag}.mp4'],cwd=target)
@@ -96,7 +99,8 @@ def render(brief,dest):
     p=probe(target/'short.mp4'); v=next(x for x in p['streams'] if x['codec_type']=='video'); a=next(x for x in p['streams'] if x['codec_type']=='audio')
     if (v['width'],v['height'])!=(W,H) or a['codec_name']!='aac' or not 10<=float(p['format']['duration'])<=60: raise ValueError('output format/duration failure')
     run(['ffmpeg','-v','error','-i',target/'short.mp4','-f','null','-'])
-    manifest={'status':'REVIEW_READY','source':b['provenance'],'rights':b['rights'],'duration':float(p['format']['duration']),'dimensions':[W,H],'audio':'ffmpeg flite slt; no music','files':{k:sha(target/k) for k in ['brief.json','short.mp4','captions.srt']},'rendered_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+    manifest={'status':'REVIEW_READY','source':b['provenance'],'rights':b['rights'],'duration':float(p['format']['duration']),'dimensions':[W,H],'audio':'ffmpeg flite slt; no music' if narrator is None else 'local neural narration; no music','files':{k:sha(target/k) for k in ['brief.json','short.mp4','captions.srt']},'rendered_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
+    if narrator is not None: manifest['voice']=narrator.provenance()
     write(target/'manifest.json',manifest); return target
 def prepare_upload(folder,config):
     p=Path(folder); b=verify_brief(read(p/'brief.json')); m=read(p/'manifest.json'); c=read(config)
@@ -174,10 +178,22 @@ def reconcile(folder,config):
 def main():
     ap=argparse.ArgumentParser(); sp=ap.add_subparsers(dest='cmd',required=True)
     a=sp.add_parser('render'); a.add_argument('brief'); a.add_argument('--out',default='out')
+    a.add_argument('--voice-model-dir',default=os.environ.get('ARIADNE_VOICE_MODEL_DIR'))
+    a.add_argument('--voice',default='heart',choices=['heart','bella','michael','fenrir','puck'])
+    a.add_argument('--voice-speed',type=float,default=.97)
+    a.add_argument('--legacy-voice',action='store_true',help='Explicitly select old robotic fallback')
     for command in ('upload','reconcile'):
         a=sp.add_parser(command); a.add_argument('folder'); a.add_argument('--config',required=True)
     args=ap.parse_args()
-    if args.cmd=='render': print(render(args.brief,args.out))
+    if args.cmd=='render':
+        if args.legacy_voice:
+            if args.voice_model_dir: ap.error('choose either neural or legacy voice, not both')
+            print(render(args.brief,args.out))
+        else:
+            if not args.voice_model_dir: ap.error('neural voice requires --voice-model-dir or ARIADNE_VOICE_MODEL_DIR; legacy voice requires --legacy-voice')
+            from neural_voice import NeuralNarrator
+            narrator=NeuralNarrator(args.voice_model_dir,args.voice,args.voice_speed)
+            print(render(args.brief,args.out,narrator))
     elif args.cmd=='upload': print(json.dumps(upload(args.folder,args.config)))
     elif args.cmd=='reconcile': print(json.dumps(reconcile(args.folder,args.config)))
 if __name__=='__main__': main()

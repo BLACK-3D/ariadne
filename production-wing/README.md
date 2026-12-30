@@ -1,23 +1,32 @@
-# Ariadne Productions v0.1.1
+# Ariadne Productions v0.2.0
 Local-first, original short-form media wing; standalone and deliberately isolated from Ariadne's protected runtime. The examples are fictional educational illustrations, not live game stats or recycled footage.
 
 ## Roles
 - Research/editorial: select original ideas, verify numerical claims and record sources/rights; no fabricated earnings or identity.
 - Script/storyboard: create structured scene briefs (see examples).
-- Render: local Pillow graphics, FFmpeg speech synthesis/encoding, captions and H.264/AAC MP4. No music, third-party footage or licensed material assumed.
+- Render: local Pillow graphics, Kokoro neural narration and FFmpeg encoding, captions and H.264/AAC MP4. No music, third-party footage or licensed material assumed.
 - QA: independently recompute claims, check visuals, audio levels, full decoding, dimensions, duration, and manifest hashes. Review captions and voice quality before external use.
 - Distribution: disabled by default. Only the expressly authorized channel ID, explicit visibility and exact rendered bytes may pass the publishing gate. Duplicate/ambiguous attempts need read-only reconciliation; no automatic retry or channel switching.
 - Learning: collect actual YouTube Studio metrics after publication; record production time, average view duration, retention and eligible metrics, compare by topic rather than raw views; never invent counts or optimize using a single viral post.
 
 ## Setup
-Python 3.10+, Pillow, FFmpeg/ffprobe with libflite, fonts. For optional live upload, Google official API client packages and per-channel OAuth token with youtube.upload plus youtube.readonly scopes. The token must remain outside GitHub. No live connection is necessary to render.
+Python 3.12 recommended, Pillow, FFmpeg/ffprobe, and fonts. No subscription or cloud inference is needed. The default CLI now requires a locally installed neural narrator and fails closed rather than silently returning to robotic narration. The separate upload workflow and existing API remain unchanged.
+
 ```
-python -m pip install Pillow
-python production.py render examples/01-dps.json
-python production.py render examples/02-probability.json
+python -m venv .venv
+# Linux: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements-voice.txt
+python prepare_voice_model.py models
+python production.py render examples/01-dps.json --voice-model-dir models/kokoro-multi-lang-v1_0
 python -m unittest discover -s tests -v
 ```
-Each job creates a new directory containing PNGs, individual voice/scene renders, SRT captions, video, exact brief and manifest. Existing output directories are not overwritten. Cloud Linux was tested; Windows needs a build of FFmpeg containing flite and fonts.
+
+[Hexgrad Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) weights Apache 2.0, [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) Apache 2.0, audited full precision v1.0 stock voices. No voice cloning, no private input transferred. One-time model archive ~334 MiB; CPU inference. The setup helper checks exact archive and model-file SHA-256 before loading; if a release changes, stop and re-review. Tested Linux Python 3.12; Windows support is documented by sherpa, not live-tested by us.
+
+Voice default: **heart** (developer model-card grade A), selected from same-text auditions. Other allowed presets: bella, michael, fenrir, puck via `--voice`. `--voice-speed 0.97` controls pace, and `ARIADNE_VOICE_MODEL_DIR` supplies a configured path. Full precision CPU synthesis, consistent pronunciation lexicon, mono 48 kHz, EBU loudness target -16 LUFS/true peak -2 dB. Write narration with spelled-out numbers and unfamiliar terms phonetically where needed; independently transcribe and review new scripts before publishing. Production pins Sherpa 1.13.8 with its English phoneme fallback (2.0.4 skipped some common words); the model and stock voice are unchanged. Unusual technical terms still require review.
+
+Each job creates a new directory with PNGs, voice/scene renders, SRT captions re-timed from actual generated audio, MP4, exact brief and manifest (including voice/model file hashes). Existing output directories are not overwritten. Legacy comparison only: `python production.py render examples/01-dps.json --legacy-voice` (requires FFmpeg with libflite; leave ARIADNE_VOICE_MODEL_DIR unset). The Python render API without a narrator preserves previous behavior for compatibility. External publishing still disabled until verified channel and exact authorization.
 
 ## Publishing
 Create a separate branded YouTube channel or explicitly select an existing one. Set up OAuth via the official instructions at https://developers.google.com/youtube/data/guides/uploading_a_video. Use both channel-read and upload scopes, with a user-approved OAuth grant. Copy config.example.json to a private local config, specify the confirmed channel ID and visibility (private for initial verification) and token path. OAuth tokens must not be shipped with code or examples.
