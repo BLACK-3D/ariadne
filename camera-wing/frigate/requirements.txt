@@ -1,0 +1,2 @@
+# Optional live adapter dependency; offline replay uses only Python standard library.
+paho-mqtt==2.2.0
