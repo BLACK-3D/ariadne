@@ -106,7 +106,7 @@ namespace AriadneDesktop {
             StopEngine();
             token.ThrowIfCancellationRequested();progress("Verifying local runtime and model");
             PinnedAssets.VerifyCpu(AppDomain.CurrentDomain.BaseDirectory);
-            Verify(client,"5d0ab64d9ad20e7d22f77d580e76ff90316c877e133e7519f18a1a1e91026a5b");
+            Verify(client,"41628430713ee9e2bb4666243631ca8d2631121c028aa0a248f26d5d25c4d340");
             Verify(dll,"7db229f43ec39f070b92b97e4504358d6e4666edae54dcf2b2a5c3fc79ae62e6");
             Verify(model,PinnedAssets.ModelHash);
             token.ThrowIfCancellationRequested();
@@ -271,15 +271,28 @@ namespace AriadneDesktop {
         [STAThread] static int Main(string[] args){
             if(args.Length==1&&args[0]=="--vault-self-test")return KnowledgeVault.SelfTest(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"vault-selftest.json"));
             if(args.Length==1&&args[0]=="--archive-self-test")return ArchiveReader.SelfTest(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"archive-selftest.json"));
+            if(args.Length==1&&args[0]=="--evidence-self-test")return EvidenceCheck.SelfTest(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"evidence-selftest.json"));
+            if(args.Length==1&&args[0]=="--format-self-test"){
+                var output=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"format-selftest.json");
+                try{
+                    var tests=new[]{new[]{"Reply with exactly HARBOR-8.","HARBOR-8"},new[]{"Output only the word cobalt.","cobalt"},new[]{"What is 9 plus 8? Reply only with the number.","17"},new[]{"Return only the uppercase form of stone.","STONE"},new[]{"Copy this value exactly: J3-Z","J3-Z"},new[]{"A box has four red and three yellow counters. How many yellow? Number only.","3"},new[]{"The sample label is OWL-2. Return the label only.","OWL-2"},new[]{"Which month follows April? One word only.","May"},new[]{"Output only a JSON array containing integers 6 and 7 without spaces.","[6,7]"},new[]{"Return only lowercase MEADOW.","meadow"},new[]{"Repeat exactly the sequence XY-456.","XY-456"},new[]{"Write only the number of letters in the word cat.","3"}};
+                    var rows=new List<object>();int passed=0;
+                    using(var b=new Backend()){
+                        foreach(var t in tests){var watch=Stopwatch.StartNew();string actual=b.Ask(t[0],1,CancellationToken.None,s=>{})[0].Text.Trim();bool ok=actual==t[1];if(ok)passed++;rows.Add(new{question=t[0],expected=t[1],actual=actual,ok=ok,ms=watch.Elapsed.TotalMilliseconds});}b.StopEngine();
+                    }
+                    File.WriteAllText(output,new JavaScriptSerializer().Serialize(new{status=passed==tests.Length?"PASS":"PARTIAL",passed,total=tests.Length,scope="fresh exact-format prompts through native client; no factual validation",tests=rows}),new UTF8Encoding(false));return passed==tests.Length?0:3;
+                }catch(Exception e){File.WriteAllText(output,new JavaScriptSerializer().Serialize(new{status="FAIL",error=e.Message}),new UTF8Encoding(false));return 1;}
+            }
             if(args.Length==1&&args[0]=="--self-test"){
                 var output=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"desktop-selftest.json");
                 try{
                     using(var b=new Backend()){
                         var one=b.Ask("Reply with exactly the identifier ARIADNE-LOCAL-7.",1,CancellationToken.None,s=>{});
                         var three=b.Ask("Explain in one sentence why a model file is larger than its runtime.",3,CancellationToken.None,s=>{});
-                        var receipt=new {status="PASS",single=one,council=three,scope="local synthetic prompts only; checked owned loopback, response shape, process cleanup on Dispose"};
-                        b.StopEngine();File.WriteAllText(output,new JavaScriptSerializer().Serialize(receipt),new UTF8Encoding(false));
-                    }return 0;
+                        bool exact=one.Count==1&&one[0].Text.Trim()=="ARIADNE-LOCAL-7";
+                        var receipt=new {status=exact?"PASS":"SEMANTIC_FAIL",transport_pass=true,exact_identifier=exact,single=one,council=three,scope="local synthetic prompts only; exact identifier and three role response shapes; no claim of general answer accuracy"};
+                        b.StopEngine();File.WriteAllText(output,new JavaScriptSerializer().Serialize(receipt),new UTF8Encoding(false));return exact?0:3;
+                    }
                 }catch(Exception e){File.WriteAllText(output,new JavaScriptSerializer().Serialize(new{status="FAIL",error=e.Message}),new UTF8Encoding(false));return 1;}
             }
             if(args.Length!=0&&!(args.Length==1&&args[0]=="--library"))return 2;
@@ -291,7 +304,8 @@ namespace AriadneDesktop {
                 }):null;
                 Action encyclopedia=()=>{try{new EncyclopediaWindow{Owner=home}.ShowDialog();}catch(Exception ex){MessageBox.Show(home,ex.Message,"Encyclopedia unavailable");}};
                 Action manuals=()=>{try{new ManualsWindow{Owner=home}.ShowDialog();}catch(Exception ex){MessageBox.Show(home,ex.Message,"Manuals unavailable");}};
-                home=new VaultWindow(new KnowledgeVault(),chat,encyclopedia,manuals);app.Run(home);return 0;
+                Action evidence=()=>{try{new EvidenceWindow{Owner=home}.ShowDialog();}catch(Exception ex){MessageBox.Show(home,ex.Message,"Evidence check unavailable");}};
+                home=new VaultWindow(new KnowledgeVault(),chat,encyclopedia,manuals,evidence);app.Run(home);return 0;
             }catch(Exception e){MessageBox.Show("Ariadne could not open: "+e.Message,"Ariadne",MessageBoxButton.OK,MessageBoxImage.Error);return 1;}
         }
     }
