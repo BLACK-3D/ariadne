@@ -1,0 +1,7 @@
+ariadne_cpp
+ariadne_cpp.exe
+build/
+__pycache__/
+*.gguf
+*.log
+*.private.json
