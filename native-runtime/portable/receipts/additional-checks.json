@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-31",
+  "library_only": {
+    "status": "PASS",
+    "files_at_launch": [
+      "Ariadne.exe"
+    ],
+    "card_count": 16,
+    "checks_passed": 21,
+    "replay_queries": 1200,
+    "embedded_load_ms": 55.5941,
+    "replay_ms": 846.6023,
+    "scope": "No model or engine files in executable directory; UI constructed; OS network was not disabled."
+  },
+  "packaging_fixture": {
+    "status": "PASS",
+    "inert_fixture": true,
+    "verified_archive_entries": 8,
+    "tampered_input_rejected_before_archive_creation": true,
+    "bytes": 24367,
+    "sha256": "04fb387e4b127aefc48a9c6f0bfde5c258f10981ba3713ed51a33711645874fd"
+  },
+  "model_smoke": {
+    "status": "PASS",
+    "one_response": true,
+    "three_roles": true,
+    "no_listener_after": true
+  },
+  "limits": "Tested on existing supported Windows GPU machine only; no clean-machine or network-disabled certification; local archive not publicly distributed."
+}
