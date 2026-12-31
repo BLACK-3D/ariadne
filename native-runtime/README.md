@@ -1,111 +1,56 @@
-# Ariadne.cpp / Blood evaluation pilot v0.1
+# Ariadne Blood Desktop
 
-A small C++17, model-agnostic **local client**, not a new transformer engine. It
-runs one or three bounded, text-only perspectives over the same prefix using
-either Ollama's native chat API or an OpenAI-compatible local server. No shell,
-filesystem tools, automatic model download, scheduler, self-modification,
-persistent prompt cache, or agent authority. The backend performs all
-inference. This does not replace or start the existing Ariadne.
+**One icon. One conversation. Native inference underneath.**
 
-## Why Blood
+This is the dedicated native-runtime development section for Ariadne's Blood-based desktop candidate. It combines the Mac-inspired Windows interface, native C++ client, pinned Blood engine build evidence, and the complete 16-phase migration roadmap. It is not a production replacement for the existing Ariadne.
 
-The upstream project originally linked as blood.cpp is now
-[llama.blood](https://github.com/Heman10x-NGU/llama.blood/tree/7accbc030a445b399b7f8cfc548fdd378aa971d1),
-MIT, using [Blood](https://github.com/anomalyco/blood) plus Metal/CUDA kernels.
-Its README advertises up to 3.92x on an H100 for 16 concurrent Llama 3.2 3B
-agents (322.2 vs 358.4 tokens/s for one agent, 2533 vs 646.3 for 16).
-That is an upstream result, not this pilot's measurement. Single-stream may
-lose. Small binary size excludes model weights, GPU allocations, context,
-and libraries. Shared-prefix cache reuse is an engine property; this client
-only supplies a common initial prompt. The backend may serialize calls or
-use different tokenization. This is not a fork and includes no upstream code.
+## Start here
 
-Upstream documents experimental Windows CUDA building with Blood 0.0.28,
-Git Bash, MSVC/Windows SDK/Clang and nvcc; Windows was tested upstream on RTX
-4090. Inkling 2 is not supported on Windows. Do not use Windows disk prompt
-caching (upstream refuses it). Newer Qwen checkpoints are not assumed to
-be compatible. Start with a supported small GGUF (e.g. Llama 3.2 3B Q4_K_M)
-and compare the **same hash** on both engines. Do not install or run a
-third-party installer blindly: inspect pinned source, verify publisher and
-hash, review native bridges and locked dependencies, isolate build and
-benchmark using synthetic text. No cloud or model download by this client.
+| Resource | Purpose |
+| --- | --- |
+| [Implementation roadmap](ROADMAP.md) | All 16 phases, interface and backend architecture, migration gates |
+| [Codex handoff](CODEX_HANDOFF.md) | Exact next work package and acceptance checks |
+| [Desktop app](desktop/README.md) | One-click Windows setup, layout, selftest and lifecycle |
+| [Native client](CLIENT_REFERENCE.md) | Original C++ build commands, protocol, fixture tests (historical reference; see current status below) |
+| [C++ source](main.cpp) · [WPF shell source](desktop/AriadneDesktop.cs) | Inference client and user interface |
+| [Benchmarks](receipts/blood-rtx5060ti-20261231.json) · [llama.cpp reference](receipts/rtx5060ti-llama-baseline-20261231.json) | Real GPU raw measurements, settings, hash pins, limitations |
+| [Compatibility patch](receipts/compatibility.patch) · [Benchmark runner](receipts/benchmark_blood_windows.py) · [Quality harness](receipts/quality_compare.py) | Reproduce the candidate evaluation |
+| [Desktop selftest](desktop/desktop-selftest.json) · [Client tests](test-results.txt) | Recorded end-to-end synthetic smoke and local transport regressions |
+| [Changelog](CHANGELOG.md) | Updates and evidence checkpoints |
 
-## Build and run
+## Operator experience
 
-Linux with gcc 14 and libcurl 8.14.1 tested:
+Open **Ariadne Blood** from the installed Desktop shortcut. Type a message and Send; the local engine starts for that conversation. Chat gives a single response. Choose Council for three advisory perspectives. Stop engine or close Ariadne to stop its owned processes. No terminal, browser, cloud subscription, or manual server management is needed for the staged Windows installation.
+
+The compiled frontend is a thin WPF desktop shell (47,104 bytes), native C++ client (333,312 bytes), and native Blood CUDA server (4,064,256 bytes). Sizes exclude runtime libraries and model weights; the demonstrated GGUF is about 2.5 GB. There is no model-driven tool execution, automatic mission scheduler, or persisted chat in this candidate.
+
+## Current verified status · 2026-12-31
+
+- Windows x64, MSVC 14.44.35207, CUDA nvcc 13.4.92 targeting sm_120, Blood 0.0.28, RTX 5060 Ti. Native CLI/server compiled and selfchecked; scoped compatibility patch recorded.
+- Same pinned Qwen3-4B Q4_K_M GGUF, 3072-token shared prefix workload shape, 128 new tokens per role, three measured rounds per configuration.
+
+| Concurrent roles | Blood aggregate decode tok/s | llama.cpp aggregate decode tok/s | Blood / llama.cpp |
+| ---: | ---: | ---: | ---: |
+| 1 | 102.5 | 113.5 | 0.90× |
+| 3 | 269.2 | 320.3 | 0.84× |
+| 8 | 718.7 | 688.8 | 1.04× |
+| 16 | 1032.9 | 993.3 | 1.04× |
+
+Blood was modestly faster for 8–16 concurrent decode streams but slower for 1–3 and estimated combined warm-workload elapsed time. Prompt length matched, not token content. Both engines scored 4/6 on small greedy answer checks; neither offers a general quality or speed win. Keep fallback and continue matched workload testing.
+
+Windows native client integration: **12/12 passed**. Desktop smoke: **PASS** (one single response, three Council role responses, verified process cleanup, no remaining listener). Smoke is not full semantic validation or security certification. macOS packaging remains future work; the design approach is Mac-inspired, not a current macOS binary.
+
+## Developer setup
+
 ```sh
-g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -pthread main.cpp -lcurl -o ariadne_cpp
-strip ariadne_cpp
-python3 test_pilot.py ./ariadne_cpp
-python3 bench_mock.py ./ariadne_cpp
+git clone --branch blood-desktop https://github.com/BLACK-3D/ariadne.git
+cd ariadne/native-runtime
 ```
 
-Windows (build instructions, not tested here): install an approved C++17
-toolchain, CMake and libcurl >=7.85 (e.g. reviewed, pinned vcpkg dependency
-curl:x64-windows). From an x64 Native Tools Developer shell, assuming vcpkg
-already installed at VCPKG_ROOT:
-```powershell
-cmake -S . -B build -A x64 "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
-cmake --build build --config Release
-python test_pilot.py .\build\Release\ariadne_cpp.exe
-```
-No system changes or auto installs are performed. The DLLs must be on PATH
-or beside the executable; use the toolchain's official deployment method.
+Build and test the client using [CLIENT_REFERENCE.md](CLIENT_REFERENCE.md). The Blood source is [pinned upstream llama.blood](https://github.com/Heman10x-NGU/llama.blood/tree/7accbc030a445b399b7f8cfc548fdd378aa971d1), MIT. Follow the pinned upstream build instructions after reviewing dependencies, and apply only [the recorded compatibility patch](receipts/compatibility.patch) when relevant. See both receipts for exact versions, source revision, model hash, dependency hashes and benchmark configuration. [Desktop instructions](desktop/README.md) describe required layout, compiler flags and the real smoke entry point. The model and local compiled executables are not tracked here; this is source, documentation, and evidence, not a downloadable packaged installer.
 
-Only when you have independently confirmed the local inference process,
-its loaded model, cloud-disabled config and port (example values):
-```powershell
-'Explain why model weights and runtime binary sizes differ.' | .\build\Release\ariadne_cpp.exe --backend ollama --port 11445 --model your-installed-model --agents 1 --tokens 128
-'Review a fictional inventory forecast.' | .\build\Release\ariadne_cpp.exe --backend openai --port 8081 --model local --agents 3 --tokens 64
-```
-Send only prompts you intend to disclose to that local backend. The second
-example requires a separately installed/started Blood or llama.cpp server
-on loopback port 8081; no live Blood service is bundled. Numeric loopback is
-enforced in the client, not a guarantee that an arbitrary local service
-cannot relay traffic. API endpoint is fixed, redirects and proxies disabled,
-16 KiB prompt, 1 MiB response per role, up to 512 new tokens per call,
-connect/deadline bounds, no retries. The result is one JSON object per role
-in stable order. `transport_ok` means HTTP 200 with nonempty UTF-8, not
-validated model success. `body` is the raw response as an escaped JSON
-string, not executable code. Parse it for the backend-specific model text.
-For three roles, suggestions are independent reports, not a plan that
-executes itself. Treat output as untrusted; do not auto-apply it.
+Historical provenance: the original [implementation checkpoint eb225a1](https://github.com/BLACK-3D/ariadne/tree/eb225a1499f8c9072f67eb09a623588adbe1e6fc/native-runtime) preserves the earlier README and build manifest at their recorded paths. `manifest.json` documents that client-build snapshot, not the expanded documentation tree. The [original Linux reference](https://github.com/BLACK-3D/ariadne/tree/503cd71637dbc64eb7fd9b41232f0662bd6d433a/native-runtime) records fixture CPU overhead, not real model throughput.
 
-## Reproducible evidence
+## Next step
 
-`test_pilot.py`: twelve loopback integration tests; single, three actually
-overlapping mock requests, both API paths, exact prompt encoding, proxy
-suppression, invalid args/UTF-8/oversize, HTTP errors, redirect refusal,
-timeout. `benchmark.json`: raw 50 paired cold-process timings each arm at
-one and three concurrent requests against the same local synthetic HTTP
-server (200 measured process launches, 400 measured mock responses). The
-Python reference is a matched stdlib script; this is overhead only, not a
-comparison with existing Ariadne or a GPU benchmark. Binary dynamically
-links libcurl and platform libraries; no Python dependency for client runtime.
-`comparison-test.txt`: paired-engine comparator smoke using two **mock**
-servers, not actual inference. `compare_engines.py` is an optional
-operator-run paired harness for explicitly started, trusted local endpoints,
-identical GGUF, quantization, context/template, decoding, and workloads.
-It checks model response structure and prints all outputs and measured
-end-to-end latency/aggregate tokens per second; no fabricated token counts.
-Prefer isolated sequential engine measurements when two loaded models would
-compete for RAM/VRAM. No TTFT measurement in this nonstreaming version.
-Check token quality/parity, model config, process memory and GPU allocations
-before claiming a win. Keep candidate behind a manually reviewed gate:
-same model hashes and settings, no regressions on held-out math/code tasks,
-and meaningful throughput or memory improvement across fresh matched runs.
-
-## Status
-Linux client compiled and mock-tested. Windows compiler + CUDA toolkit and
-Blood runtime were not available in preflight; real Windows executable,
-native Blood inference, local token rate, VRAM, and actual Ariadne parity
-remain unverified. No live service or paused project modified.
-
-### Measured mock results (Linux x86-64; not inference)
-
-| Roles | C++ median | Python median | Ratio Python/C++ |
-|---|---:|---:|---:|
-| 1 | 21.170 ms | 139.904 ms | 6.609x |
-| 3 | 23.605 ms | 129.863 ms | 5.502x |
-
-Stripped executable: 56,136 bytes, dynamically linked. Benchmark test responses are fictional.
+Implement the P01–P04 **read-only fixture contract parity** bridge and lifecycle hardening. The full roadmap preserves deterministic external policy, explicit permission, independent verification, audit, and review gates. Keep the backend rigorous while making the interface feel effortless. See [CODEX_HANDOFF.md](CODEX_HANDOFF.md).
