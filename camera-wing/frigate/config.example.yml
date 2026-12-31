@@ -1,0 +1,64 @@
+# Inert until the owner explicitly configures and enables a camera.
+mqtt:
+  enabled: false
+  host: 127.0.0.1
+auth:
+  enabled: true
+tls:
+  enabled: true
+record:
+  enabled: false
+  continuous:
+    days: 0
+  motion:
+    days: 0
+  alerts:
+    retain:
+      days: 2
+      mode: motion
+  detections:
+    retain:
+      days: 0
+      mode: motion
+snapshots:
+  enabled: false
+audio:
+  enabled: false
+audio_transcription:
+  enabled: false
+face_recognition:
+  enabled: false
+lpr:
+  enabled: false
+semantic_search:
+  enabled: false
+notifications:
+  enabled: false
+objects:
+  track: [person, car]
+  genai:
+    enabled: false
+review:
+  genai:
+    enabled: false
+  detections:
+    enabled: false
+birdseye:
+  enabled: false
+cameras:
+  demo_camera:
+    enabled: false
+    ffmpeg:
+      inputs:
+        - path: rtsp://192.0.2.1/example
+          roles: [detect, record]
+    detect:
+      enabled: false
+      fps: 5
+    zones:
+      owner_zone:
+        coordinates: "0.1,0.6,0.9,0.6,0.9,0.9,0.1,0.9"
+    review:
+      alerts:
+        labels: [person, car]
+        required_zones: [owner_zone]
