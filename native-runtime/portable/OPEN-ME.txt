@@ -1,6 +1,6 @@
 ARIADNE KNOWLEDGE VAULT - FIELD EDITION PREVIEW
 
-Double click Ariadne.exe. Choose Knowledge Vault to browse the 16 embedded starter references instantly. Chat and Council use the bundled local Qwen3-4B model; the model is loaded only when you send a message. Stop engine to free resources. There is no cloud account or remote endpoint. No network download is performed by this app.
+Double click Ariadne.exe to open the searchable Knowledge Vault immediately. Browse the 16 embedded starter references without waiting for AI. Choose Local AI / Council only if you want to open the optional chat; the bundled Qwen3-4B model is loaded only when you send a message. Stop engine to free resources. There is no cloud account or remote endpoint. No network download is performed by this app.
 
 This is a Windows x64 pilot tested on an RTX 5060 Ti with CUDA sm_120 support, not a universal Windows or macOS installer. The library does not depend on the GPU; local AI needs the verified NVIDIA driver and compatible hardware, Windows .NET Framework/WPF and any required OS runtime libraries. No guarantee of use on an untested clean computer. No self-updates, background missions, or model-driven control.
 
