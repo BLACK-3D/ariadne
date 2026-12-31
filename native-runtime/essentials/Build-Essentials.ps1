@@ -29,7 +29,7 @@ $fw=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 $references=@('System.dll','System.Core.dll','System.Xaml.dll','System.Web.Extensions.dll','WPF\WindowsBase.dll','WPF\PresentationCore.dll','WPF\PresentationFramework.dll','WPF\UIAutomationTypes.dll','WPF\UIAutomationProvider.dll')|ForEach-Object{Join-Path $fw $_}
 $cards=Join-Path $here 'cards.json'
 $exe=Join-Path $out 'Ariadne.exe'
-$argsList=@('/nologo','/target:winexe','/platform:x64','/optimize+','/warnaserror+','/langversion:7.3',"/out:$exe","/win32icon:$Icon","/resource:$cards,Ariadne.Knowledge.cards.json")+($references|ForEach-Object{"/reference:$_"})+@((Join-Path $here 'AriadneEssentials.cs'),(Join-Path $here 'KnowledgeVault.cs'),(Join-Path $here 'ArchiveReader.cs'),(Join-Path $here ("PinnedAssets-"+$Variant+".cs")))
+$argsList=@('/nologo','/target:winexe','/platform:x64','/optimize+','/warnaserror+','/langversion:7.3',"/out:$exe","/win32icon:$Icon","/resource:$cards,Ariadne.Knowledge.cards.json")+($references|ForEach-Object{"/reference:$_"})+@((Join-Path $here 'AriadneEssentials.cs'),(Join-Path $here 'KnowledgeVault.cs'),(Join-Path $here 'ArchiveReader.cs'),(Join-Path $here 'EvidenceCheck.cs'),(Join-Path $here ("PinnedAssets-"+$Variant+".cs")))
 & $Compiler @argsList
 if($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $exe)){throw 'Compile failed'}
 Copy-Item -LiteralPath $cards -Destination (Join-Path $out 'cards.json')
