@@ -3,6 +3,9 @@
 **Authority:** Original Moonshot master v1.1 remains the governing roadmap. This is a parallel implementation path, not a release decision. No existing phase is automatically accepted or promoted; the existing deployment remains untouched.
 
 ## North star
+
+The primary deliverable is now [Ariadne Field Edition](FIELD_EDITION.md): a single-install or portable offline library and local assistant for survival, recovery and practical human knowledge. Offline, deterministic references remain available when AI is unavailable. Native model, approved corpus and search index travel together; a Mac-like experience never means weaker backend controls. The full phase mapping below remains the implementation reference.
+
 Give the operator a single quiet, coherent desktop application while preserving a deep, permissioned system underneath it. One icon opens Ariadne; one chat field begins work. A user does not need to manage model servers, terminals, ports, virtual environments, agent IDs or tool routing. Advanced capability is exposed only when useful, through explicit controls rather than hidden autonomous privileges.
 
 ## Interface in layers
