@@ -220,7 +220,7 @@
   "client": [
     {
       "name": "ariadne_cpp.exe",
-      "sha256": "5d0ab64d9ad20e7d22f77d580e76ff90316c877e133e7519f18a1a1e91026a5b"
+      "sha256": "41628430713ee9e2bb4666243631ca8d2631121c028aa0a248f26d5d25c4d340"
     },
     {
       "name": "libcurl-x64.dll",
