@@ -1,14 +1,18 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "source_baseline": "https://github.com/Heman10x-NGU/llama.blood/tree/7accbc030a445b399b7f8cfc548fdd378aa971d1",
   "build": {
-    "platform": "Linux x86_64",
-    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
-    "libcurl": "libcurl 8.14.1",
-    "binary_sha256": "29ee0ba498fe891a61112e5ec50e351f7feda14a315b74500440a179a945d660"
+    "platform": "Windows x64",
+    "compiler": "MSVC v143 14.44.35207 (/W4 /WX)",
+    "libcurl": "8.24.0 official Windows binary",
+    "binary_sha256": "5d0ab64d9ad20e7d22f77d580e76ff90316c877e133e7519f18a1a1e91026a5b",
+    "binary_bytes": 333312,
+    "libcurl_dll_sha256": "7db229f43ec39f070b92b97e4504358d6e4666edae54dc2b2a5c3fc79ae62e6",
+    "libcurl_dll_bytes": 3786344,
+    "tests": "12/12 Windows mock tests"
   },
   "files": {
-    "main.cpp": "31fe28f04e32e903599378d3363c553c16d413b05f9aff18dff9b5175f83f141",
+    "main.cpp": "b9e99d8c4c461134b9272e800df4a211c52eb927d5b806d12e2bda196eb04c3a",
     "CMakeLists.txt": "57c221f5cc451b23212a60f92b862569e16afd27f0b271eaed230e681a020c60",
     "README.md": "81526a62142a0d53df6a97fc6d99b81ccada51461358e14b261e9d0d632ba8c0",
     "test_pilot.py": "0c60bca6122a848aeadd1b19b61c459ca436530975ab0a28cb5bf3d275222e57",
@@ -20,5 +24,15 @@
     "benchmark.json": "91d501972e7e5e1178c4383cde76144294c9c01cad2d2e54306eb664d05cdb4a",
     ".gitignore": "579e0ddaf37f2687ba6e2b5edddfb7adccef1fe83ec810a1fb91f1d36f2a9cf7"
   },
-  "scope": "mock only; no GPU, real model, or Windows build"
+  "scope": "Native Windows build verified; separate real GPU benchmark receipts. Historic Linux results refer to v0.1.0.",
+  "previous_linux_reference": {
+    "commit": "503cd71637dbc64eb7fd9b41232f0662bd6d433a",
+    "build": {
+      "platform": "Linux x86_64",
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "libcurl": "libcurl 8.14.1",
+      "binary_sha256": "29ee0ba498fe891a61112e5ec50e351f7feda14a315b74500440a179a945d660"
+    },
+    "scope": "Original v0.1.0 Linux fixture timing; not inference."
+  }
 }
