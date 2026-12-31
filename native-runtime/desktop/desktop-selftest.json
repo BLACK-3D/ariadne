@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-31",
+  "status": "PASS",
+  "app_bytes": 47104,
+  "app_sha256": "f30c28e429c3d0be666cad895a8580e359936655ecbe2c5c7024e77c004272a6",
+  "source_sha256": "0ec052c74d9a2b539c592a3db0e1623212ce9874b38e106110b7189a63cdab09",
+  "icon_sha256": "0039c3036f2d3c3d7f9dc826137e8eb7a34196adc18e4bb0f78d6cc3983f20fe",
+  "shortcut": "verified target, no auto-start",
+  "no_listener_after": true,
+  "first_integrity_test": "FAIL_CLOSED (transcription error corrected with publisher-verified DLL)",
+  "visual": "native WPF desktop window opened; layout and accessibility elements inspected",
+  "synthetic": {
+    "status": "PASS",
+    "single": [
+      {
+        "Role": "assistant",
+        "Text": "ARIADNE-LOCAL-7"
+      }
+    ],
+    "council": [
+      {
+        "Role": "planner",
+        "Text": "A model file is larger than its runtime because it contains the entire trained parameters and architecture information, which is necessary for the model to function but not required during the actual execution of the model."
+      },
+      {
+        "Role": "critic",
+        "Text": "A model file is larger than its runtime because it includes not only the trained parameters but also additional data such as architecture definitions, optimization states, and metadata, which are necessary for the model to function correctly during training and inference."
+      },
+      {
+        "Role": "verifier",
+        "Text": "A model file is larger than its runtime because it includes not only the trained parameters but also additional data such as layer configurations, optimization information, and metadata, which are necessary for the model to function correctly during inference but not required for the actual runtime execution."
+      }
+    ],
+    "scope": "local synthetic prompts only; checked owned loopback, response shape, process cleanup on Dispose"
+  }
+}
