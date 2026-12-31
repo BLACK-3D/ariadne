@@ -7,7 +7,7 @@
     "libcurl": "8.24.0 official Windows binary",
     "binary_sha256": "5d0ab64d9ad20e7d22f77d580e76ff90316c877e133e7519f18a1a1e91026a5b",
     "binary_bytes": 333312,
-    "libcurl_dll_sha256": "7db229f43ec39f070b92b97e4504358d6e4666edae54dc2b2a5c3fc79ae62e6",
+    "libcurl_dll_sha256": "7db229f43ec39f070b92b97e4504358d6e4666edae54dcf2b2a5c3fc79ae62e6",
     "libcurl_dll_bytes": 3786344,
     "tests": "12/12 Windows mock tests"
   },
