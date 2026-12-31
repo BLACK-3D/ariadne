@@ -1,5 +1,11 @@
 # Blood Desktop development log
 
+## 2026-12-31 — Field Essentials v0.3 local evaluation (not publicly promoted)
+
+- Built strict 1,691,820,739-byte compact ZIP (285,214 abbreviated Wikipedia articles) and 2,074,512,122-byte extended ZIP (290,034 full-text articles); both fit GitHub 2 GiB asset limit, compact fits decimal 2 GB target.
+- New native read-only article title search and 30 source-linked cards, six verified local PDFs, optional experimental CPU inference using prior native C++ client. 46/46 archive entry hashes both variants; 184 vault/reader check instances including exact compact extraction and model-free test. 1.5B Q3/Q4 10/12 fictional reference cases; integrated response shape passed but identifier failed. No safety AI qualification.
+- Compact locally installed with verified new desktop shortcut. Public signing, license review and clean-room offline qualification still required. [Source, manifest, receipts, release gates](essentials/README.md).
+
 ## 2026-12-31 — v0.2 library-first candidate (not promoted)
 
 - Default launch opens Knowledge Vault; optional local Chat/Council is deliberate, with a strict reference-only entry retained. Existing packages/checkpoints unchanged.
