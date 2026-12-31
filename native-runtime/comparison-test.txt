@@ -1,0 +1,1 @@
+Comparator fixture: 8 invocations and 16 responses validated. No real engine used.
