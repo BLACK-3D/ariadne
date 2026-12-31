@@ -1,0 +1,42 @@
+[
+  {
+    "path": "Ariadne.exe",
+    "bytes": 76288,
+    "sha256": "cc51ae1a7cbf411b3461fdc88fe7689c7e56c28705b66aea41053337e3f4f9d9"
+  },
+  {
+    "path": "cards.json",
+    "bytes": 12282,
+    "sha256": "a4307f693351b8b4ed4fa496b0a485a97a65046ec267b50403249bda0a662c20"
+  },
+  {
+    "path": "OPEN-ME.txt",
+    "bytes": 1363,
+    "sha256": "5108d03b40048841b52a627ebcec0c8f4cdc5aba87d74c3bee26c74474b47b87"
+  },
+  {
+    "path": "models/Qwen3-4B-Q4_K_M.gguf",
+    "bytes": 2497280256,
+    "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+  },
+  {
+    "path": "runtime/ariadne_cpp.exe",
+    "bytes": 333312,
+    "sha256": "5d0ab64d9ad20e7d22f77d580e76ff90316c877e133e7519f18a1a1e91026a5b"
+  },
+  {
+    "path": "runtime/libcurl-x64.dll",
+    "bytes": 3786344,
+    "sha256": "7db229f43ec39f070b92b97e4504358d6e4666edae54dcf2b2a5c3fc79ae62e6"
+  },
+  {
+    "path": "runtime/llama-blood-server.exe",
+    "bytes": 4064256,
+    "sha256": "92d61c34c29e9d5252ef6fc0721b1df6409d296b4d579bcaac423054b1ef0b1d"
+  },
+  {
+    "path": "Knowledge-Handbook.txt",
+    "bytes": 9508,
+    "sha256": "12036757a0d3ed70354c3488d43b0e7f7b37ae48049ca3cbc12798abc59e7815"
+  }
+]
