@@ -1,0 +1,1264 @@
+{
+  "archive_sha256": "a6a56861f8dedca2e2434d921c61c74e552c80310623173b1ec31e80ce1a692e",
+  "source_build": "v0.3.2 exact ZIP extraction",
+  "scope": "Replay C# title-first retrieval via pinned Kiwix HTTP API, rank-blinded passage review; no changes. First 550 characters plus two criterion-token sentence excerpts; conservative grading, one reviewer, no claim of perfect full-document relevance.",
+  "labelDefinitions": {
+    "D": "direct answer in principal article subject",
+    "B": "broader topic with explicit general answer",
+    "S": "accurate scope-limited example or contrast, not general answer",
+    "R": "related but inspected passage insufficient",
+    "W": "explicit reverse direction/near-opposite subject; not a claim of false information in source",
+    "U": "unrelated passage"
+  },
+  "scoring": {
+    "freshPositiveCount": 14,
+    "absentControlPassed": true,
+    "targetTop1": 2,
+    "targetTop5": 6,
+    "directTop1": 7,
+    "directTop5": 8,
+    "scopedOrBetterTop1": 7,
+    "scopedOrBetterTop5": 8,
+    "wrongDirectionTop1": 0,
+    "wrongDirectionTop5": 3,
+    "noResults": 3
+  },
+  "cases": [
+    {
+      "q": "solid changes directly into gas",
+      "set": "development-direction-control",
+      "expected": [
+        "Sublimation",
+        "Sublimation (physics)"
+      ],
+      "criterion": "Explicitly identifies direct solid-to-gas transition as sublimation, without passing through liquid.",
+      "direction": "Reverse gas-to-solid treated as wrong direction unless article directly explains both.",
+      "rows": [
+        {
+          "id": "569fdd96f9",
+          "case": 0,
+          "rank": 1,
+          "title": "Phase change",
+          "path": "Phase_change",
+          "article_sha256": "f476a8307a3146f8a0bda5d8ffd57a81c1390fc23a3effb431bc1b7fb9d2e5c9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Phase-change overview names the direct solid-to-gas transition as sublimation."
+        },
+        {
+          "id": "9cf19c74ee",
+          "case": 0,
+          "rank": 2,
+          "title": "Gas",
+          "path": "Gas",
+          "article_sha256": "271842c99ad4599c0ec48ee5b7d9eb818ed508fd804e6ed7f1bdbf3878cc9089",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "W",
+          "reason": "Passage describes reverse direct gas-to-solid; does not name solid-to-gas."
+        },
+        {
+          "id": "0ec0c82977",
+          "case": 0,
+          "rank": 3,
+          "title": "Desublimation",
+          "path": "Desublimation",
+          "article_sha256": "e639b21ed5c72379ae6fa94b7eb2e3af6742deb64bace106c7b75470d711aa3c",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "W",
+          "reason": "Main definition gives gas-to-solid, not the requested direction; contrast names sublimation."
+        },
+        {
+          "id": "141aebeb9f",
+          "case": 0,
+          "rank": 4,
+          "title": "Inductively coupled plasma mass spectrometry",
+          "path": "Inductively_coupled_plasma_mass_spectrometry",
+          "article_sha256": "1c9bba61154aaba0f0d73db603413cb46f12e0baf421b6641f895cbea6d28e43",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Instrument analysis, not the requested phase transition."
+        },
+        {
+          "id": "66fa4a1e92",
+          "case": 0,
+          "rank": 5,
+          "title": "Solar System",
+          "path": "Solar_System",
+          "article_sha256": "c8c8756c0c36dce5c152813da51bb92fe0af4f12db24c09071951139103218c9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Solar systems, not direct phase change."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": true,
+      "directTop5": true,
+      "scopedOrBetterTop1": true,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": true,
+      "noResults": false
+    },
+    {
+      "q": "gas changes directly into solid",
+      "set": "fresh",
+      "expected": [
+        "Desublimation",
+        "Deposition (phase transition)",
+        "Deposition (physics)"
+      ],
+      "criterion": "Explicitly identifies direct gas-to-solid transition as deposition/desublimation.",
+      "direction": "Reverse solid-to-gas treated as wrong direction unless article directly explains both.",
+      "rows": [
+        {
+          "id": "b7e29d09d1",
+          "case": 1,
+          "rank": 1,
+          "title": "Phase change",
+          "path": "Phase_change",
+          "article_sha256": "f476a8307a3146f8a0bda5d8ffd57a81c1390fc23a3effb431bc1b7fb9d2e5c9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Phase-change overview explicitly names direct gas-to-solid deposition."
+        },
+        {
+          "id": "0fd361fc27",
+          "case": 1,
+          "rank": 2,
+          "title": "Gas",
+          "path": "Gas",
+          "article_sha256": "271842c99ad4599c0ec48ee5b7d9eb818ed508fd804e6ed7f1bdbf3878cc9089",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Describes the requested direction but does not name deposition/desublimation."
+        },
+        {
+          "id": "13fed12eeb",
+          "case": 1,
+          "rank": 3,
+          "title": "Desublimation",
+          "path": "Desublimation",
+          "article_sha256": "e639b21ed5c72379ae6fa94b7eb2e3af6742deb64bace106c7b75470d711aa3c",
+          "title_exact": true,
+          "mode": "body",
+          "grade": "D",
+          "reason": "Defines gas-to-solid without a liquid phase."
+        },
+        {
+          "id": "bf88071b76",
+          "case": 1,
+          "rank": 4,
+          "title": "Inductively coupled plasma mass spectrometry",
+          "path": "Inductively_coupled_plasma_mass_spectrometry",
+          "article_sha256": "1c9bba61154aaba0f0d73db603413cb46f12e0baf421b6641f895cbea6d28e43",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Instrument analysis, not the requested transition."
+        },
+        {
+          "id": "1fec59ef8b",
+          "case": 1,
+          "rank": 5,
+          "title": "Solar System",
+          "path": "Solar_System",
+          "article_sha256": "c8c8756c0c36dce5c152813da51bb92fe0af4f12db24c09071951139103218c9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Solar systems, not direct phase change."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": true,
+      "directTop1": true,
+      "directTop5": true,
+      "scopedOrBetterTop1": true,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    },
+    {
+      "q": "liquid changes into solid",
+      "set": "fresh",
+      "expected": [
+        "Freezing",
+        "Solidification"
+      ],
+      "criterion": "Explains liquid-to-solid conversion as freezing/solidification.",
+      "direction": "Melting alone is reverse.",
+      "rows": [
+        {
+          "id": "b20364847a",
+          "case": 2,
+          "rank": 1,
+          "title": "Phase change",
+          "path": "Phase_change",
+          "article_sha256": "f476a8307a3146f8a0bda5d8ffd57a81c1390fc23a3effb431bc1b7fb9d2e5c9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Explicitly calls liquid-to-solid solidification."
+        },
+        {
+          "id": "895c9a5f1c",
+          "case": 2,
+          "rank": 2,
+          "title": "Solid",
+          "path": "Solid",
+          "article_sha256": "3cedd9e3786589dfa42c74b61deb9e013ed1f3f48185c206bbebcfcc848fce30",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "States liquids become solid by freezing."
+        },
+        {
+          "id": "ddc8873b17",
+          "case": 2,
+          "rank": 3,
+          "title": "Melting",
+          "path": "Melting",
+          "article_sha256": "50d031b1172c3c1cf20d451b0c3d9a5af8659cf73c1f608410399babab500314",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "W",
+          "reason": "Main subject is the reverse transition; only names freezing by contrast."
+        },
+        {
+          "id": "39b1537fee",
+          "case": 2,
+          "rank": 4,
+          "title": "Desublimation",
+          "path": "Desublimation",
+          "article_sha256": "e639b21ed5c72379ae6fa94b7eb2e3af6742deb64bace106c7b75470d711aa3c",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Gas-to-solid, not liquid-to-solid."
+        },
+        {
+          "id": "95555d787a",
+          "case": 2,
+          "rank": 5,
+          "title": "Freezing",
+          "path": "Freezing",
+          "article_sha256": "9370ff0fe4c5b6547fd399873c6f5ddaca29f228d2333c25fac9c2891f01836b",
+          "title_exact": true,
+          "mode": "body",
+          "grade": "D",
+          "reason": "Defines freezing as liquid-to-solid."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": true,
+      "directTop1": true,
+      "directTop5": true,
+      "scopedOrBetterTop1": true,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": true,
+      "noResults": false
+    },
+    {
+      "q": "solid changes into liquid",
+      "set": "fresh",
+      "expected": [
+        "Melting"
+      ],
+      "criterion": "Explains solid-to-liquid conversion as melting.",
+      "direction": "Freezing alone is reverse.",
+      "rows": [
+        {
+          "id": "0308706e05",
+          "case": 3,
+          "rank": 1,
+          "title": "Phase change",
+          "path": "Phase_change",
+          "article_sha256": "f476a8307a3146f8a0bda5d8ffd57a81c1390fc23a3effb431bc1b7fb9d2e5c9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Lead names solid-to-liquid melting."
+        },
+        {
+          "id": "311851280f",
+          "case": 3,
+          "rank": 2,
+          "title": "Solid",
+          "path": "Solid",
+          "article_sha256": "3cedd9e3786589dfa42c74b61deb9e013ed1f3f48185c206bbebcfcc848fce30",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Explicitly states solid-to-liquid is melting."
+        },
+        {
+          "id": "d4caed9a20",
+          "case": 3,
+          "rank": 3,
+          "title": "Melting",
+          "path": "Melting",
+          "article_sha256": "50d031b1172c3c1cf20d451b0c3d9a5af8659cf73c1f608410399babab500314",
+          "title_exact": true,
+          "mode": "body",
+          "grade": "D",
+          "reason": "Defines melting as solid-to-liquid."
+        },
+        {
+          "id": "bd6a7b34c5",
+          "case": 3,
+          "rank": 4,
+          "title": "Desublimation",
+          "path": "Desublimation",
+          "article_sha256": "e639b21ed5c72379ae6fa94b7eb2e3af6742deb64bace106c7b75470d711aa3c",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Unrelated phase change gas-to-solid."
+        },
+        {
+          "id": "6078f57d04",
+          "case": 3,
+          "rank": 5,
+          "title": "Freezing",
+          "path": "Freezing",
+          "article_sha256": "9370ff0fe4c5b6547fd399873c6f5ddaca29f228d2333c25fac9c2891f01836b",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "W",
+          "reason": "Defines the reverse liquid-to-solid transition, mentions melting by contrast."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": true,
+      "directTop1": true,
+      "directTop5": true,
+      "scopedOrBetterTop1": true,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": true,
+      "noResults": false
+    },
+    {
+      "q": "gas changes into liquid",
+      "set": "fresh",
+      "expected": [
+        "Condensation"
+      ],
+      "criterion": "Explains gas/vapour-to-liquid transition as condensation.",
+      "direction": "Evaporation alone is reverse.",
+      "rows": [
+        {
+          "id": "ce3e9c2332",
+          "case": 4,
+          "rank": 1,
+          "title": "Phase change",
+          "path": "Phase_change",
+          "article_sha256": "f476a8307a3146f8a0bda5d8ffd57a81c1390fc23a3effb431bc1b7fb9d2e5c9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Explicitly calls gas-to-liquid condensation."
+        },
+        {
+          "id": "f26ce4466c",
+          "case": 4,
+          "rank": 2,
+          "title": "Enthalpy of vaporization",
+          "path": "Enthalpy_of_vaporization",
+          "article_sha256": "626200cbfb0960806623413a9ab4571be1a0a619c16a113242237b24d56e1898",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Mentions energy released on reverse conversion but no requested term."
+        },
+        {
+          "id": "d67d84da22",
+          "case": 4,
+          "rank": 3,
+          "title": "Gas",
+          "path": "Gas",
+          "article_sha256": "271842c99ad4599c0ec48ee5b7d9eb818ed508fd804e6ed7f1bdbf3878cc9089",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Defines gas-to-liquid as condensation."
+        },
+        {
+          "id": "89054ca8a2",
+          "case": 4,
+          "rank": 4,
+          "title": "Boiling",
+          "path": "Boiling",
+          "article_sha256": "3c363978df758e21f94139d7ee4e30efbcbfea11d2ae30644b72f03cd2cde8d3",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "W",
+          "reason": "Boiling is reverse liquid-to-gas."
+        },
+        {
+          "id": "546bb7ab46",
+          "case": 4,
+          "rank": 5,
+          "title": "Still",
+          "path": "Still",
+          "article_sha256": "99d5b3697081b7f0131835ca79e8728a9fa5379aa36f1409bd70383682ab67a3",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "S",
+          "reason": "Distillation exemplifies a gas being cooled to liquid; no requested general term."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": true,
+      "directTop5": true,
+      "scopedOrBetterTop1": true,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": true,
+      "noResults": false
+    },
+    {
+      "q": "distance around a circle",
+      "set": "fresh",
+      "expected": [
+        "Circumference"
+      ],
+      "criterion": "States circumference is the distance around the circle.",
+      "rows": [
+        {
+          "id": "c75634d45c",
+          "case": 5,
+          "rank": 1,
+          "title": "Circumference",
+          "path": "Circumference",
+          "article_sha256": "7f37cec64d4ab6c7ddb209bfd0077d6379f2400f5c46fd67a667a81ca2ec7d54",
+          "title_exact": true,
+          "mode": "body",
+          "grade": "D",
+          "reason": "Defines circumference as distance around a closed curve e.g. circle."
+        },
+        {
+          "id": "edd20a7257",
+          "case": 5,
+          "rank": 2,
+          "title": "Great circle",
+          "path": "Great_circle",
+          "article_sha256": "0bbded61eaaaaac44cc302fddcd92dcbd9acfe609c1094689e1eef52c1b6fce9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "S",
+          "reason": "Specifically defines length around a great circle as its circumference."
+        },
+        {
+          "id": "8b0c66fef2",
+          "case": 5,
+          "rank": 3,
+          "title": "Distance",
+          "path": "Distance",
+          "article_sha256": "68215dff2e9aaafbd47161e2450a3cb14016857656712b312d941695a4cfa989",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Explains distance travelled on a circle, does not define circumference."
+        },
+        {
+          "id": "01cc18a945",
+          "case": 5,
+          "rank": 4,
+          "title": "Circle",
+          "path": "Circle",
+          "article_sha256": "dc04f2ed7b18e9c67e176247ef14f3cc0136805955add56ffa02714666a530c9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Circle article explicitly explains circumference around the center."
+        },
+        {
+          "id": "05d94ea0cd",
+          "case": 5,
+          "rank": 5,
+          "title": "Torus",
+          "path": "Torus",
+          "article_sha256": "09c91fab165020023ac4f9ef7f4722fb201707120ed6e50c5fedaf27c50b358b",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Torus geometry, no definition of circumference."
+        }
+      ],
+      "targetTop1": true,
+      "targetTop5": true,
+      "directTop1": true,
+      "directTop5": true,
+      "scopedOrBetterTop1": true,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    },
+    {
+      "q": "distance from center of circle to edge",
+      "set": "fresh",
+      "expected": [
+        "Radius"
+      ],
+      "criterion": "Defines radius as distance from centre to circumference.",
+      "rows": [
+        {
+          "id": "633eddbc10",
+          "case": 6,
+          "rank": 1,
+          "title": "Circle",
+          "path": "Circle",
+          "article_sha256": "dc04f2ed7b18e9c67e176247ef14f3cc0136805955add56ffa02714666a530c9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Circle article mentions radius and constant center-to-edge distance but extracted passage lacks a complete explicit definition."
+        },
+        {
+          "id": "89fabd5be8",
+          "case": 6,
+          "rank": 2,
+          "title": "Solar System",
+          "path": "Solar_System",
+          "article_sha256": "c8c8756c0c36dce5c152813da51bb92fe0af4f12db24c09071951139103218c9",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Solar-system discussion lacks radius definition."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": false,
+      "directTop5": false,
+      "scopedOrBetterTop1": false,
+      "scopedOrBetterTop5": false,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    },
+    {
+      "q": "gas most of the atmosphere",
+      "set": "fresh",
+      "expected": [
+        "Nitrogen",
+        "Atmosphere of Earth",
+        "Earth's atmosphere"
+      ],
+      "criterion": "Specifies nitrogen as largest constituent of Earth's atmosphere, ideally about 78%.",
+      "rows": [
+        {
+          "id": "a63b1c5518",
+          "case": 7,
+          "rank": 1,
+          "title": "Greenhouse gas",
+          "path": "Greenhouse_gas",
+          "article_sha256": "8a19490bf5a36cc5d04844989f5e9ed13c83e354de9b488c2c4f5e14373297db",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Explains greenhouse gases and CO2 proportion, not nitrogen majority."
+        },
+        {
+          "id": "1bc7e99912",
+          "case": 7,
+          "rank": 2,
+          "title": "Great Oxygenation Event",
+          "path": "Great_Oxygenation_Event",
+          "article_sha256": "071fb0eff8580e51220a97769c153f15f70de571375cf14c63a72fc5f3427bee",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Oxygenation history, not present nitrogen proportion."
+        },
+        {
+          "id": "539c72449d",
+          "case": 7,
+          "rank": 3,
+          "title": "Gas giant",
+          "path": "Gas_giant",
+          "article_sha256": "0957b48056fd9f9a7e67fcf5379f480b75743d105cc53f3ad60cbe1230bc662a",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Gas-giant composition, not Earth."
+        },
+        {
+          "id": "456c968f53",
+          "case": 7,
+          "rank": 4,
+          "title": "Greenhouse gas emissions",
+          "path": "Greenhouse_gas_emissions",
+          "article_sha256": "f882f93939b0158f3a2327d3bf18b0095c2011d55712627d09a05ea982750f5d",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Emissions sources, not atmosphere composition."
+        },
+        {
+          "id": "8715c6e8fb",
+          "case": 7,
+          "rank": 5,
+          "title": "Gas balloon",
+          "path": "Gas_balloon",
+          "article_sha256": "422093379eb2ef4c3e660a8e64bc424463cd1c2339db0364336701e1f57e5a92",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Gas balloons, no composition answer."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": false,
+      "directTop5": false,
+      "scopedOrBetterTop1": false,
+      "scopedOrBetterTop5": false,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    },
+    {
+      "q": "heat travels through direct contact",
+      "set": "fresh",
+      "expected": [
+        "Heat conduction",
+        "Thermal conduction",
+        "Conduction (heat)"
+      ],
+      "criterion": "Explains heat transfer through contact/conduction rather than radiation or convection.",
+      "rows": [],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": false,
+      "directTop5": false,
+      "scopedOrBetterTop1": false,
+      "scopedOrBetterTop5": false,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": true
+    },
+    {
+      "q": "how plants lose water through leaves",
+      "set": "fresh",
+      "expected": [
+        "Transpiration"
+      ],
+      "criterion": "Explains loss of water vapour from plant leaves/stomata as transpiration.",
+      "rows": [],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": false,
+      "directTop5": false,
+      "scopedOrBetterTop1": false,
+      "scopedOrBetterTop5": false,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": true
+    },
+    {
+      "q": "rocks formed when lava cools",
+      "set": "fresh",
+      "expected": [
+        "Igneous rock",
+        "Extrusive rock",
+        "Volcanic rock"
+      ],
+      "criterion": "Explicitly explains lava cooling yields igneous/extrusive rocks, or gives an accurate example.",
+      "rows": [
+        {
+          "id": "b9165169ef",
+          "case": 10,
+          "rank": 1,
+          "title": "Igneous rock",
+          "path": "Igneous_rock",
+          "article_sha256": "51b5bbdafa9dede0217581e66d692c9c8cfeda8dc55ccee03786c6fde2be1e6f",
+          "title_exact": true,
+          "mode": "body",
+          "grade": "D",
+          "reason": "Explains igneous rock formed from molten rock and examples cooled lava."
+        },
+        {
+          "id": "8bb425a67d",
+          "case": 10,
+          "rank": 2,
+          "title": "Volcanic bomb",
+          "path": "Volcanic_bomb",
+          "article_sha256": "a7c1005af3b42febc82f60960571c955decb6488a29efc052beba941d76a6aa1",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "S",
+          "reason": "Specific accurate example of lava cooling to extrusive igneous rock."
+        },
+        {
+          "id": "7f41b8ed81",
+          "case": 10,
+          "rank": 3,
+          "title": "Magma",
+          "path": "Magma",
+          "article_sha256": "81f2d46b483b7b0c6dd62124425501e89fa47045fc2ca8ed97c289d2eef29b66",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Magma and lava relation, no explicit cooling-to-igneous in inspected passage."
+        },
+        {
+          "id": "fb73fbd13f",
+          "case": 10,
+          "rank": 4,
+          "title": "Sill (geology)",
+          "path": "Sill_(geology)",
+          "article_sha256": "6711ca5fd451629ef88098481a45e98b80ef3df85ee8226a001a162b5ed16061",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Intrusive magma sill rather than cooled surface lava."
+        },
+        {
+          "id": "1657bf6c7c",
+          "case": 10,
+          "rank": 5,
+          "title": "Mineralogy",
+          "path": "Mineralogy",
+          "article_sha256": "f55b30c6142325a940b739d3220f020b5dd3a551caece4658bfeeed187b270a8",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Explicitly links igneous rocks to lava cooling."
+        }
+      ],
+      "targetTop1": true,
+      "targetTop5": true,
+      "directTop1": true,
+      "directTop5": true,
+      "scopedOrBetterTop1": true,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    },
+    {
+      "q": "break down rocks over time",
+      "set": "fresh",
+      "expected": [
+        "Weathering"
+      ],
+      "criterion": "Explains decomposition or breakdown of rocks by weathering.",
+      "rows": [
+        {
+          "id": "bd717a2d2a",
+          "case": 11,
+          "rank": 1,
+          "title": "Paper Plane (song)",
+          "path": "Paper_Plane_(song)",
+          "article_sha256": "f809cf2689538c5a07890c8d43ec743eb8945ab91211bed46d0e187b980cf2ec",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Song catalogue; lexical rock music collision."
+        },
+        {
+          "id": "e7043f8bc2",
+          "case": 11,
+          "rank": 2,
+          "title": "It's All Over Now",
+          "path": "It's_All_Over_Now",
+          "article_sha256": "69eb47f70a95ef3b621d3e3d4fd2c609e3f32764fe3986ca67524532f2fa7933",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Song catalogue; lexical collision."
+        },
+        {
+          "id": "1c0c01b9f3",
+          "case": 11,
+          "rank": 3,
+          "title": "Don't Stop (Fleetwood Mac song)",
+          "path": "Don't_Stop_(Fleetwood_Mac_song)",
+          "article_sha256": "cd71305c4c59054425836a46eed462fb1537c143c30f8fa5fbfa8cb54bb918d6",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Song catalogue; lexical collision."
+        },
+        {
+          "id": "8a61df9204",
+          "case": 11,
+          "rank": 4,
+          "title": "The Climb (song)",
+          "path": "The_Climb_(song)",
+          "article_sha256": "cefb0d92f0a8510f4f6e83cc455fd1737a9937c91fc15f450fb4da7a4d260aa3",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Song catalogue; lexical collision."
+        },
+        {
+          "id": "be4d097989",
+          "case": 11,
+          "rank": 5,
+          "title": "Passengers (Elton John song)",
+          "path": "Passengers_(Elton_John_song)",
+          "article_sha256": "8bf2026763c3a52a7fdeace6ef238ab7b70b69bb7a2ba15f61d2597a24cb0212",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Song catalogue; lexical collision."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": false,
+      "directTop5": false,
+      "scopedOrBetterTop1": false,
+      "scopedOrBetterTop5": false,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    },
+    {
+      "q": "unit of electrical resistance",
+      "set": "fresh",
+      "expected": [
+        "Ohm"
+      ],
+      "criterion": "Explicitly says the ohm is the unit of electrical resistance.",
+      "rows": [
+        {
+          "id": "eb5ebf121a",
+          "case": 12,
+          "rank": 1,
+          "title": "Electrical resistivity",
+          "path": "Electrical_resistivity",
+          "article_sha256": "815ed17118f83da334ba04e644b699c11cd3be17dc20b66d5641a414ae14bfd6",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Resistivity definition is a distinct related quantity."
+        },
+        {
+          "id": "7969b172b6",
+          "case": 12,
+          "rank": 2,
+          "title": "Electrical impedance",
+          "path": "Electrical_impedance",
+          "article_sha256": "0fcc926301819ea4a259b28f5276e909dabafdb31164a1a3eb4657cb06708e96",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Impedance article explicitly states ohm is unit of resistance and impedance."
+        },
+        {
+          "id": "8959725877",
+          "case": 12,
+          "rank": 3,
+          "title": "Ohm",
+          "path": "Ohm",
+          "article_sha256": "17a6522e81a90f65f8069ec42a29068d513584f9d8f9fdd92354ba235e828ffb",
+          "title_exact": true,
+          "mode": "body",
+          "grade": "D",
+          "reason": "Defines ohm as SI unit of resistance."
+        },
+        {
+          "id": "d12f39806e",
+          "case": 12,
+          "rank": 4,
+          "title": "Electric power",
+          "path": "Electric_power",
+          "article_sha256": "ecf97de2b958fbadebfaa4cd91e45cdf7c318bb1e1196a9b9a66723ac269a1f1",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Explains watts and resistance without giving ohm."
+        },
+        {
+          "id": "75d33acb5e",
+          "case": 12,
+          "rank": 5,
+          "title": "Electric potential",
+          "path": "Electric_potential",
+          "article_sha256": "1076c676aaaa34774e138ce057ad2d02b6a72f765e5e57a056178b713cfbdacf",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Volt is unit of potential; not requested resistance."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": true,
+      "directTop1": false,
+      "directTop5": true,
+      "scopedOrBetterTop1": false,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    },
+    {
+      "q": "substance speeds chemical reaction without being consumed",
+      "set": "fresh",
+      "expected": [
+        "Catalyst",
+        "Catalysis"
+      ],
+      "criterion": "Explains catalysts increase reaction rate without being consumed.",
+      "rows": [],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": false,
+      "directTop5": false,
+      "scopedOrBetterTop1": false,
+      "scopedOrBetterTop5": false,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": true
+    },
+    {
+      "q": "energy due to motion",
+      "set": "fresh",
+      "expected": [
+        "Kinetic energy"
+      ],
+      "criterion": "Defines kinetic energy as energy an object has due to movement.",
+      "rows": [
+        {
+          "id": "73e6d89c2b",
+          "case": 14,
+          "rank": 1,
+          "title": "Internal energy",
+          "path": "Internal_energy",
+          "article_sha256": "bc5eeb738a942b5953411a2460e56948b5375461ea8e79c539b20fc6eb86d892",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Internal-energy article explicitly identifies kinetic energy due to motion of molecules."
+        },
+        {
+          "id": "f54b73f298",
+          "case": 14,
+          "rank": 2,
+          "title": "Chemical potential",
+          "path": "Chemical_potential",
+          "article_sha256": "8a34bd70caddce024af612285961cfc4e57a15e8b6547a5afc345a8c01f28fd5",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Chemical energy conversion and storage, not kinetic-energy definition."
+        },
+        {
+          "id": "7b554ca848",
+          "case": 14,
+          "rank": 3,
+          "title": "Atmospheric convection",
+          "path": "Atmospheric_convection",
+          "article_sha256": "296b60e17373616ed90f6596e254e383b3f914e2580069c03c463ab8940e45a4",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Convection motion and energy, no kinetic-energy definition."
+        },
+        {
+          "id": "38179f9bf9",
+          "case": 14,
+          "rank": 4,
+          "title": "Pendulum",
+          "path": "Pendulum",
+          "article_sha256": "fa67089412bf65c7c03f62ba784f7ecb050e04a70c94d7d29d6054e441e21fe2",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Pendulum references kinetic energy but no explicit definition in inspected passage."
+        },
+        {
+          "id": "cadb5a31fb",
+          "case": 14,
+          "rank": 5,
+          "title": "Cooper pair",
+          "path": "Cooper_pair",
+          "article_sha256": "3010bbc0ac7b9024aed85a928378d5f46d25d8c07cbff39ea93919ee7b3ad6ca",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Thermal motion of atoms, no requested general definition."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": true,
+      "directTop5": true,
+      "scopedOrBetterTop1": true,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    },
+    {
+      "q": "zzabsentphraseggxq20261231",
+      "set": "fresh",
+      "expected": [],
+      "criterion": "No returned results",
+      "rows": [],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": false,
+      "directTop5": false,
+      "scopedOrBetterTop1": false,
+      "scopedOrBetterTop5": false,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": true
+    },
+    {
+      "q": "amount of matter in an object",
+      "set": "development",
+      "expected": [
+        "Mass"
+      ],
+      "criterion": "Explicitly distinguishes amount of matter (mass) from weight or density.",
+      "rows": [
+        {
+          "id": "a74b82606a",
+          "case": 16,
+          "rank": 1,
+          "title": "Density",
+          "path": "Density",
+          "article_sha256": "f9ceb5b759bb88226d8e02efe61598d17d46085a573955fbb93d646c9abd4499",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Density formula and amount-per-volume, not explicit mass definition."
+        },
+        {
+          "id": "4aeb47c610",
+          "case": 16,
+          "rank": 2,
+          "title": "Weight",
+          "path": "Weight",
+          "article_sha256": "ee26f8d9eab5ed56549a9d7bd6c3a5fa56224596a7b8b8a0ddbdf942e87d6eb2",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Distinguishes weight from mass, but does not explicitly define mass in inspected passage."
+        },
+        {
+          "id": "4d53c880ef",
+          "case": 16,
+          "rank": 3,
+          "title": "Mass versus weight",
+          "path": "Mass_versus_weight",
+          "article_sha256": "726eb55e0cc6b7af40b2185f275b630977cbf1a47127abc70a09e42c030fd4bd",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Explicitly defines mass as amount of matter and weight as gravitational force."
+        },
+        {
+          "id": "5b4bb53c33",
+          "case": 16,
+          "rank": 4,
+          "title": "Archimedes' principle",
+          "path": "Archimedes'_principle",
+          "article_sha256": "933694c310a559172a1d529883f39ccc5ca89535865695904caab2c2ddca0c83",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Buoyancy, not mass definition."
+        },
+        {
+          "id": "2fef8df066",
+          "case": 16,
+          "rank": 5,
+          "title": "Radiocarbon dating",
+          "path": "Radiocarbon_dating",
+          "article_sha256": "7777c81438e832e3bd54ccb911ac621310edfc7fc873416605e62e905e6ecbed",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Radiocarbon dating, not mass definition."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": false,
+      "directTop5": true,
+      "scopedOrBetterTop1": false,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    },
+    {
+      "q": "a machine that converts mechanical energy to electricity",
+      "set": "development",
+      "expected": [
+        "Electric generator",
+        "Generator"
+      ],
+      "criterion": "Directly explains mechanical-to-electrical energy conversion. Scope-limited AC alternator is relevant, not general definition.",
+      "rows": [
+        {
+          "id": "0c5de7a285",
+          "case": 17,
+          "rank": 1,
+          "title": "Wind turbine",
+          "path": "Wind_turbine",
+          "article_sha256": "88525c38c9e12db6c21d115c6b2e9dac7a7a683bbb9c9e237469f98c9473b297",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "S",
+          "reason": "Wind turbine is a particular mechanical-to-electric conversion machine."
+        },
+        {
+          "id": "7c88a18c1c",
+          "case": 17,
+          "rank": 2,
+          "title": "Alternator",
+          "path": "Alternator",
+          "article_sha256": "599dbb700fe03e00223e5d80404119c3162ddb41b31a8a29f288765f06be96cd",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "S",
+          "reason": "Alternator explicitly converts mechanical energy to AC electricity; narrower than general generator."
+        },
+        {
+          "id": "f353f4cb04",
+          "case": 17,
+          "rank": 3,
+          "title": "Efficiency",
+          "path": "Efficiency",
+          "article_sha256": "dbcc9cd65b65394e2064d5acfd013d95147b0c88680cfe5583e37bac4ef92e08",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Efficiency categories, not machine definition."
+        },
+        {
+          "id": "7e29cbe56b",
+          "case": 17,
+          "rank": 4,
+          "title": "Brake",
+          "path": "Brake",
+          "article_sha256": "922ab71717eaccadfe69db4aa167dd213b2cc6e120e7151cbd5c07da89e0787b",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "S",
+          "reason": "Regenerative brakes can convert kinetic energy into electricity, specific application."
+        },
+        {
+          "id": "cebd249460",
+          "case": 17,
+          "rank": 5,
+          "title": "Inverter",
+          "path": "Inverter",
+          "article_sha256": "0dd102c580a4256318558a3b1a4e9d4944653d62d68b5686ca3da0fa565c4cf0",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "S",
+          "reason": "Contrasts inverter with alternator, notes latter converts mechanical energy to AC."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": false,
+      "directTop5": false,
+      "scopedOrBetterTop1": true,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    },
+    {
+      "q": "device measures temperature",
+      "set": "development",
+      "expected": [
+        "Thermometer"
+      ],
+      "criterion": "Explicitly identifies thermometer as a measuring device.",
+      "rows": [
+        {
+          "id": "5fa46a772c",
+          "case": 18,
+          "rank": 1,
+          "title": "Absolute temperature",
+          "path": "Absolute_temperature",
+          "article_sha256": "9d560c4d844fadb4a919f7871df292f3405c6532b039bd2f348f56f9b7014b53",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Temperature scale and gas thermometer mention, not definition."
+        },
+        {
+          "id": "c58ba2a0b8",
+          "case": 18,
+          "rank": 2,
+          "title": "Sensor",
+          "path": "Sensor",
+          "article_sha256": "9163211e87eb35435c4a09a62ed07d327be3f9b41a392508a482b483d48780d7",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "B",
+          "reason": "Sensor article gives explicit mercury thermometer as device measuring temperature."
+        },
+        {
+          "id": "0d088cb351",
+          "case": 18,
+          "rank": 3,
+          "title": "Hygrometer",
+          "path": "Hygrometer",
+          "article_sha256": "e926ebb00de08f5cd5fed03798c3f492a2d50483585e6a2cdc7055d4ebf28923",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "R",
+          "reason": "Humidity device uses thermometers but does not directly define generic temperature device."
+        },
+        {
+          "id": "b5d5d2ff59",
+          "case": 18,
+          "rank": 4,
+          "title": "Alcohol by volume",
+          "path": "Alcohol_by_volume",
+          "article_sha256": "a227a98231827d2c72f411576b9580b71e89345c728934cb1a6631b4ac3299da",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "U",
+          "reason": "Alcohol concentration measurement at a reference temperature."
+        },
+        {
+          "id": "c78ec35375",
+          "case": 18,
+          "rank": 5,
+          "title": "Dropsonde",
+          "path": "Dropsonde",
+          "article_sha256": "00490347c6666d322b5db17d589bfbe45b6374eb3f3e36d431f0569c08b8b26e",
+          "title_exact": false,
+          "mode": "body",
+          "grade": "S",
+          "reason": "Dropsonde has temperature sensors, narrow example."
+        }
+      ],
+      "targetTop1": false,
+      "targetTop5": false,
+      "directTop1": false,
+      "directTop5": true,
+      "scopedOrBetterTop1": false,
+      "scopedOrBetterTop5": true,
+      "wrongDirectionTop1": false,
+      "wrongDirectionTop5": false,
+      "noResults": false
+    }
+  ]
+}
