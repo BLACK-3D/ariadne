@@ -1,5 +1,9 @@
 # Blood Desktop development log
 
+## 2026-12-31 — v0.3.1 troubleshooting candidate
+
+- Prompt ablation 3/12 → 5/12 → 10/12. Native client 0.1.2 preserves user content; 13 regressions passed. Real desktop exact identifier passed, fresh format panel 10/12. Compare records deterministic 16/16; vault/reader 46/46. ZIP 1,691,826,556 bytes, 46 hashes verified, shortcut updated with rollback. [Detailed troubleshooting](essentials/TROUBLESHOOTING.md).
+
 ## 2026-12-31 — Field Essentials v0.3 local evaluation (not publicly promoted)
 
 - Built strict 1,691,820,739-byte compact ZIP (285,214 abbreviated Wikipedia articles) and 2,074,512,122-byte extended ZIP (290,034 full-text articles); both fit GitHub 2 GiB asset limit, compact fits decimal 2 GB target.
