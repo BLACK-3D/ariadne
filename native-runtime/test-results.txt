@@ -1,0 +1,17 @@
+test_empty_body (__main__.Tests.test_empty_body) ... ok
+test_http_error (__main__.Tests.test_http_error) ... ok
+test_ignores_proxy (__main__.Tests.test_ignores_proxy) ... ok
+test_invalid_args (__main__.Tests.test_invalid_args) ... ok
+test_invalid_input (__main__.Tests.test_invalid_input) ... ok
+test_invalid_utf8_body (__main__.Tests.test_invalid_utf8_body) ... ok
+test_openai (__main__.Tests.test_openai) ... ok
+test_parallel (__main__.Tests.test_parallel) ... ok
+test_redirect (__main__.Tests.test_redirect) ... ok
+test_response_bound (__main__.Tests.test_response_bound) ... ok
+test_single (__main__.Tests.test_single) ... ok
+test_timeout (__main__.Tests.test_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.748s
+
+OK
