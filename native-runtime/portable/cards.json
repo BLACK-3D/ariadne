@@ -1,0 +1,178 @@
+[
+  {
+    "Id": "water-storage",
+    "Category": "Water & sanitation",
+    "Title": "Store emergency drinking water",
+    "Tags": "water storage gallons hydration clean bottles",
+    "Body": "Plan at least one US gallon (about 3.8 liters) for each person per day for three days; plan extra for heat, illness and pets. Prefer commercially sealed water or clean food-grade containers. Keep water away from chemicals and replace home-filled stored water according to public health guidance.",
+    "Boundary": "Never assume a container previously used for toxic materials is safe for drinking water.",
+    "Source": "CDC",
+    "Url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "water-boil",
+    "Category": "Water & sanitation",
+    "Title": "Make water safer by boiling",
+    "Tags": "boil drinking water emergency purification germs cloudy water",
+    "Body": "If water is suspected to contain microorganisms and bottled water is unavailable: settle cloudy water or strain through a clean cloth first. Bring the clear water to a vigorous boil for 60 seconds; above 6,500 feet (about 1,980 m), use three minutes. Cool it and put it in a clean covered container.",
+    "Boundary": "Boiling cannot remove fuel, hazardous chemicals or radioactive contamination. Switch to a safe source and follow local advisories.",
+    "Source": "CDC",
+    "Url": "https://www.cdc.gov/water-emergency/about/",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "water-chemicals",
+    "Category": "Water & sanitation",
+    "Title": "Water with chemical contamination",
+    "Tags": "fuel poison chemicals contaminated flood water radioactive well",
+    "Body": "If contamination by fuel, toxic chemicals or radioactive material is possible, reject that water for drinking and food preparation. Use an uncontaminated supply and seek public-health guidance. When a well has flooded, do not assume the water is safe until assessment and appropriate testing.",
+    "Boundary": "Neither boiling nor ordinary germ disinfection eliminates these hazards. Do not drink unknown water just because it looks clear.",
+    "Source": "CDC",
+    "Url": "https://www.cdc.gov/water-emergency/about/",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "handwashing",
+    "Category": "Water & sanitation",
+    "Title": "Handwashing and hygiene",
+    "Tags": "soap sanitation hand wash disease germs human waste",
+    "Body": "Clean hands with soap and safe water, scrubbing for at least 20 seconds. Prioritize before preparing or eating food and after toilet use, changing diapers, or handling waste. Separate clean food and water supplies from waste. Follow local water-use guidance.",
+    "Boundary": "Water-use advisories may distinguish drinking from washing; use a known safe supply when unsure.",
+    "Source": "CDC",
+    "Url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "food-outage",
+    "Category": "Food & agriculture",
+    "Title": "Food safety during a power outage",
+    "Tags": "refrigerator fridge freezer spoilage electricity cold food 4 hours",
+    "Body": "Leave refrigerator and freezer doors shut. A closed refrigerator generally preserves safe temperatures for approximately four hours; a full freezer about 48 hours, a half-full one about 24 hours. Use an appliance thermometer and discard unsafe perishable food; keep shelf-stable food on hand.",
+    "Boundary": "Never taste food to test whether it is safe. These times assume closed doors; actual temperatures matter.",
+    "Source": "USDA FSIS",
+    "Url": "https://ask.fsis.usda.gov/article/How-do-you-keep-food-safe-during-a-power-failure",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "generator-co",
+    "Category": "Shelter & energy",
+    "Title": "Generator safety and carbon monoxide",
+    "Tags": "generator CO carbon monoxide poisoning fumes heating ventilation power outage",
+    "Body": "Run fuel-powered generators only outdoors, farther than 20 feet (about 6 m) from windows, vents and doors. Use battery-backed CO alarms. If exposure is suspected, move to fresh air and urgently seek emergency medical assistance.",
+    "Boundary": "Never operate a generator or charcoal grill inside a house, garage or other enclosed space. Do not heat a home using a gas oven.",
+    "Source": "CDC",
+    "Url": "https://www.cdc.gov/carbon-monoxide/about/",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "flood-return",
+    "Category": "Shelter & energy",
+    "Title": "Return safely after flooding",
+    "Tags": "floodwater flooded house electrocution sewage mold reenter",
+    "Body": "Wait until officials say it is safe to return. Avoid moving or standing floodwater and downed wires. Have a qualified electrician evaluate damaged electrical equipment before use. Protect yourself from contaminated water and leave unsafe structures.",
+    "Boundary": "Do not enter standing water to reach electrical switches; water may carry electricity or conceal hazards.",
+    "Source": "CDC",
+    "Url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "severe-bleeding",
+    "Category": "Health & first aid",
+    "Title": "Severe external bleeding",
+    "Tags": "bleeding blood injury wound trauma first aid pressure",
+    "Body": "Check that the scene is safe, summon emergency assistance, and apply continuous firm pressure to the bleeding area using a clean dressing or cloth. Use protective gloves if available. Keep the person warm and monitor breathing and responsiveness while help is coming.",
+    "Boundary": "This is immediate first aid, not definitive treatment. Use more advanced bleeding-control methods only if trained; arrange urgent medical care.",
+    "Source": "American Red Cross",
+    "Url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "emergency-kit",
+    "Category": "First 72 hours",
+    "Title": "Household emergency kit",
+    "Tags": "kit supplies disaster 72 hours batteries flashlight medicine radio maps",
+    "Body": "Prepare portable and home supplies of water, shelf-stable food, flashlight, radio, batteries, first-aid supplies, warm clothing, sanitation items, essential prescribed medicines and copies of critical documents. Adapt for children, disabilities, climate and pets; periodically check the stock.",
+    "Boundary": "Do not delay an evacuation order in order to assemble a kit.",
+    "Source": "FEMA Ready.gov",
+    "Url": "https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "family-communication",
+    "Category": "Community & recovery",
+    "Title": "Family communications plan",
+    "Tags": "communications offline contacts radio text reunification family evacuation meeting place",
+    "Body": "Choose an out-of-area contact plus local and distant meeting places. Write down important telephone numbers and addresses for every household member. Practice the plan and record alternative routes. If networks are available but congested, a short text may succeed where a voice call fails.",
+    "Boundary": "Follow official warnings and do not travel into danger to reach a meeting point.",
+    "Source": "FEMA Ready.gov",
+    "Url": "https://www.ready.gov/sites/default/files/2020-03/family-emergency-communication-planning-document.pdf",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "soil-testing",
+    "Category": "Food & agriculture",
+    "Title": "Soil testing and garden planning",
+    "Tags": "soil garden planting fertility pH crops nutrients compost",
+    "Body": "Select a growing area with appropriate sunlight and drainage. Assess soil texture, acidity and nutrients before adding fertilizer or amendments. Use local extension guidance for crop selection and planting dates. Keep a record of yields and growing conditions.",
+    "Boundary": "Avoid growing food in soil suspected of chemical contamination until it is appropriately assessed.",
+    "Source": "University of Minnesota Extension",
+    "Url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/soil-testing-for-lawns-and-gardens",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "crop-rotation",
+    "Category": "Food & agriculture",
+    "Title": "Crop diversity and rotation",
+    "Tags": "crop rotation soil garden plants legumes diversity disease harvest",
+    "Body": "Plan a diverse garden and alternate related crop families between beds in successive seasons. Protect soil structure with designated paths and suitable organic matter. Record crop families, planting dates and results rather than relying on one harvest.",
+    "Boundary": "Choose crops and soil practices for your local climate; a rotation alone cannot guarantee food safety or yield.",
+    "Source": "University of Minnesota Extension",
+    "Url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/living-soil-healthy-garden",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "ratio",
+    "Category": "Education & measurement",
+    "Title": "Ratios, units and scaling",
+    "Tags": "math arithmetic ratio units percentage scaling measurement",
+    "Body": "A ratio expresses one quantity relative to another. Multiply or divide both quantities by the same factor to scale a recipe or materials estimate. Convert quantities to compatible units first. Example: 3 liters per person for 4 people is 12 liters. Keep exact units beside every calculation.",
+    "Boundary": "A calculation does not establish that a real-world recommendation is safe; check the appropriate subject reference.",
+    "Source": "OpenStax Prealgebra (reference; original example)",
+    "Url": "https://openstax.org/books/prealgebra/pages/preface",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "power-budget",
+    "Category": "Shelter & energy",
+    "Title": "Estimate battery energy demand",
+    "Tags": "battery watt watts watt-hours watt hours energy solar calculation electricity power",
+    "Body": "Electrical energy in watt-hours equals average power in watts multiplied by operating time in hours. Example: a 10 W lamp operating for five hours uses 50 Wh ideally. Sum loads and allow for conversion losses and the battery's specified usable capacity.",
+    "Boundary": "Do not improvise high-voltage wiring or bypass battery protections; consult appropriate qualified assistance.",
+    "Source": "OpenStax Physics (reference; original example)",
+    "Url": "https://openstax.org/subjects/physics",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "observations",
+    "Category": "Education & measurement",
+    "Title": "Record observations and test assumptions",
+    "Tags": "scientific method evidence experiment measurement repeat uncertainty hypothesis",
+    "Body": "Write an observation, a specific hypothesis and a measurable expected result before a test. Change one factor at a time where practical, include a comparison, record units and conditions, and preserve failed results. Repeat independently before trusting a conclusion.",
+    "Boundary": "Do not test hypotheses on people, food or critical equipment without appropriate safeguards and expertise.",
+    "Source": "OpenStax Biology (reference; original summary)",
+    "Url": "https://openstax.org/books/biology/pages/preface",
+    "Reviewed": "2026-12-31"
+  },
+  {
+    "Id": "community-log",
+    "Category": "Community & recovery",
+    "Title": "Community resource ledger",
+    "Tags": "community recovery inventory supplies distribution records people coordination",
+    "Body": "Use a paper or local digital ledger: date, supply category, quantity, units, condition, location at a coarse level, accountable custodian, and next review date. Reconcile physical counts with records. Prioritize urgent needs transparently and keep sensitive personal details separate.",
+    "Boundary": "A ledger is a coordination tool, not evidence of unlimited authority over people or resources.",
+    "Source": "Ariadne original planning template",
+    "Url": "",
+    "Reviewed": "2026-12-31"
+  }
+]
