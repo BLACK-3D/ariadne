@@ -4,6 +4,14 @@
 
 This is the dedicated native-runtime development section for Ariadne's Blood-based desktop candidate. It combines the Mac-inspired Windows interface, native C++ client, pinned Blood engine build evidence, and the complete 16-phase migration roadmap. It is not a production replacement for the existing Ariadne.
 
+## Primary product: Ariadne Field Edition
+
+**A downloadable, self-contained offline library and local AI for survival, recovery, learning and rebuilding.** One icon opens essential knowledge immediately, even before the model loads. The eventual distribution includes the model, indexed vetted knowledge, and required runtime in a single verified package; no internet or account at use time.
+
+Read the [Field Edition product specification](FIELD_EDITION.md), [portable packaging and build instructions](portable/README.md), or [offline starter handbook](portable/Knowledge-Handbook.txt).
+
+**Local v0.1 proof:** Windows portable ZIP 2,505,565,889 bytes (2.51 GB), containing the pinned native runtime, 4B GGUF, 16 embedded reference cards, readable plain-text handbook and verified manifest. All 21 library checks passed twice (including an executable-only folder without model or engine), 1,200 query replays per run, real Chat/Council smoke passed, no listener left afterward. Archive's eight payload entries independently rehashed; packaging fixture tamper rejected. [Receipts](portable/receipts/). Local test package only: no public binary release, no offline-network/clean-machine certification, no full encyclopedia. The public single-download target remains blocked on corpus scope, approved redistributables, CPU compatibility, signing and artifact hosting. The existing 4B weights exceed GitHub's under-2-GiB-per-asset limit.
+
 ## Start here
 
 | Resource | Purpose |
