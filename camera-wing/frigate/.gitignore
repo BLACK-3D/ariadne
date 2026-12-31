@@ -1,0 +1,14 @@
+compose.yaml
+config/
+media/
+policy.json
+.env
+*.crt
+*.key
+*.pem
+*.db
+*.log
+*.jsonl
+__pycache__/
+.venv/
+!sample.jsonl
