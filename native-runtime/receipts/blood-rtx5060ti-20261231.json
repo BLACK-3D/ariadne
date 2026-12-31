@@ -1,0 +1,531 @@
+{
+  "date": "2026-12-31",
+  "status": "BLOOD_NATIVE_CLI_AND_SERVER_BUILT; BASELINE_RETAINED_FOR_1_TO_3_AGENTS",
+  "upstream_commit": "7accbc030a445b399b7f8cfc548fdd378aa971d1",
+  "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "toolchain": {
+    "msvc": "17.14.47 / 14.44.35207",
+    "blood": "0.0.28",
+    "cuda_nvcc": "13.4.92 sm_120"
+  },
+  "cli": {
+    "bytes": 3521536,
+    "sha256": "78ce77b7c5fdadaa8363dff67986dc9629dc11f7bcf5e78f33fffd505079af6b",
+    "selfcheck": "shaders ok; maximum buffer 17074421760 bytes; page size 4096",
+    "imports": "Four WS2_32 ordinal imports 111,3,10,21 matching upstream Windows description; no direct connect/send/recv imports observed; not a full security audit"
+  },
+  "server": {
+    "bytes": 4064256,
+    "sha256": "92d61c34c29e9d5252ef6fc0721b1df6409d296b4d579bcaac423054b1ef0b1d",
+    "loopback_smoke": "verified exact PID and 127.0.0.1; process stopped"
+  },
+  "kernel_fatbin_bytes": 2217176,
+  "build_note": "Initial native link failed Clang FARPROC cast diagnostic. Scoped Windows/Clang pragma only around the GetProcAddress typed table in compatibility.patch, no other warnings suppressed; GPU selfcheck and real inference succeeded.",
+  "benchmark": {
+    "scope": "engine-only synthetic shared-prefix 3072 tokens, + one distinct suffix per agent; llama.cpp baseline uses random token IDs, no identical logits/workload content claim; not HTTP/TTFT/quality benchmark",
+    "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9",
+    "arith_smoke": {
+      "prompt_ids": [
+        151644,
+        872,
+        198,
+        3838,
+        374,
+        81397,
+        54916,
+        553,
+        17073,
+        48393,
+        30,
+        17841,
+        448,
+        1172,
+        279,
+        1372,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198,
+        151667,
+        271,
+        151668,
+        271
+      ],
+      "tokens": [
+        18,
+        17,
+        16
+      ],
+      "prefill_ms": 26.013,
+      "decode_ms": 48.371
+    },
+    "records": [
+      {
+        "agents": 1,
+        "round": 1,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 9.742,
+        "step_gpu_ms": 9.579,
+        "steps": 128,
+        "prefill_ms": 921.104,
+        "aggregate_decode_tok_s": 102.64832683227263,
+        "prefill_tok_s": 3335.128280845594,
+        "cold_process_wall_s": 4.049115299945697,
+        "gpu_before": "13433, 43, 0",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 3,
+        "round": 1,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 11.146,
+        "step_gpu_ms": 10.954,
+        "steps": 128,
+        "prefill_ms": 929.502,
+        "aggregate_decode_tok_s": 269.1548537591961,
+        "prefill_tok_s": 3304.9955782774005,
+        "cold_process_wall_s": 4.113283999962732,
+        "gpu_before": "13433, 49, 94",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 8,
+        "round": 1,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 11.11,
+        "step_gpu_ms": 10.943,
+        "steps": 128,
+        "prefill_ms": 931.762,
+        "aggregate_decode_tok_s": 720.0720072007201,
+        "prefill_tok_s": 3296.979271530713,
+        "cold_process_wall_s": 4.109234599862248,
+        "gpu_before": "13433, 42, 2",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 16,
+        "round": 1,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 15.528,
+        "step_gpu_ms": 15.34,
+        "steps": 128,
+        "prefill_ms": 948.657,
+        "aggregate_decode_tok_s": 1030.3967027305512,
+        "prefill_tok_s": 3238.2620905132203,
+        "cold_process_wall_s": 4.692120600026101,
+        "gpu_before": "13433, 45, 0",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 16,
+        "round": 2,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 15.486,
+        "step_gpu_ms": 15.343,
+        "steps": 128,
+        "prefill_ms": 929.085,
+        "aggregate_decode_tok_s": 1033.1912695337724,
+        "prefill_tok_s": 3306.4789551009862,
+        "cold_process_wall_s": 4.698746099835262,
+        "gpu_before": "13433, 43, 0",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 8,
+        "round": 2,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 11.136,
+        "step_gpu_ms": 10.953,
+        "steps": 128,
+        "prefill_ms": 936.271,
+        "aggregate_decode_tok_s": 718.3908045977012,
+        "prefill_tok_s": 3281.101305070861,
+        "cold_process_wall_s": 4.109112000092864,
+        "gpu_before": "13433, 47, 3",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 3,
+        "round": 2,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 11.14,
+        "step_gpu_ms": 10.969,
+        "steps": 128,
+        "prefill_ms": 931.307,
+        "aggregate_decode_tok_s": 269.29982046678634,
+        "prefill_tok_s": 3298.590046032082,
+        "cold_process_wall_s": 4.168961300048977,
+        "gpu_before": "13433, 56, 98",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 1,
+        "round": 2,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 9.757,
+        "step_gpu_ms": 9.592,
+        "steps": 128,
+        "prefill_ms": 935.848,
+        "aggregate_decode_tok_s": 102.49051962693451,
+        "prefill_tok_s": 3282.584351304913,
+        "cold_process_wall_s": 3.9331569999922067,
+        "gpu_before": "13433, 45, 3",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 1,
+        "round": 3,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 9.753,
+        "step_gpu_ms": 9.594,
+        "steps": 128,
+        "prefill_ms": 934.395,
+        "aggregate_decode_tok_s": 102.53255408592229,
+        "prefill_tok_s": 3287.688825389691,
+        "cold_process_wall_s": 3.9652962998952717,
+        "gpu_before": "13433, 45, 0",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 3,
+        "round": 3,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 11.15,
+        "step_gpu_ms": 10.949,
+        "steps": 128,
+        "prefill_ms": 925.319,
+        "aggregate_decode_tok_s": 269.05829596412553,
+        "prefill_tok_s": 3319.936151748748,
+        "cold_process_wall_s": 4.130955400178209,
+        "gpu_before": "13433, 45, 0",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 8,
+        "round": 3,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 11.131,
+        "step_gpu_ms": 10.95,
+        "steps": 128,
+        "prefill_ms": 923.989,
+        "aggregate_decode_tok_s": 718.7135028299344,
+        "prefill_tok_s": 3324.714904614665,
+        "cold_process_wall_s": 4.05859879986383,
+        "gpu_before": "13433, 50, 24",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      },
+      {
+        "agents": 16,
+        "round": 3,
+        "warmup": false,
+        "prefix_token_count": 3072,
+        "suffix_tokens_each": 1,
+        "generated_each": 128,
+        "step_ms": 15.49,
+        "step_gpu_ms": 15.319,
+        "steps": 128,
+        "prefill_ms": 931.065,
+        "aggregate_decode_tok_s": 1032.9244673983214,
+        "prefill_tok_s": 3299.447407001659,
+        "cold_process_wall_s": 4.646099699893966,
+        "gpu_before": "13433, 46, 0",
+        "prefix_sha256": "7bf1a89cf5ef048ec64f358677f267b2e3ccdada3a46dae93297908ff94db8f9"
+      }
+    ],
+    "summary": [
+      {
+        "agents": 1,
+        "median_aggregate_decode_tok_s": 102.53255408592229,
+        "median_prefill_ms": 934.395
+      },
+      {
+        "agents": 3,
+        "median_aggregate_decode_tok_s": 269.1548537591961,
+        "median_prefill_ms": 929.502
+      },
+      {
+        "agents": 8,
+        "median_aggregate_decode_tok_s": 718.7135028299344,
+        "median_prefill_ms": 931.762
+      },
+      {
+        "agents": 16,
+        "median_aggregate_decode_tok_s": 1032.9244673983214,
+        "median_prefill_ms": 931.065
+      }
+    ]
+  },
+  "quality": {
+    "scope": "six small greedy non-thinking prompt checks over same local GGUF; distinct chat templates/backends may still differ; not full model-quality evaluation",
+    "results": [
+      {
+        "engine": "blood",
+        "question": "What is seventeen multiplied by twenty-three? Reply with only the number.",
+        "expected": "391",
+        "actual": "321",
+        "exact": false,
+        "elapsed_ms": 91.96279989555478,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 26,
+          "completion_tokens": 3,
+          "total_tokens": 29
+        }
+      },
+      {
+        "engine": "blood",
+        "question": "What is 8 + 11 + 4? Reply with only the number.",
+        "expected": "23",
+        "actual": "23",
+        "exact": true,
+        "elapsed_ms": 76.18180010467768,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 30,
+          "completion_tokens": 2,
+          "total_tokens": 32
+        }
+      },
+      {
+        "engine": "blood",
+        "question": "Which is greater, 0.9 or 0.11? Reply with only the larger decimal.",
+        "expected": "0.9",
+        "actual": "0.9",
+        "exact": true,
+        "elapsed_ms": 81.05800021439791,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 34,
+          "completion_tokens": 3,
+          "total_tokens": 37
+        }
+      },
+      {
+        "engine": "blood",
+        "question": "A box has 3 red and 2 blue balls. What fraction are red? Reply as a reduced fraction.",
+        "expected": "3/5",
+        "actual": "We are given:\n\n- 3 red balls  \n- 2 blue balls  \n\nTotal number of balls = 3 + 2 = **5**\n\nWe are",
+        "exact": false,
+        "elapsed_ms": 324.6597999241203,
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 35,
+          "completion_tokens": 32,
+          "total_tokens": 67
+        }
+      },
+      {
+        "engine": "blood",
+        "question": "Reply with exactly this identifier: ALPHA-7",
+        "expected": "ALPHA-7",
+        "actual": "ALPHA-7",
+        "exact": true,
+        "elapsed_ms": 87.24449994042516,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 21,
+          "completion_tokens": 4,
+          "total_tokens": 25
+        }
+      },
+      {
+        "engine": "blood",
+        "question": "What is the capital of France? Reply with only the city name.",
+        "expected": "Paris",
+        "actual": "Paris",
+        "exact": true,
+        "elapsed_ms": 69.29689995013177,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 26,
+          "completion_tokens": 1,
+          "total_tokens": 27
+        }
+      },
+      {
+        "engine": "llama",
+        "question": "What is seventeen multiplied by twenty-three? Reply with only the number.",
+        "expected": "391",
+        "actual": "321",
+        "exact": false,
+        "elapsed_ms": 81.57089981250465,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 26,
+          "total_tokens": 30,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "engine": "llama",
+        "question": "What is 8 + 11 + 4? Reply with only the number.",
+        "expected": "23",
+        "actual": "23",
+        "exact": true,
+        "elapsed_ms": 56.31890008226037,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 30,
+          "total_tokens": 33,
+          "prompt_tokens_details": {
+            "cached_tokens": 5
+          }
+        }
+      },
+      {
+        "engine": "llama",
+        "question": "Which is greater, 0.9 or 0.11? Reply with only the larger decimal.",
+        "expected": "0.9",
+        "actual": "0.9",
+        "exact": true,
+        "elapsed_ms": 59.16299996897578,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 34,
+          "total_tokens": 38,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "engine": "llama",
+        "question": "A box has 3 red and 2 blue balls. What fraction are red? Reply as a reduced fraction.",
+        "expected": "3/5",
+        "actual": "We are given:\n\n- Total number of balls = 3 red + 2 blue = **5 balls**\n- Number of red balls = **3**\n\nTo",
+        "exact": false,
+        "elapsed_ms": 294.8334999382496,
+        "finish_reason": "length",
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 35,
+          "total_tokens": 67,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        }
+      },
+      {
+        "engine": "llama",
+        "question": "Reply with exactly this identifier: ALPHA-7",
+        "expected": "ALPHA-7",
+        "actual": "ALPHA-7",
+        "exact": true,
+        "elapsed_ms": 77.85490015521646,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 21,
+          "total_tokens": 26,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        }
+      },
+      {
+        "engine": "llama",
+        "question": "What is the capital of France? Reply with only the city name.",
+        "expected": "Paris",
+        "actual": "Paris",
+        "exact": true,
+        "elapsed_ms": 40.93039990402758,
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 26,
+          "total_tokens": 28,
+          "prompt_tokens_details": {
+            "cached_tokens": 3
+          }
+        }
+      }
+    ],
+    "summary": {
+      "blood": 4,
+      "llama": 4
+    }
+  },
+  "comparison": [
+    {
+      "agents": 1,
+      "blood_decode_tok_s": 102.53255408592229,
+      "llama_decode_tok_s": 113.513817,
+      "ratio": 0.9032605615395902,
+      "blood_prefill_ms": 934.395,
+      "llama_prefill_ms": 515.473,
+      "blood_estimated_prefill_decode_s": 2.182779,
+      "llama_median_end_to_end_s": 1.641267
+    },
+    {
+      "agents": 3,
+      "blood_decode_tok_s": 269.1548537591961,
+      "llama_decode_tok_s": 320.33609,
+      "ratio": 0.8402264439176869,
+      "blood_prefill_ms": 929.502,
+      "llama_prefill_ms": 472.433,
+      "blood_estimated_prefill_decode_s": 2.3561900000000002,
+      "llama_median_end_to_end_s": 1.671174
+    },
+    {
+      "agents": 8,
+      "blood_decode_tok_s": 718.7135028299344,
+      "llama_decode_tok_s": 688.787231,
+      "ratio": 1.0434477738306598,
+      "blood_prefill_ms": 931.762,
+      "llama_prefill_ms": 472.786,
+      "blood_estimated_prefill_decode_s": 2.3565300000000002,
+      "llama_median_end_to_end_s": 1.959457
+    },
+    {
+      "agents": 16,
+      "blood_decode_tok_s": 1032.9244673983214,
+      "llama_decode_tok_s": 993.287537,
+      "ratio": 1.0399047898235347,
+      "blood_prefill_ms": 931.065,
+      "llama_prefill_ms": 472.5,
+      "blood_estimated_prefill_decode_s": 2.913785,
+      "llama_median_end_to_end_s": 2.534397
+    }
+  ],
+  "limitation": "Engine-only shared prefix length matched but Blood had one-token suffix per role and llama.cpp used random IDs. Small sample, no peak VRAM measurement, no quality promotion. Both 4/6 exact-answer; multiply wrong on both, fraction stopped at token cap. Do not replace current runtime."
+}
