@@ -1,0 +1,5 @@
+ARIADNE FIELD ESSENTIALS — local evaluation candidate
+
+Extract the entire ZIP into a new folder. Double-click Ariadne.exe: the searchable reference library opens first. Use Encyclopedia for local article title search, or Offline manuals for source PDFs. No model nor internet is needed for references. Knowledge-Handbook.txt is readable even without the app. The AI Lab is optional and explicitly experimental, not a source of safety instructions. The small CPU model failed two conflicting-record questions. Use original source material and qualified help when available. Do not use generated instructions to make safety-critical decisions.
+
+Windows x64, .NET Framework/WPF. No account, installer download, terminal or background agent required to launch the already extracted app. A clean computer without development tools, USB and network-disabled release acceptance remain outstanding. Do not bypass Windows security warnings. This evaluation is unsigned and not a publicly qualified release. Source and test evidence: https://github.com/BLACK-3D/ariadne
