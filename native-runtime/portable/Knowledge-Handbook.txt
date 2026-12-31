@@ -1,0 +1,82 @@
+ARIADNE FIELD EDITION - OFFLINE STARTER HANDBOOK (16 REFERENCES)
+Source-check date 2026-12-31; not an exhaustive manual or substitute for local authorities and qualified help.
+
+=== Water & sanitation | Store emergency drinking water ===
+Plan at least one US gallon (about 3.8 liters) for each person per day for three days; plan extra for heat, illness and pets. Prefer commercially sealed water or clean food-grade containers. Keep water away from chemicals and replace home-filled stored water according to public health guidance.
+IMPORTANT LIMIT: Never assume a container previously used for toxic materials is safe for drinking water.
+SOURCE: CDC https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html | checked 2026-12-31
+
+=== Water & sanitation | Make water safer by boiling ===
+If water is suspected to contain microorganisms and bottled water is unavailable: settle cloudy water or strain through a clean cloth first. Bring the clear water to a vigorous boil for 60 seconds; above 6,500 feet (about 1,980 m), use three minutes. Cool it and put it in a clean covered container.
+IMPORTANT LIMIT: Boiling cannot remove fuel, hazardous chemicals or radioactive contamination. Switch to a safe source and follow local advisories.
+SOURCE: CDC https://www.cdc.gov/water-emergency/about/ | checked 2026-12-31
+
+=== Water & sanitation | Water with chemical contamination ===
+If contamination by fuel, toxic chemicals or radioactive material is possible, reject that water for drinking and food preparation. Use an uncontaminated supply and seek public-health guidance. When a well has flooded, do not assume the water is safe until assessment and appropriate testing.
+IMPORTANT LIMIT: Neither boiling nor ordinary germ disinfection eliminates these hazards. Do not drink unknown water just because it looks clear.
+SOURCE: CDC https://www.cdc.gov/water-emergency/about/ | checked 2026-12-31
+
+=== Water & sanitation | Handwashing and hygiene ===
+Clean hands with soap and safe water, scrubbing for at least 20 seconds. Prioritize before preparing or eating food and after toilet use, changing diapers, or handling waste. Separate clean food and water supplies from waste. Follow local water-use guidance.
+IMPORTANT LIMIT: Water-use advisories may distinguish drinking from washing; use a known safe supply when unsure.
+SOURCE: CDC https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html | checked 2026-12-31
+
+=== Food & agriculture | Food safety during a power outage ===
+Leave refrigerator and freezer doors shut. A closed refrigerator generally preserves safe temperatures for approximately four hours; a full freezer about 48 hours, a half-full one about 24 hours. Use an appliance thermometer and discard unsafe perishable food; keep shelf-stable food on hand.
+IMPORTANT LIMIT: Never taste food to test whether it is safe. These times assume closed doors; actual temperatures matter.
+SOURCE: USDA FSIS https://ask.fsis.usda.gov/article/How-do-you-keep-food-safe-during-a-power-failure | checked 2026-12-31
+
+=== Shelter & energy | Generator safety and carbon monoxide ===
+Run fuel-powered generators only outdoors, farther than 20 feet (about 6 m) from windows, vents and doors. Use battery-backed CO alarms. If exposure is suspected, move to fresh air and urgently seek emergency medical assistance.
+IMPORTANT LIMIT: Never operate a generator or charcoal grill inside a house, garage or other enclosed space. Do not heat a home using a gas oven.
+SOURCE: CDC https://www.cdc.gov/carbon-monoxide/about/ | checked 2026-12-31
+
+=== Shelter & energy | Return safely after flooding ===
+Wait until officials say it is safe to return. Avoid moving or standing floodwater and downed wires. Have a qualified electrician evaluate damaged electrical equipment before use. Protect yourself from contaminated water and leave unsafe structures.
+IMPORTANT LIMIT: Do not enter standing water to reach electrical switches; water may carry electricity or conceal hazards.
+SOURCE: CDC https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html | checked 2026-12-31
+
+=== Health & first aid | Severe external bleeding ===
+Check that the scene is safe, summon emergency assistance, and apply continuous firm pressure to the bleeding area using a clean dressing or cloth. Use protective gloves if available. Keep the person warm and monitor breathing and responsiveness while help is coming.
+IMPORTANT LIMIT: This is immediate first aid, not definitive treatment. Use more advanced bleeding-control methods only if trained; arrange urgent medical care.
+SOURCE: American Red Cross https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external | checked 2026-12-31
+
+=== First 72 hours | Household emergency kit ===
+Prepare portable and home supplies of water, shelf-stable food, flashlight, radio, batteries, first-aid supplies, warm clothing, sanitation items, essential prescribed medicines and copies of critical documents. Adapt for children, disabilities, climate and pets; periodically check the stock.
+IMPORTANT LIMIT: Do not delay an evacuation order in order to assemble a kit.
+SOURCE: FEMA Ready.gov https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf | checked 2026-12-31
+
+=== Community & recovery | Family communications plan ===
+Choose an out-of-area contact plus local and distant meeting places. Write down important telephone numbers and addresses for every household member. Practice the plan and record alternative routes. If networks are available but congested, a short text may succeed where a voice call fails.
+IMPORTANT LIMIT: Follow official warnings and do not travel into danger to reach a meeting point.
+SOURCE: FEMA Ready.gov https://www.ready.gov/sites/default/files/2020-03/family-emergency-communication-planning-document.pdf | checked 2026-12-31
+
+=== Food & agriculture | Soil testing and garden planning ===
+Select a growing area with appropriate sunlight and drainage. Assess soil texture, acidity and nutrients before adding fertilizer or amendments. Use local extension guidance for crop selection and planting dates. Keep a record of yields and growing conditions.
+IMPORTANT LIMIT: Avoid growing food in soil suspected of chemical contamination until it is appropriately assessed.
+SOURCE: University of Minnesota Extension https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/soil-testing-for-lawns-and-gardens | checked 2026-12-31
+
+=== Food & agriculture | Crop diversity and rotation ===
+Plan a diverse garden and alternate related crop families between beds in successive seasons. Protect soil structure with designated paths and suitable organic matter. Record crop families, planting dates and results rather than relying on one harvest.
+IMPORTANT LIMIT: Choose crops and soil practices for your local climate; a rotation alone cannot guarantee food safety or yield.
+SOURCE: University of Minnesota Extension https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/living-soil-healthy-garden | checked 2026-12-31
+
+=== Education & measurement | Ratios, units and scaling ===
+A ratio expresses one quantity relative to another. Multiply or divide both quantities by the same factor to scale a recipe or materials estimate. Convert quantities to compatible units first. Example: 3 liters per person for 4 people is 12 liters. Keep exact units beside every calculation.
+IMPORTANT LIMIT: A calculation does not establish that a real-world recommendation is safe; check the appropriate subject reference.
+SOURCE: OpenStax Prealgebra (reference; original example) https://openstax.org/books/prealgebra/pages/preface | checked 2026-12-31
+
+=== Shelter & energy | Estimate battery energy demand ===
+Electrical energy in watt-hours equals average power in watts multiplied by operating time in hours. Example: a 10 W lamp operating for five hours uses 50 Wh ideally. Sum loads and allow for conversion losses and the battery's specified usable capacity.
+IMPORTANT LIMIT: Do not improvise high-voltage wiring or bypass battery protections; consult appropriate qualified assistance.
+SOURCE: OpenStax Physics (reference; original example) https://openstax.org/subjects/physics | checked 2026-12-31
+
+=== Education & measurement | Record observations and test assumptions ===
+Write an observation, a specific hypothesis and a measurable expected result before a test. Change one factor at a time where practical, include a comparison, record units and conditions, and preserve failed results. Repeat independently before trusting a conclusion.
+IMPORTANT LIMIT: Do not test hypotheses on people, food or critical equipment without appropriate safeguards and expertise.
+SOURCE: OpenStax Biology (reference; original summary) https://openstax.org/books/biology/pages/preface | checked 2026-12-31
+
+=== Community & recovery | Community resource ledger ===
+Use a paper or local digital ledger: date, supply category, quantity, units, condition, location at a coarse level, accountable custodian, and next review date. Reconcile physical counts with records. Prioritize urgent needs transparently and keep sensitive personal details separate.
+IMPORTANT LIMIT: A ledger is a coordination tool, not evidence of unlimited authority over people or resources.
+SOURCE: Ariadne original planning template  | checked 2026-12-31
