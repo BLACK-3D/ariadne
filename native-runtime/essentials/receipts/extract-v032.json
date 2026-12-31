@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "extraction_seconds": 4.7455048,
+  "verified_files": 46,
+  "checks": [
+    {
+      "test": "--archive-self-test",
+      "exit": 0
+    },
+    {
+      "test": "--vault-self-test",
+      "exit": 0
+    },
+    {
+      "test": "--evidence-self-test",
+      "exit": 0
+    }
+  ],
+  "scope": "exact ZIP extraction into spaced path and app entry-point tests; existing Windows PC; network not disabled"
+}
