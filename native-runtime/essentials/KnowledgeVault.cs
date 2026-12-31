@@ -94,7 +94,7 @@ namespace AriadneDesktop {
         TextBlock Label(string text,int size,Brush brush){return new TextBlock{Text=text,FontSize=size,Foreground=brush,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,8)};}
         public VaultWindow():this(new KnowledgeVault()){}
         public bool HasChat {get;private set;}
-        public VaultWindow(KnowledgeVault data,Action openChat=null,Action openEncyclopedia=null,Action openManuals=null){
+        public VaultWindow(KnowledgeVault data,Action openChat=null,Action openEncyclopedia=null,Action openManuals=null,Action compareEvidence=null){
             vault=data;Title="Ariadne Knowledge Vault";Width=1040;Height=730;MinWidth=720;MinHeight=500;Background=Color("#FBFCFA");FontFamily=new FontFamily("Segoe UI");WindowStartupLocation=WindowStartupLocation.CenterScreen;
             var root=new Grid{Margin=new Thickness(26)};Content=root;
             root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});root.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
@@ -106,7 +106,7 @@ namespace AriadneDesktop {
             }
             var tools=new StackPanel{Orientation=Orientation.Vertical,Margin=new Thickness(10,0,0,0)};
             DockPanel.SetDock(tools,Dock.Right);header.Children.Add(tools);
-            foreach(var item in new[]{new KeyValuePair<string,Action>("Encyclopedia",openEncyclopedia),new KeyValuePair<string,Action>("Offline manuals",openManuals)}){
+            foreach(var item in new[]{new KeyValuePair<string,Action>("Encyclopedia",openEncyclopedia),new KeyValuePair<string,Action>("Offline manuals",openManuals),new KeyValuePair<string,Action>("Compare records",compareEvidence)}){
                 if(item.Value==null)continue;
                 var b=new Button{Content=item.Key,Padding=new Thickness(10,6,10,6),Margin=new Thickness(0,0,0,5),Background=accent,Foreground=Brushes.White};
                 AutomationProperties.SetName(b,item.Key);tools.Children.Add(b);var action=item.Value;b.Click+=(sender,e)=>action();
