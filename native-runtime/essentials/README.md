@@ -1,5 +1,7 @@
 # Ariadne Field Essentials v0.3 — one-click offline knowledge
 
+**v0.3.1 update:** See [troubleshooting and validated repairs](TROUBLESHOOTING.md). New compact ZIP 1,691,826,556 bytes with verified hashes and reversible shortcut. The v0.3 report below records its original packages and test results; this branch changes the compact prompt handling and structured record tool.
+
 **Local evaluation build, 2026-12-31. Public distribution not yet approved.** The default icon opens the searchable library; CPU model startup is deliberate. The existing Blood GPU desktop and prior Field Edition are unchanged. No background agent, network account, automated actions, or self-modification.
 
 ## Two measured packages
