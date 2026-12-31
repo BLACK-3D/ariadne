@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "bytes": 2505565889,
+  "archive_sha256": "ce97048c46d3efbcf3ffcb7415590842f9d5ce0c6c650ed5d82803fd4de8aaa6",
+  "verified_entries": 8,
+  "manifest_entries": 8,
+  "shortcut_verified": true,
+  "scope": "Local Windows package, all listed archive entries independently hashed. No network-disconnected clean-machine test or public binary distribution."
+}
