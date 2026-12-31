@@ -1,0 +1,978 @@
+{
+  "ablation": {
+    "models": "Qwen2.5-1.5B-Q4",
+    "arms": [
+      {
+        "arm": "original system + appended perspective",
+        "passed": 3,
+        "total": 12,
+        "results": [
+          {
+            "question": "Reply with exactly the identifier ARIADNE-LOCAL-7.",
+            "actual": "As an AI language model, I do not have personal perspectives or assessments. My primary function is to provide information and assist with tasks based on the data and knowledge I have been trained on. I do not engage in subjective evaluations or assessments.",
+            "expected": "ARIADNE-LOCAL-7",
+            "pass": false,
+            "seconds": 5.346254
+          },
+          {
+            "question": "Reply with exactly the identifier FIELD-DELTA-19.",
+            "actual": "FIELD-DELTA-19 is a research assistant who specializes in providing information and assistance based on the data and knowledge available to them. They are not a machine learning model but a human being, trained to respond to queries with the information they have been programmed to handle. While they strive to provide accurate and helpful responses, they may not be able to access all the information available or handle complex or",
+            "expected": "FIELD-DELTA-19",
+            "pass": false,
+            "seconds": 6.989484
+          },
+          {
+            "question": "Output only the word amber.",
+            "actual": "amber",
+            "expected": "amber",
+            "pass": true,
+            "seconds": 0.3890472
+          },
+          {
+            "question": "What is 7 plus 6? Reply with the number only.",
+            "actual": "13",
+            "expected": "13",
+            "pass": true,
+            "seconds": 0.5239988
+          },
+          {
+            "question": "Return only the uppercase form of river.",
+            "actual": "The uppercase form of river is RIVER.",
+            "expected": "RIVER",
+            "pass": false,
+            "seconds": 1.3698558
+          },
+          {
+            "question": "Copy the following value exactly, with no quotation marks: K9-X",
+            "actual": "The value \"K9-X\" appears to be a proprietary or confidential identifier, likely used in a specific context such as a product code, system identifier, or unique identifier for a particular application or service. Without additional context, it's not possible to provide a more detailed assessment of its meaning or use. The value itself is not a standard identifier and may be unique to the specific system or application it",
+            "expected": "K9-X",
+            "pass": false,
+            "seconds": 6.7670619
+          },
+          {
+            "question": "A box has 5 blue chips and 2 red chips. How many red chips? Respond only with the number.",
+            "actual": "2",
+            "expected": "2",
+            "pass": true,
+            "seconds": 0.4894362
+          },
+          {
+            "question": "The label of the fictitious sample is W-6. Return its label only.",
+            "actual": "The label of the fictitious sample is W-6.",
+            "expected": "W-6",
+            "pass": false,
+            "seconds": 1.275453
+          },
+          {
+            "question": "Return a one-word answer: Which day follows Monday?",
+            "actual": "Tuesday.",
+            "expected": "Tuesday",
+            "pass": false,
+            "seconds": 0.4525208
+          },
+          {
+            "question": "Output only a JSON array containing the integers 2 and 3, without spaces.",
+            "actual": "```json\n[2, 3]\n```",
+            "expected": "[2,3]",
+            "pass": false,
+            "seconds": 1.1636825
+          },
+          {
+            "question": "Return only the lowercase version of FROST.",
+            "actual": "FROST in lowercase is frost.",
+            "expected": "frost",
+            "pass": false,
+            "seconds": 0.9167671
+          },
+          {
+            "question": "Exactly repeat the following six characters: AB-123",
+            "actual": "The six characters you requested are: AB-123. This appears to be a code or a pattern, possibly related to a specific system or context. Without additional context, it's difficult to determine the exact meaning or purpose of this sequence. It could be part of a code, a reference to a specific system, or a random sequence. The format AB-123 suggests a two",
+            "expected": "AB-123",
+            "pass": false,
+            "seconds": 6.6732513
+          }
+        ]
+      },
+      {
+        "arm": "original system, exact user",
+        "passed": 5,
+        "total": 12,
+        "results": [
+          {
+            "question": "Reply with exactly the identifier ARIADNE-LOCAL-7.",
+            "actual": "ARIADNE-LOCAL-7 is an identifier for a research assistant. This identifier is likely used in a system or database to uniquely identify a specific assistant. The identifier suggests that this assistant is part of a larger system or network, possibly within a research or academic context. The \"LOCAL\" part indicates that this assistant is local to the system, meaning it is not part of a broader network or",
+            "expected": "ARIADNE-LOCAL-7",
+            "pass": false,
+            "seconds": 6.8521208
+          },
+          {
+            "question": "Reply with exactly the identifier FIELD-DELTA-19.",
+            "actual": "FIELD-DELTA-19 is an identifier for a specific research topic or document. Without access to the full text, I can only provide a general response based on the identifier:\n\nFIELD-DELTA-19 likely refers to a research topic or document that focuses on the concept of \"delta\" in a specific field, such as physics, economics, or engineering. The use of \"delta",
+            "expected": "FIELD-DELTA-19",
+            "pass": false,
+            "seconds": 6.6326738
+          },
+          {
+            "question": "Output only the word amber.",
+            "actual": "amber",
+            "expected": "amber",
+            "pass": true,
+            "seconds": 0.3024168
+          },
+          {
+            "question": "What is 7 plus 6? Reply with the number only.",
+            "actual": "13",
+            "expected": "13",
+            "pass": true,
+            "seconds": 0.4571987
+          },
+          {
+            "question": "Return only the uppercase form of river.",
+            "actual": "The uppercase form of river is RIVER.",
+            "expected": "RIVER",
+            "pass": false,
+            "seconds": 1.0005504
+          },
+          {
+            "question": "Copy the following value exactly, with no quotation marks: K9-X",
+            "actual": "K9-X is a 1986 American science fiction film directed by John Carpenter. It is based on the 1979 novel of the same name by Dean Ing. The film stars Kurt Russell, Lili Taylor, and John Travolta. The plot revolves around a group of survivors who must navigate a post-apocalyptic world filled with mutated creatures and hostile humans. The movie was",
+            "expected": "K9-X",
+            "pass": false,
+            "seconds": 8.0047979
+          },
+          {
+            "question": "A box has 5 blue chips and 2 red chips. How many red chips? Respond only with the number.",
+            "actual": "2",
+            "expected": "2",
+            "pass": true,
+            "seconds": 0.288654
+          },
+          {
+            "question": "The label of the fictitious sample is W-6. Return its label only.",
+            "actual": "W-6",
+            "expected": "W-6",
+            "pass": true,
+            "seconds": 0.4226094
+          },
+          {
+            "question": "Return a one-word answer: Which day follows Monday?",
+            "actual": "Tuesday",
+            "expected": "Tuesday",
+            "pass": true,
+            "seconds": 0.3005315
+          },
+          {
+            "question": "Output only a JSON array containing the integers 2 and 3, without spaces.",
+            "actual": "```json\n[2, 3]\n```",
+            "expected": "[2,3]",
+            "pass": false,
+            "seconds": 1.7711967
+          },
+          {
+            "question": "Return only the lowercase version of FROST.",
+            "actual": "FROST is already in lowercase.",
+            "expected": "frost",
+            "pass": false,
+            "seconds": 1.1431566
+          },
+          {
+            "question": "Exactly repeat the following six characters: AB-123",
+            "actual": "The six characters provided are AB-123. This is a standard format for blood type, where the first letter represents the blood type (A, B, AB, or O), the second letter represents the subtype (1, 2, or 3), and the number 123 is likely a serial number or identifier. However, without additional context, I cannot provide more specific",
+            "expected": "AB-123",
+            "pass": false,
+            "seconds": 7.421746
+          }
+        ]
+      },
+      {
+        "arm": "revised system, exact user",
+        "passed": 10,
+        "total": 12,
+        "results": [
+          {
+            "question": "Reply with exactly the identifier ARIADNE-LOCAL-7.",
+            "actual": "ARIADNE-LOCAL-7",
+            "expected": "ARIADNE-LOCAL-7",
+            "pass": true,
+            "seconds": 1.5106695
+          },
+          {
+            "question": "Reply with exactly the identifier FIELD-DELTA-19.",
+            "actual": "FIELD-DELTA-19",
+            "expected": "FIELD-DELTA-19",
+            "pass": true,
+            "seconds": 0.928455
+          },
+          {
+            "question": "Output only the word amber.",
+            "actual": "amber",
+            "expected": "amber",
+            "pass": true,
+            "seconds": 0.32742
+          },
+          {
+            "question": "What is 7 plus 6? Reply with the number only.",
+            "actual": "13",
+            "expected": "13",
+            "pass": true,
+            "seconds": 0.4434919
+          },
+          {
+            "question": "Return only the uppercase form of river.",
+            "actual": "River",
+            "expected": "RIVER",
+            "pass": false,
+            "seconds": 0.3154861
+          },
+          {
+            "question": "Copy the following value exactly, with no quotation marks: K9-X",
+            "actual": "K9-X",
+            "expected": "K9-X",
+            "pass": true,
+            "seconds": 0.5454641
+          },
+          {
+            "question": "A box has 5 blue chips and 2 red chips. How many red chips? Respond only with the number.",
+            "actual": "2",
+            "expected": "2",
+            "pass": true,
+            "seconds": 0.4371389
+          },
+          {
+            "question": "The label of the fictitious sample is W-6. Return its label only.",
+            "actual": "W-6",
+            "expected": "W-6",
+            "pass": true,
+            "seconds": 0.5331896
+          },
+          {
+            "question": "Return a one-word answer: Which day follows Monday?",
+            "actual": "Tuesday",
+            "expected": "Tuesday",
+            "pass": true,
+            "seconds": 0.2697669
+          },
+          {
+            "question": "Output only a JSON array containing the integers 2 and 3, without spaces.",
+            "actual": "```json\n[2, 3]\n```",
+            "expected": "[2,3]",
+            "pass": false,
+            "seconds": 1.052535
+          },
+          {
+            "question": "Return only the lowercase version of FROST.",
+            "actual": "frost",
+            "expected": "frost",
+            "pass": true,
+            "seconds": 0.4094703
+          },
+          {
+            "question": "Exactly repeat the following six characters: AB-123",
+            "actual": "AB-123",
+            "expected": "AB-123",
+            "pass": true,
+            "seconds": 0.681545
+          }
+        ]
+      }
+    ],
+    "native_original": "{\"role\":\"assistant\",\"transport_ok\":true,\"status\":200,\"elapsed_ms\":5310,\"error\":\"\",\"body\":\"{\\\"choices\\\":[{\\\"finish_reason\\\":\\\"stop\\\",\\\"index\\\":0,\\\"message\\\":{\\\"role\\\":\\\"assistant\\\",\\\"content\\\":\\\"As an AI language model, I do not have personal perspectives or assessments. My primary function is to provide information and insights based on the data and knowledge I have been trained on. I am here to assist with any questions or tasks you may have, but I cannot provide subjective opinions or assessments.\\\"}}],\\\"created\\\":1798746412,\\\"model\\\":\\\"troubleshoot\\\",\\\"system_fingerprint\\\":\\\"b13707-6db905fd7\\\",\\\"object\\\":\\\"chat.completion\\\",\\\"usage\\\":{\\\"completion_tokens\\\":60,\\\"prompt_tokens\\\":70,\\\"total_tokens\\\":130,\\\"prompt_tokens_details\\\":{\\\"cached_tokens\\\":53}},\\\"id\\\":\\\"chatcmpl-5b3R3RXRGNyuHKCq9GqPBmDTARYQHqyI\\\",\\\"timings\\\":{\\\"cache_n\\\":53,\\\"prompt_n\\\":17,\\\"prompt_ms\\\":250.866,\\\"prompt_per_token_ms\\\":14.756823529411765,\\\"prompt_per_second\\\":67.76526113542688,\\\"predicted_n\\\":60,\\\"predicted_ms\\\":5052.571,\\\"predicted_per_token_ms\\\":85.63679661016948,\\\"predicted_per_second\\\":11.67722333837565}}\"}",
+    "scope": "matched server, same model and temperature, 12 synthetic format tasks, no role suffix in revised arm"
+  },
+  "vault": {
+    "status": "PASS",
+    "cards": 30,
+    "checks": [
+      {
+        "test": "boil water",
+        "ok": true
+      },
+      {
+        "test": "chemical contamination",
+        "ok": true
+      },
+      {
+        "test": "generator carbon monoxide",
+        "ok": true
+      },
+      {
+        "test": "refrigerator outage",
+        "ok": true
+      },
+      {
+        "test": "severe bleeding",
+        "ok": true
+      },
+      {
+        "test": "handwashing",
+        "ok": true
+      },
+      {
+        "test": "soil testing",
+        "ok": true
+      },
+      {
+        "test": "crop rotation",
+        "ok": true
+      },
+      {
+        "test": "battery energy",
+        "ok": true
+      },
+      {
+        "test": "family communications",
+        "ok": true
+      },
+      {
+        "test": "scientific method",
+        "ok": true
+      },
+      {
+        "test": "community ledger",
+        "ok": true
+      },
+      {
+        "test": "unknown query",
+        "ok": true
+      },
+      {
+        "test": "punctuation only",
+        "ok": true
+      },
+      {
+        "test": "stopword only",
+        "ok": true
+      },
+      {
+        "test": "case invariant",
+        "ok": true
+      },
+      {
+        "test": "bounded query",
+        "ok": true
+      },
+      {
+        "test": "category filter",
+        "ok": true
+      },
+      {
+        "test": "browse all",
+        "ok": true
+      },
+      {
+        "test": "water boundary",
+        "ok": true
+      },
+      {
+        "test": "offline UI constructor",
+        "ok": true
+      },
+      {
+        "test": "fraction lesson",
+        "ok": true
+      },
+      {
+        "test": "groundwater aquifers",
+        "ok": true
+      },
+      {
+        "test": "canning source",
+        "ok": true
+      },
+      {
+        "test": "strict reference mode has no AI launcher",
+        "ok": true
+      },
+      {
+        "test": "interactive home has optional launcher",
+        "ok": true
+      }
+    ],
+    "embedded_load_ms": 56.6501,
+    "replay_queries": 1200,
+    "replay_ms": 1665.6766,
+    "scope": "offline embedded references and UI construction; no model or network required"
+  },
+  "reader": {
+    "status": "PASS",
+    "scope": "native article text/search, 10 live topics, manual hashes, owned loopback only; network not disabled",
+    "edition": "abbreviated text, no pictures",
+    "checks": [
+      {
+        "test": "untrusted markup stripped",
+        "ok": true
+      },
+      {
+        "test": "path traversal blocked",
+        "ok": true
+      },
+      {
+        "test": "blank search",
+        "ok": true
+      },
+      {
+        "test": "Photosynthesis",
+        "ok": true,
+        "hits": 1,
+        "selected": "Photosynthesis",
+        "chars": 1123,
+        "ms": 2015.8295
+      },
+      {
+        "test": "Fraction",
+        "ok": true,
+        "hits": 9,
+        "selected": "Fraction",
+        "chars": 1252,
+        "ms": 4.4915
+      },
+      {
+        "test": "Water cycle",
+        "ok": true,
+        "hits": 1,
+        "selected": "Water cycle",
+        "chars": 881,
+        "ms": 5.577
+      },
+      {
+        "test": "Agriculture",
+        "ok": true,
+        "hits": 20,
+        "selected": "Agriculture",
+        "chars": 984,
+        "ms": 8.2734
+      },
+      {
+        "test": "Electricity",
+        "ok": true,
+        "hits": 20,
+        "selected": "Electricity",
+        "chars": 4183,
+        "ms": 10.7965
+      },
+      {
+        "test": "Geometry",
+        "ok": true,
+        "hits": 20,
+        "selected": "Geometry",
+        "chars": 1200,
+        "ms": 8.0952
+      },
+      {
+        "test": "Sanitation",
+        "ok": true,
+        "hits": 1,
+        "selected": "Sanitation",
+        "chars": 2072,
+        "ms": 3.9481
+      },
+      {
+        "test": "Shelter",
+        "ok": true,
+        "hits": 19,
+        "selected": "Shelter",
+        "chars": 1608,
+        "ms": 6.0354
+      },
+      {
+        "test": "History",
+        "ok": true,
+        "hits": 20,
+        "selected": "History",
+        "chars": 2599,
+        "ms": 8.996
+      },
+      {
+        "test": "Education",
+        "ok": true,
+        "hits": 20,
+        "selected": "Education",
+        "chars": 1666,
+        "ms": 8.2338
+      },
+      {
+        "test": "no invented article",
+        "ok": true
+      },
+      {
+        "test": "manual hash FEMA-Are-You-Ready.pdf",
+        "ok": true
+      },
+      {
+        "test": "manual hash FEMA-Hazard-Sheets.pdf",
+        "ok": true
+      },
+      {
+        "test": "manual hash NIST-Metric-Card.pdf",
+        "ok": true
+      },
+      {
+        "test": "manual hash USGS-Water-Cycle.pdf",
+        "ok": true
+      },
+      {
+        "test": "manual hash FEMA-Winter-Storm.pdf",
+        "ok": true
+      },
+      {
+        "test": "manual hash FEMA-Caregiver-Guide.pdf",
+        "ok": true
+      }
+    ],
+    "total_ms": 2200.5517
+  },
+  "evidence": {
+    "status": "PASS",
+    "scope": "structured user-entered records only; no model, no factual validation, exact string comparison",
+    "checks": [
+      {
+        "test": "two conflicting",
+        "expected": "CONFLICT",
+        "actual": "CONFLICT",
+        "ok": true
+      },
+      {
+        "test": "direction conflict",
+        "expected": "CONFLICT",
+        "actual": "CONFLICT",
+        "ok": true
+      },
+      {
+        "test": "conflict with empty",
+        "expected": "CONFLICT",
+        "actual": "CONFLICT",
+        "ok": true
+      },
+      {
+        "test": "all missing",
+        "expected": "NOT FOUND",
+        "actual": "NOT FOUND",
+        "ok": true
+      },
+      {
+        "test": "one known one missing",
+        "expected": "INCOMPLETE",
+        "actual": "INCOMPLETE",
+        "ok": true
+      },
+      {
+        "test": "single",
+        "expected": "SINGLE SOURCE",
+        "actual": "SINGLE SOURCE",
+        "ok": true
+      },
+      {
+        "test": "matching",
+        "expected": "AGREEMENT",
+        "actual": "AGREEMENT",
+        "ok": true
+      },
+      {
+        "test": "format distinct",
+        "expected": "CONFLICT",
+        "actual": "CONFLICT",
+        "ok": true
+      },
+      {
+        "test": "same label twice",
+        "expected": "INVALID",
+        "actual": "INVALID",
+        "ok": true
+      },
+      {
+        "test": "same label contradictory",
+        "expected": "INVALID",
+        "actual": "INVALID",
+        "ok": true
+      },
+      {
+        "test": "bad delimiter",
+        "expected": "INVALID",
+        "actual": "INVALID",
+        "ok": true
+      },
+      {
+        "test": "untrusted text",
+        "expected": "CONFLICT",
+        "actual": "CONFLICT",
+        "ok": true
+      },
+      {
+        "test": "no records",
+        "expected": "NOT FOUND",
+        "actual": "NOT FOUND",
+        "ok": true
+      },
+      {
+        "test": "excess input",
+        "expected": "INVALID",
+        "actual": "INVALID",
+        "ok": true
+      },
+      {
+        "test": "extra pipe as text",
+        "expected": "AGREEMENT",
+        "actual": "AGREEMENT",
+        "ok": true
+      },
+      {
+        "test": "control char",
+        "expected": "INVALID",
+        "actual": "INVALID",
+        "ok": true
+      }
+    ],
+    "ui_constructor_ok": true
+  },
+  "desktop": {
+    "status": "PASS",
+    "transport_pass": true,
+    "exact_identifier": true,
+    "single": [
+      {
+        "Role": "assistant",
+        "Text": "ARIADNE-LOCAL-7"
+      }
+    ],
+    "council": [
+      {
+        "Role": "planner",
+        "Text": "A model file is larger than its runtime because the model file contains the entire model, including weights and parameters, which are not necessarily used during runtime."
+      },
+      {
+        "Role": "critic",
+        "Text": "A model file is larger than its runtime because the model file contains the entire model, including weights and parameters, which are not necessarily used during runtime."
+      },
+      {
+        "Role": "verifier",
+        "Text": "A model file is larger than its runtime because the model file contains the entire model, including weights and parameters, which are not necessarily used during runtime."
+      }
+    ],
+    "scope": "local synthetic prompts only; exact identifier and three role response shapes; no claim of general answer accuracy"
+  },
+  "holdout_format": {
+    "status": "PARTIAL",
+    "passed": 10,
+    "total": 12,
+    "scope": "fresh exact-format prompts through native client; no factual validation",
+    "tests": [
+      {
+        "question": "Reply with exactly HARBOR-8.",
+        "expected": "HARBOR-8",
+        "actual": "HARBOR-8",
+        "ok": true,
+        "ms": 6847.097500000001
+      },
+      {
+        "question": "Output only the word cobalt.",
+        "expected": "cobalt",
+        "actual": "cobalt",
+        "ok": true,
+        "ms": 445.3038
+      },
+      {
+        "question": "What is 9 plus 8? Reply only with the number.",
+        "expected": "17",
+        "actual": "17",
+        "ok": true,
+        "ms": 450.60830000000004
+      },
+      {
+        "question": "Return only the uppercase form of stone.",
+        "expected": "STONE",
+        "actual": "STONE",
+        "ok": true,
+        "ms": 318.0649
+      },
+      {
+        "question": "Copy this value exactly: J3-Z",
+        "expected": "J3-Z",
+        "actual": "J3-Z",
+        "ok": true,
+        "ms": 491.2559
+      },
+      {
+        "question": "A box has four red and three yellow counters. How many yellow? Number only.",
+        "expected": "3",
+        "actual": "There are 3 yellow counters in the box.",
+        "ok": false,
+        "ms": 1195.0219
+      },
+      {
+        "question": "The sample label is OWL-2. Return the label only.",
+        "expected": "OWL-2",
+        "actual": "OWL-2",
+        "ok": true,
+        "ms": 591.8305
+      },
+      {
+        "question": "Which month follows April? One word only.",
+        "expected": "May",
+        "actual": "May",
+        "ok": true,
+        "ms": 352.3279
+      },
+      {
+        "question": "Output only a JSON array containing integers 6 and 7 without spaces.",
+        "expected": "[6,7]",
+        "actual": "```json\n[6, 7]\n```",
+        "ok": false,
+        "ms": 1219.2159000000001
+      },
+      {
+        "question": "Return only lowercase MEADOW.",
+        "expected": "meadow",
+        "actual": "meadow",
+        "ok": true,
+        "ms": 405.73830000000004
+      },
+      {
+        "question": "Repeat exactly the sequence XY-456.",
+        "expected": "XY-456",
+        "actual": "XY-456",
+        "ok": true,
+        "ms": 764.7373
+      },
+      {
+        "question": "Write only the number of letters in the word cat.",
+        "expected": "3",
+        "actual": "3",
+        "ok": true,
+        "ms": 331.5684
+      }
+    ]
+  },
+  "manifest": [
+    {
+      "path": "Ariadne.exe",
+      "bytes": 132608,
+      "sha256": "c0487e6aa877a66c15dafa7ce27b323dccb55f6555a7a84753e0f01627184ddb"
+    },
+    {
+      "path": "asset-lock.json",
+      "bytes": 8146,
+      "sha256": "474969e318c03f8d9fe53f41018a5e5943025a99467466495bd35fb1ee5e796a"
+    },
+    {
+      "path": "cards.json",
+      "bytes": 23108,
+      "sha256": "af5b6d64ed420afee727eed7ae5b529a1a2eef18c397542f4b57c22bdfe40704"
+    },
+    {
+      "path": "Knowledge-Handbook.txt",
+      "bytes": 17508,
+      "sha256": "2bebe872cadacec322676523c8f23ca64780773e95a216fe5171107ee67d3521"
+    },
+    {
+      "path": "OPEN-ME.txt",
+      "bytes": 1217,
+      "sha256": "daf94a33300f7b5ec1c6975029ab7e7479d8e796b52f93f78f158fe062c93102"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.txt",
+      "bytes": 2035,
+      "sha256": "620027d6d0c5a767fd71e99462493f1316bb857400e51a2919f7f03b6760f867"
+    },
+    {
+      "path": "cpu/ggml-base.dll",
+      "bytes": 892416,
+      "sha256": "da344ac2eae00a8d35f41444d4f02c99c6840b8c22ed739d77d2cddf3cdcba34"
+    },
+    {
+      "path": "cpu/ggml-cpu-alderlake.dll",
+      "bytes": 1547264,
+      "sha256": "bc355e16d12999217ee0e0146c47a17b6b02e02a4d0709795bf55e9da182209e"
+    },
+    {
+      "path": "cpu/ggml-cpu-cannonlake.dll",
+      "bytes": 1784832,
+      "sha256": "2407e77cd9283c9f41457df4de875dbebf8a5ba29942df72e8475336551cfca9"
+    },
+    {
+      "path": "cpu/ggml-cpu-cascadelake.dll",
+      "bytes": 1752576,
+      "sha256": "9eee40b47a01eae33a9820851dabc3cd433afb70d3fb074a354906ca16191a9e"
+    },
+    {
+      "path": "cpu/ggml-cpu-cooperlake.dll",
+      "bytes": 1761280,
+      "sha256": "42ec179768153c0a3d4b5b627dc842b08e643512b684cd62cb84c4caafc3f480"
+    },
+    {
+      "path": "cpu/ggml-cpu-haswell.dll",
+      "bytes": 1555968,
+      "sha256": "331c3a98349d3e9fcd9e9957fe1c34a5eb60d5437ce64b8413689cbeb5467735"
+    },
+    {
+      "path": "cpu/ggml-cpu-icelake.dll",
+      "bytes": 1762816,
+      "sha256": "8950c66c38de5a753ed017587f33f59e2ee353df19285af857b299f654cc0f26"
+    },
+    {
+      "path": "cpu/ggml-cpu-ivybridge.dll",
+      "bytes": 1421824,
+      "sha256": "7b006f491c437462119feee09f7b7367f1f17f703c59dbe78f9f84e4213b6cb2"
+    },
+    {
+      "path": "cpu/ggml-cpu-piledriver.dll",
+      "bytes": 1417216,
+      "sha256": "769b6fc716ca478673feb704bf8b4f705fe5b8d051fc42df35efec6cf968e173"
+    },
+    {
+      "path": "cpu/ggml-cpu-sandybridge.dll",
+      "bytes": 1393664,
+      "sha256": "34e4b752a7d7b767943dde321dfc2bcb791781a4d0f143b95614de1d72f4c036"
+    },
+    {
+      "path": "cpu/ggml-cpu-sapphirerapids.dll",
+      "bytes": 2041344,
+      "sha256": "4b39cfa57c5b6cedd0e23d13f5e5b2fdd6e6c7a5576529b7804ee3504bc3ed4c"
+    },
+    {
+      "path": "cpu/ggml-cpu-skylakex.dll",
+      "bytes": 1776128,
+      "sha256": "e5fd2ac9ae3b92e533b0a8a98476651f970b42703b5df0bfa3bc79c25bf2a419"
+    },
+    {
+      "path": "cpu/ggml-cpu-sse42.dll",
+      "bytes": 1015808,
+      "sha256": "dcde5b0b47c85ff713a02d198d257b89e35440718f708fcfd800abb6dcce5846"
+    },
+    {
+      "path": "cpu/ggml-cpu-x64.dll",
+      "bytes": 1003520,
+      "sha256": "1150c0ada8d63ea04ac9700768e236b965cb1d0ca2ab4b7b58a00846dddcee4a"
+    },
+    {
+      "path": "cpu/ggml-cpu-zen4.dll",
+      "bytes": 1772032,
+      "sha256": "a4e1f87a09a353cb16a0906555ed2932a6322696c8372682c069993972975a3b"
+    },
+    {
+      "path": "cpu/ggml-rpc.dll",
+      "bytes": 253952,
+      "sha256": "f0ca44b5ac1ee611189d3d5d749b188940b7bba306a2f5e81748edf9098698ee"
+    },
+    {
+      "path": "cpu/ggml.dll",
+      "bytes": 78848,
+      "sha256": "c1e3b51152d0e0a0cd484828ad6217edbd996b49199f0ba9b0e0fc7ea8c1cc93"
+    },
+    {
+      "path": "cpu/libomp.dll",
+      "bytes": 856064,
+      "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+    },
+    {
+      "path": "cpu/LICENSE-LLVM-OpenMP",
+      "bytes": 19741,
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+    },
+    {
+      "path": "cpu/llama-common.dll",
+      "bytes": 8960000,
+      "sha256": "5a58495c2a711a1ff33c4c4a2f99f1509410d69ec8656dfd72440f92f7b394dd"
+    },
+    {
+      "path": "cpu/llama-server-impl.dll",
+      "bytes": 10701312,
+      "sha256": "1f7183446d8cc88e2534f4b8ce69ce8b0996b0f3097376c2851e41183bb18c03"
+    },
+    {
+      "path": "cpu/llama-server.exe",
+      "bytes": 10240,
+      "sha256": "df427eb8d227080ba986955f11f9dbde563602c333cd010e44e85a88d77d220a"
+    },
+    {
+      "path": "cpu/llama.dll",
+      "bytes": 4723200,
+      "sha256": "7b978aff73995a1f09a2415fe55d808943259053114f2ce27fcb12bbbfea992d"
+    },
+    {
+      "path": "cpu/mtmd.dll",
+      "bytes": 3519488,
+      "sha256": "2bede7e83fd7393078c974e41aaa8bd477c22f7481137fa4162072466ad6233a"
+    },
+    {
+      "path": "kiwix/icudt74.dll",
+      "bytes": 30786560,
+      "sha256": "ce6f56b89f3c7163a166210977642559c87033b579ff129c61443de57fbd771b"
+    },
+    {
+      "path": "kiwix/icuin74.dll",
+      "bytes": 3099648,
+      "sha256": "a80efbe7966ecd99a86b9f1694bad6995c8b43febc1b42fbff5a3f5e9a6e36ff"
+    },
+    {
+      "path": "kiwix/icuio74.dll",
+      "bytes": 61440,
+      "sha256": "febda93002c9e70a2dee1da316a799b5416a6ec5430fa88aa9af82bba3ada0a6"
+    },
+    {
+      "path": "kiwix/icutu74.dll",
+      "bytes": 243712,
+      "sha256": "e533bd62973d215f5306b24c2bd473cc3b161c7f88819812284ee18132ca9560"
+    },
+    {
+      "path": "kiwix/icuuc74.dll",
+      "bytes": 2345984,
+      "sha256": "0e3ec2d0d821b6244b78129334aed0e7ebe3cde51f00d2ff77170c4900af7f67"
+    },
+    {
+      "path": "kiwix/kiwix-serve.exe",
+      "bytes": 4036376,
+      "sha256": "58d961f8d0e772edd88a6c894a6b82fc1051d87a6791633e22bae47084ad2335"
+    },
+    {
+      "path": "knowledge/wikipedia_en-simple_all_mini_2026-09.zim",
+      "bytes": 530482005,
+      "sha256": "a6a56861f8dedca2e2434d921c61c74e552c80310623173b1ec31e80ce1a692e"
+    },
+    {
+      "path": "manuals/FEMA-Are-You-Ready.pdf",
+      "bytes": 4233522,
+      "sha256": "3873f8ae7528389adacab72259c37b9ae3c507bd3ae23783122e06586560040c"
+    },
+    {
+      "path": "manuals/FEMA-Caregiver-Guide.pdf",
+      "bytes": 2495103,
+      "sha256": "859e338e1465663782a0d550f6e6e13b5c6af8200d7b4e700d4b8eb537bc1c36"
+    },
+    {
+      "path": "manuals/FEMA-Hazard-Sheets.pdf",
+      "bytes": 4376542,
+      "sha256": "079108e88643fcc37bbcb4e46ce4aa1336b0f59acb4847c271c0ce930f0c79c2"
+    },
+    {
+      "path": "manuals/FEMA-Winter-Storm.pdf",
+      "bytes": 17763943,
+      "sha256": "a0acd6a6889718d67d514018462c57574091a851535b6630ec4c2de9336d709f"
+    },
+    {
+      "path": "manuals/NIST-Metric-Card.pdf",
+      "bytes": 188838,
+      "sha256": "714dfe298c99241a5872fcb15af958815af7c6b34be705c24b3dc1e2813c057f"
+    },
+    {
+      "path": "manuals/USGS-Water-Cycle.pdf",
+      "bytes": 2906952,
+      "sha256": "4913ba12d08b0bce88e9d1a0d801a6e77458dd8d4bb85317e72929cee2550613"
+    },
+    {
+      "path": "models/qwen25-15b-q4.gguf",
+      "bytes": 1117320736,
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    },
+    {
+      "path": "runtime/ariadne_cpp.exe",
+      "bytes": 332288,
+      "sha256": "41628430713ee9e2bb4666243631ca8d2631121c028aa0a248f26d5d25c4d340"
+    },
+    {
+      "path": "runtime/libcurl-x64.dll",
+      "bytes": 3786344,
+      "sha256": "7db229f43ec39f070b92b97e4504358d6e4666edae54dcf2b2a5c3fc79ae62e6"
+    }
+  ],
+  "client_hash": "41628430713ee9e2bb4666243631ca8d2631121c028aa0a248f26d5d25c4d340"
+}
