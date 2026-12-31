@@ -73,6 +73,9 @@ namespace AriadneDesktop {
                 check("browse all",v.Search("").Count==v.Count&&v.Count==16);
                 check("water boundary",v.Search("boil water")[0].Boundary.Contains("hazardous chemicals"));
                 check("offline UI constructor",new VaultWindow(v).Title=="Ariadne Knowledge Vault");
+                check("strict reference mode has no AI launcher",!new VaultWindow(v).HasChat);
+                int callbacks=0;var home=new VaultWindow(v,()=>callbacks++);
+                check("interactive home has optional launcher",home.HasChat&&callbacks==0);
                 var sw=Stopwatch.StartNew();for(int i=0;i<100;i++)foreach(var q in queries)v.Search(q.Key);
                 var pass=tests.All(t=>(bool)t["ok"]);
                 File.WriteAllText(output,new JavaScriptSerializer().Serialize(new{status=pass?"PASS":"FAIL",cards=v.Count,checks=tests,embedded_load_ms=load,replay_queries=100*queries.Count,replay_ms=sw.Elapsed.TotalMilliseconds,scope="offline embedded references and UI construction; no model or network required"}),new UTF8Encoding(false));
@@ -87,14 +90,21 @@ namespace AriadneDesktop {
         readonly Brush ink=Color("#182321"), muted=Color("#64716E"), accent=Color("#217C69");
         TextBlock Label(string text,int size,Brush brush){return new TextBlock{Text=text,FontSize=size,Foreground=brush,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,8)};}
         public VaultWindow():this(new KnowledgeVault()){}
-        public VaultWindow(KnowledgeVault data){
-            vault=data;Title="Ariadne Knowledge Vault";Width=1040;Height=730;MinWidth=720;MinHeight=500;Background=Color("#FBFCFA");FontFamily=new FontFamily("Segoe UI");WindowStartupLocation=WindowStartupLocation.CenterOwner;
+        public bool HasChat {get;private set;}
+        public VaultWindow(KnowledgeVault data,Action openChat=null){
+            vault=data;Title="Ariadne Knowledge Vault";Width=1040;Height=730;MinWidth=720;MinHeight=500;Background=Color("#FBFCFA");FontFamily=new FontFamily("Segoe UI");WindowStartupLocation=WindowStartupLocation.CenterScreen;
             var root=new Grid{Margin=new Thickness(26)};Content=root;
             root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});root.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});root.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
-            var title=new StackPanel();root.Children.Add(title);
+            var header=new DockPanel{LastChildFill=true};root.Children.Add(header);
+            if(openChat!=null){
+                var chat=new Button{Content="Local AI / Council",Padding=new Thickness(14,8,14,8),Background=accent,Foreground=Brushes.White,VerticalAlignment=VerticalAlignment.Top,Margin=new Thickness(12,0,0,0)};
+                AutomationProperties.SetName(chat,"Open optional local AI and Council");DockPanel.SetDock(chat,Dock.Right);header.Children.Add(chat);HasChat=true;
+                chat.Click+=(sender,e)=>openChat();
+            }
+            var title=new StackPanel();header.Children.Add(title);
             title.Children.Add(Label("KNOWLEDGE VAULT  /  FIELD EDITION",13,accent));
             title.Children.Add(Label("What do you need to know?",30,ink));
-            title.Children.Add(Label("Offline references. No AI generation, internet, account, or GPU required. First edition: 16 starter cards, not a complete emergency manual.",14,muted));
+            title.Children.Add(Label("Offline references. No AI generation, internet, account, or GPU required. Starter reference library, not a complete emergency manual.",14,muted));
             var bar=new Grid{Margin=new Thickness(0,4,0,12)};bar.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});bar.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(220)});Grid.SetRow(bar,1);root.Children.Add(bar);
             search=new TextBox{FontSize=16,Padding=new Thickness(10),MaxLength=256,Margin=new Thickness(0,0,10,0)};AutomationProperties.SetName(search,"Search the offline knowledge vault");bar.Children.Add(search);
             categories=new ComboBox{FontSize=14,Padding=new Thickness(5),ItemsSource=new[]{"All subjects"}.Concat(vault.Categories()),SelectedIndex=0};AutomationProperties.SetName(categories,"Filter subject");Grid.SetColumn(categories,1);bar.Children.Add(categories);
