@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "source_baseline": "https://github.com/Heman10x-NGU/llama.blood/tree/7accbc030a445b399b7f8cfc548fdd378aa971d1",
+  "build": {
+    "platform": "Linux x86_64",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "libcurl": "libcurl 8.14.1",
+    "binary_sha256": "29ee0ba498fe891a61112e5ec50e351f7feda14a315b74500440a179a945d660"
+  },
+  "files": {
+    "main.cpp": "31fe28f04e32e903599378d3363c553c16d413b05f9aff18dff9b5175f83f141",
+    "CMakeLists.txt": "57c221f5cc451b23212a60f92b862569e16afd27f0b271eaed230e681a020c60",
+    "README.md": "81526a62142a0d53df6a97fc6d99b81ccada51461358e14b261e9d0d632ba8c0",
+    "test_pilot.py": "0c60bca6122a848aeadd1b19b61c459ca436530975ab0a28cb5bf3d275222e57",
+    "test-results.txt": "9b64473b812c9989325241ed416439fe7db1d3090cc5253bb148af7f8ce1c856",
+    "comparison-test.txt": "cc5609911eae64dd03bba7d45f8db487b9ce6f732d7b79a9f58b012c3d483841",
+    "compare_engines.py": "9eee4a9caa34632cabc7fe52ce2130771e6080324b7558788a79b3cafbf4bf72",
+    "bench_mock.py": "92c89ad2ca673311a0e93ab29647953a5b367045cc628b3ddd1c7d3ae0f3233f",
+    "python_reference.py": "176bc144ce55b2ffc46275fe00b2fd404fd40d0f40d2f8d3ee66a0e44d02f2db",
+    "benchmark.json": "91d501972e7e5e1178c4383cde76144294c9c01cad2d2e54306eb664d05cdb4a",
+    ".gitignore": "579e0ddaf37f2687ba6e2b5edddfb7adccef1fe83ec810a1fb91f1d36f2a9cf7"
+  },
+  "scope": "mock only; no GPU, real model, or Windows build"
+}
