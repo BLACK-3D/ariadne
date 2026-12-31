@@ -36,9 +36,28 @@ vaultButton.Click+=(s,e)=>{try{new VaultWindow{Owner=this}.ShowDialog();}catch(E
 $src=Replace-One $src $anchor ($inject+[Environment]::NewLine+$anchor)
 $src=Replace-One $src 'if(args.Length==1&&args[0]=="--self-test"){' @'
 if(args.Length==1&&args[0]=="--vault-self-test")return KnowledgeVault.SelfTest(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"vault-selftest.json"));
-if(args.Length==1&&args[0]=="--library"){try{new Application().Run(new VaultWindow());return 0;}catch(Exception ex){MessageBox.Show(ex.Message,"Ariadne Knowledge Vault");return 1;}}
+if(args.Length==0||(args.Length==1&&args[0]=="--library")){
+                try{
+                    var app=new Application();
+                    VaultWindow home=null;
+                    Action openChat=null;
+                    if(args.Length==0)openChat=()=>{
+                        try{
+                            var root=AppDomain.CurrentDomain.BaseDirectory;
+                            foreach(var path in new[]{"runtime/llama-blood-server.exe","runtime/ariadne_cpp.exe","runtime/libcurl-x64.dll","models/Qwen3-4B-Q4_K_M.gguf"})
+                                if(!File.Exists(Path.Combine(root,path)))throw new InvalidOperationException("Optional local AI is not installed. The reference library remains available.");
+                            using(var backend=new Backend()){new AriadneWindow(backend){Owner=home}.ShowDialog();}
+                        }catch(Exception ex){MessageBox.Show(home,ex.Message,"Local AI unavailable",MessageBoxButton.OK,MessageBoxImage.Information);}
+                    };
+                    home=new VaultWindow(new KnowledgeVault(),openChat);
+                    app.Run(home);return 0;
+                }catch(Exception ex){MessageBox.Show(ex.Message,"Ariadne Knowledge Vault");return 1;}
+            }
 if(args.Length==1&&args[0]=="--self-test"){
 '@
+$src=Replace-One $src 'if(args.Length!=0)return 2;' 'return 2; // Unknown command-line arguments are rejected.'
+$src=Replace-One $src 'try{using(var backend=new Backend()){var app=new Application();app.Run(new AriadneWindow(backend));}return 0;}' ''
+$src=Replace-One $src 'catch(Exception e){MessageBox.Show("Ariadne could not open: "+e.Message,"Ariadne",MessageBoxButton.OK,MessageBoxImage.Error);return 1;}' ''
 $src=Replace-One $src 'What are we working on?' 'What do you need to know?'
 $src=Replace-One $src 'Ask a question, explore a concept, or get a second perspective. The Blood engine starts only when you send your first message.' 'Open Knowledge Vault for instant offline references, or ask the local AI below. The Blood engine starts only when you send a message.'
 $fw=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
