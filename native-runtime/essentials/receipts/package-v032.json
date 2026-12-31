@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "verified_entries": 46,
+  "bytes": 1691831435,
+  "sha256": "952c20fd419c82bb8968b5a289ec19a1b88cf8bd37b6ac907e554c158884e9d0",
+  "under_decimal_2gb": true,
+  "under_github_2gib": true
+}
