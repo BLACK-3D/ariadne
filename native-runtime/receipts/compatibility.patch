@@ -1,0 +1,22 @@
+diff --git a/src/cuda_bridge.c b/src/cuda_bridge.c
+index 86885e4..a1efeb3 100644
+--- a/src/cuda_bridge.c
++++ b/src/cuda_bridge.c
+@@ -128,7 +128,17 @@ static void bc_load_driver(void) {
+ #define X(field, symbol, args)                                                                      \
+     cu.field = (CUresult (*) args)BC_SYM(so, symbol);                                               \
+     if (!cu.field) { snprintf(bc_driver_err, sizeof bc_driver_err, "the NVIDIA driver is too old: no %s", symbol); return; }
++#if defined(_WIN32) && defined(__clang__)
++    // GetProcAddress exposes a generic FARPROC. The CUDA driver table above
++    // contains the actual signatures; converting FARPROC to each signature is
++    // the documented Windows loader pattern. Keep the diagnostic scoped here.
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Wcast-function-type-mismatch"
++#endif
+     BC_CUDA_API(X)
++#if defined(_WIN32) && defined(__clang__)
++#pragma clang diagnostic pop
++#endif
+ #undef X
+ #undef BC_SYM
+     CUresult r = cu.cuInit(0);
