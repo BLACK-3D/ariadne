@@ -8,7 +8,15 @@ Build the full Ariadne roadmap on a native Blood/C++ candidate, with the simplic
 
 Read [ROADMAP.md](ROADMAP.md), [desktop/README.md](desktop/README.md), [CHANGELOG.md](CHANGELOG.md) and both benchmark receipts before changing anything.
 
-## First work package: interface lifecycle and read-only contract parity
+## First work package: Field Edition release foundations
+
+The owner wants one self-contained download that is useful even if the internet is gone. Prioritize [Field Edition](FIELD_EDITION.md) and its tested [portable build](portable/README.md):
+- Expand the 16-card seed with genuinely useful reviewed and redistribution-authorized source packs, verified import, complete source/date/license metadata, deterministic offline index, printable fallback, and measurable retrieval coverage. Do not answer safety-critical gaps from model memory alone.
+- Qualify a compact CPU-capable engine/model route and retain the current pinned GPU candidate; ensure the library opens without either. Measure actual ready-to-browse and first-token latency separately.
+- Build and verify the single-file distributable format on a clean disconnected machine. Keep signing, dependency/license review, SHA-256 manifest, accessibility, recovery and rollback as release gates. GitHub's 2 GiB per-asset constraint requires an approved compact release or suitable one-file artifact host for the larger edition. Do not represent the existing local ZIP as a downloadable public release.
+- Keep all proposed changes candidate-only: document each update and independent evidence. Do not restart or modify an existing autonomous deployment.
+
+## Subsequent work package: interface lifecycle and read-only contract parity
 
 1. Preserve the tested Chat, Council, New conversation, Copy, Stop and one-click launcher. Make launcher recovery and context status clear without exposing raw ports or agent IDs. Test keyboard and accessibility, startup failure, port conflict, digest mismatch, cancellation, and application close.
 2. Define typed, bounded, synthetic read-only resource/evidence fixtures mapped to P01–P04. Build a pure adapter and offline tests: explicit selected root, canonicalized fixture identity, exact schema, missing-owner/approval denial, stale/conflicting inputs, malformed records, replay, scope and byte limits. Do not wire actual filesystem tools, credentials, browser, process execution, or mission authority into model requests.
