@@ -1,0 +1,244 @@
+{
+  "tested_utc": "2026-12-31",
+  "candidate": "library-first-v0.2",
+  "baseline": "e1429f07dfefd5c8fd7a28b10a86413d2a86affb",
+  "platform": "Existing Windows x64 developer workstation; same RTX 5060 Ti as prior pilot. GPU not used in vault checks.",
+  "full_payload": {
+    "status": "PASS",
+    "cards": 16,
+    "checks": [
+      {
+        "test": "boil water",
+        "ok": true
+      },
+      {
+        "test": "chemical contamination",
+        "ok": true
+      },
+      {
+        "test": "generator carbon monoxide",
+        "ok": true
+      },
+      {
+        "test": "refrigerator outage",
+        "ok": true
+      },
+      {
+        "test": "severe bleeding",
+        "ok": true
+      },
+      {
+        "test": "handwashing",
+        "ok": true
+      },
+      {
+        "test": "soil testing",
+        "ok": true
+      },
+      {
+        "test": "crop rotation",
+        "ok": true
+      },
+      {
+        "test": "battery energy",
+        "ok": true
+      },
+      {
+        "test": "family communications",
+        "ok": true
+      },
+      {
+        "test": "scientific method",
+        "ok": true
+      },
+      {
+        "test": "community ledger",
+        "ok": true
+      },
+      {
+        "test": "unknown query",
+        "ok": true
+      },
+      {
+        "test": "punctuation only",
+        "ok": true
+      },
+      {
+        "test": "stopword only",
+        "ok": true
+      },
+      {
+        "test": "case invariant",
+        "ok": true
+      },
+      {
+        "test": "bounded query",
+        "ok": true
+      },
+      {
+        "test": "category filter",
+        "ok": true
+      },
+      {
+        "test": "browse all",
+        "ok": true
+      },
+      {
+        "test": "water boundary",
+        "ok": true
+      },
+      {
+        "test": "offline UI constructor",
+        "ok": true
+      },
+      {
+        "test": "strict reference mode has no AI launcher",
+        "ok": true
+      },
+      {
+        "test": "interactive home has optional launcher",
+        "ok": true
+      }
+    ],
+    "embedded_load_ms": 68.3501,
+    "replay_queries": 1200,
+    "replay_ms": 878.9628,
+    "scope": "offline embedded references and UI construction; no model or network required"
+  },
+  "isolated_executable_only": {
+    "status": "PASS",
+    "cards": 16,
+    "checks": [
+      {
+        "test": "boil water",
+        "ok": true
+      },
+      {
+        "test": "chemical contamination",
+        "ok": true
+      },
+      {
+        "test": "generator carbon monoxide",
+        "ok": true
+      },
+      {
+        "test": "refrigerator outage",
+        "ok": true
+      },
+      {
+        "test": "severe bleeding",
+        "ok": true
+      },
+      {
+        "test": "handwashing",
+        "ok": true
+      },
+      {
+        "test": "soil testing",
+        "ok": true
+      },
+      {
+        "test": "crop rotation",
+        "ok": true
+      },
+      {
+        "test": "battery energy",
+        "ok": true
+      },
+      {
+        "test": "family communications",
+        "ok": true
+      },
+      {
+        "test": "scientific method",
+        "ok": true
+      },
+      {
+        "test": "community ledger",
+        "ok": true
+      },
+      {
+        "test": "unknown query",
+        "ok": true
+      },
+      {
+        "test": "punctuation only",
+        "ok": true
+      },
+      {
+        "test": "stopword only",
+        "ok": true
+      },
+      {
+        "test": "case invariant",
+        "ok": true
+      },
+      {
+        "test": "bounded query",
+        "ok": true
+      },
+      {
+        "test": "category filter",
+        "ok": true
+      },
+      {
+        "test": "browse all",
+        "ok": true
+      },
+      {
+        "test": "water boundary",
+        "ok": true
+      },
+      {
+        "test": "offline UI constructor",
+        "ok": true
+      },
+      {
+        "test": "strict reference mode has no AI launcher",
+        "ok": true
+      },
+      {
+        "test": "interactive home has optional launcher",
+        "ok": true
+      }
+    ],
+    "embedded_load_ms": 54.6631,
+    "replay_queries": 1200,
+    "replay_ms": 908.6489,
+    "scope": "offline embedded references and UI construction; no model or network required"
+  },
+  "archive": {
+    "status": "PASS",
+    "bytes": 2505567490,
+    "archive_sha256": "1ec07005a9446f48d90e779131f3e1896082f4ed655d709c334192a00bdae9e6",
+    "verified_entries": 8,
+    "scope": "Local portable archive; not release certification"
+  },
+  "reader_archive": {
+    "status": "PASS",
+    "scope": "Reader-only preview; no model or AI runtime",
+    "archive_bytes": 48188,
+    "archive_sha256": "95901e3c92df46ebf8494a4e4e63f167c7d2ba9cedc90316dccdb93817ce893a",
+    "entries": [
+      {
+        "name": "Ariadne.exe",
+        "sha256": "97497cea6a66def9ed48c09fb2d5f1bc24098ccff8b3e79feb96df72f9428df2",
+        "bytes": 77824
+      },
+      {
+        "name": "Knowledge-Handbook.txt",
+        "sha256": "ab212d54078e4879bb339f09294f57d5d56d75182ba8467e18bbf9488d8e19e3",
+        "bytes": 9503
+      },
+      {
+        "name": "cards.json",
+        "sha256": "a4307f693351b8b4ed4fa496b0a485a97a65046ec267b50403249bda0a662c20",
+        "bytes": 12282
+      }
+    ]
+  },
+  "limitations": [
+    "No visible cold-launch measurement, no clean machine, no network disable, no AI inference retest, no USB test, no signed installer, no public binary release.",
+    "Reference corpus remains 16 original summaries. Source-linked text is not an exhaustive library."
+  ]
+}
