@@ -13,7 +13,7 @@ using namespace std;
 using Clock = chrono::steady_clock;
 constexpr size_t INPUT_MAX=16384, RESPONSE_MAX=1048576;
 struct Config { string backend="ollama", model; unsigned port=11445, agents=1, tokens=128, timeout_ms=60000; };
-struct Result { string role, body, error; long status=0, ms=0; bool ok=false; };
+struct Result { string role, body, error; long status=0; long long ms=0; bool ok=false; };
 bool utf8(const string& s) {
   for(size_t i=0;i<s.size();) {
     unsigned a=(unsigned char)s[i++]; if(a<128) continue;
@@ -101,7 +101,7 @@ Result call(const Config& c,const string& prompt,const string& role){
   return r;
 }
 int main(int argc,char**argv) {
-  if(argc==2&&string(argv[1])=="--version"){cout<<"Ariadne.cpp 0.1.0 (native loopback client)\n";return 0;}
+  if(argc==2&&string(argv[1])=="--version"){cout<<"Ariadne.cpp 0.1.1 (native loopback client)\n";return 0;}
   if(argc==2&&string(argv[1])=="--help"){
     cout<<"Pipe a UTF-8 text prompt on stdin. --model NAME [--backend ollama|openai] [--port 11445] [--agents 1|3] [--tokens 128] [--timeout-ms 60000]\n"
         <<"Only 127.0.0.1. No tools, writes, autonomous loop or model download. Output JSON lines with opaque response body.\n";return 0;
