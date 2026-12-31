@@ -1,5 +1,11 @@
 # Blood Desktop development log
 
+## 2026-12-31 — v0.2 library-first candidate (not promoted)
+
+- Default launch opens Knowledge Vault; optional local Chat/Council is deliberate, with a strict reference-only entry retained. Existing packages/checkpoints unchanged.
+- Built the separate candidate, 23/23 vault checks with full payload and 23/23 with only the executable. Full archive eight entry digests verified; 48,188-byte reader preview three entry digests verified.
+- No cold-launch or clean-machine qualification, no broader corpus loaded, no signed public release. [Acceptance and compact edition candidates](portable/LIBRARY-FIRST-ACCEPTANCE.md).
+
 ## 2026-12-31 — Field Edition v0.1 local portable proof
 
 - Added [Field Edition specification](FIELD_EDITION.md), 16 embedded source-linked starter reference cards, deterministic native WPF vault search, printed-text handbook, and portable packaging source.
