@@ -1,5 +1,13 @@
 # Blood Desktop development log
 
+## 2026-12-31 — Field Edition v0.1 local portable proof
+
+- Added [Field Edition specification](FIELD_EDITION.md), 16 embedded source-linked starter reference cards, deterministic native WPF vault search, printed-text handbook, and portable packaging source.
+- Separate Windows shell 76,288 bytes (not whole distribution). All 21 vault checks passed twice, including executable-only run without any model/server directory; 1,200 query replays each. Library data load measured 51–56 ms, not full app cold-launch latency.
+- Real local single and Council responses passed; owned loopback port clean afterward. No model-generated field instructions from the reference search.
+- Copied only the pinned four inference inputs to a relocatable local payload; ZIP 2,505,565,889 bytes, eight payload entry digests verified; corruption-fixture rejection and archive builder fixture passed. Separate one-click shortcut verified. [Test receipts](portable/receipts/).
+- Not publicly released: model size exceeds individual GitHub release asset limit, broader corpus/licensing, signing, dependency/CPU and clean-machine disconnected acceptance still outstanding.
+
 ## 2026-12-31 — v0.1 candidate checkpoint
 
 - Native C++17 client, local-only bounded request transport, one or three advisory roles. 12/12 Linux fixture tests on v0.1.0; 12/12 Windows fixture tests on v0.1.1.
