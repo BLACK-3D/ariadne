@@ -1,0 +1,16 @@
+{
+  "archive": {
+    "status": "PASS",
+    "verified_entries": 46,
+    "bytes": 1691826556,
+    "sha256": "40c440e8a3428e01eaef4794ea2d86619930a5abc9429d9648658e044803e4f4",
+    "under_decimal_2gb": true,
+    "under_github_2gib": true
+  },
+  "shortcut": {
+    "status": "PASS",
+    "shortcut_updated": true,
+    "old_shortcut_backup": true,
+    "old_install_untouched": true
+  }
+}
