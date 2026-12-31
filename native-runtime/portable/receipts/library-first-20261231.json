@@ -240,5 +240,117 @@
   "limitations": [
     "No visible cold-launch measurement, no clean machine, no network disable, no AI inference retest, no USB test, no signed installer, no public binary release.",
     "Reference corpus remains 16 original summaries. Source-linked text is not an exhaustive library."
-  ]
+  ],
+  "extracted_reader": {
+    "extracted_entries": [
+      "Ariadne.exe",
+      "cards.json",
+      "Knowledge-Handbook.txt"
+    ],
+    "exe_sha256": "97497cea6a66def9ed48c09fb2d5f1bc24098ccff8b3e79feb96df72f9428df2",
+    "selftest_exit": 0,
+    "unknown_flag_exit": 2,
+    "receipt": {
+      "status": "PASS",
+      "cards": 16,
+      "checks": [
+        {
+          "test": "boil water",
+          "ok": true
+        },
+        {
+          "test": "chemical contamination",
+          "ok": true
+        },
+        {
+          "test": "generator carbon monoxide",
+          "ok": true
+        },
+        {
+          "test": "refrigerator outage",
+          "ok": true
+        },
+        {
+          "test": "severe bleeding",
+          "ok": true
+        },
+        {
+          "test": "handwashing",
+          "ok": true
+        },
+        {
+          "test": "soil testing",
+          "ok": true
+        },
+        {
+          "test": "crop rotation",
+          "ok": true
+        },
+        {
+          "test": "battery energy",
+          "ok": true
+        },
+        {
+          "test": "family communications",
+          "ok": true
+        },
+        {
+          "test": "scientific method",
+          "ok": true
+        },
+        {
+          "test": "community ledger",
+          "ok": true
+        },
+        {
+          "test": "unknown query",
+          "ok": true
+        },
+        {
+          "test": "punctuation only",
+          "ok": true
+        },
+        {
+          "test": "stopword only",
+          "ok": true
+        },
+        {
+          "test": "case invariant",
+          "ok": true
+        },
+        {
+          "test": "bounded query",
+          "ok": true
+        },
+        {
+          "test": "category filter",
+          "ok": true
+        },
+        {
+          "test": "browse all",
+          "ok": true
+        },
+        {
+          "test": "water boundary",
+          "ok": true
+        },
+        {
+          "test": "offline UI constructor",
+          "ok": true
+        },
+        {
+          "test": "strict reference mode has no AI launcher",
+          "ok": true
+        },
+        {
+          "test": "interactive home has optional launcher",
+          "ok": true
+        }
+      ],
+      "embedded_load_ms": 68.0254,
+      "replay_queries": 1200,
+      "replay_ms": 886.9501,
+      "scope": "offline embedded references and UI construction; no model or network required"
+    }
+  }
 }
