@@ -1,0 +1,16 @@
+# Copy to compose.yaml only on a dedicated Linux host after reviewing config.
+services:
+  frigate:
+    image: ghcr.io/blakeblackshear/frigate:0.18.4
+    restart: "no"
+    stop_grace_period: 30s
+    shm_size: "256mb"
+    volumes:
+      - ./config:/config
+      - ./media:/media/frigate
+      - /etc/localtime:/etc/localtime:ro
+    tmpfs:
+      - /tmp/cache:size=256m
+    ports:
+      - "127.0.0.1:8971:8971"
+    # No privileged mode, mounted Docker socket, public port 5000 or RTSP restream.
